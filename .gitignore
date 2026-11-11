@@ -179,3 +179,27 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Project-specific: large FEM projects and temporary outputs
+data/raw/
+results/
+outputs/
+tmp/
+*.mph
+*.mphbin
+*.mxwl
+*.aedt
+*.aedtresults/
+*.ansys
+*.odb
+
+# Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.~lock.*
+
+# OS metadata
+Thumbs.db
+desktop.ini
+.DS_Store
