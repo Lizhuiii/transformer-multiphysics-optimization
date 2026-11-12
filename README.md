@@ -57,7 +57,7 @@ transformer-multiphysics-optimization/
 
 | 成员 | 主责模块 | 核心交付 |
 |---|---|---|
-| A | 电磁场与损耗 | 电磁方程、有限元模型、网格无关性、损耗场、批量样本和电磁章节 |
+| A（江玉婷） | 电磁场与损耗 | 电磁方程、有限元模型、网格无关性、损耗场、批量样本和电磁章节 |
 | B | 热场与电磁热耦合 | 热传导、边界条件、Picard 耦合、能量守恒、温度场和报告统稿 |
 | C | 代理模型与多目标优化 | 采样、MLP 与物理约束 MLP、NSGA-II、Pareto、有限元回代和代码集成 |
 
@@ -95,4 +95,14 @@ transformer-multiphysics-optimization/
 - 数据字段与单位约定：`data/README.md`
 - 代码模块与运行约定：`code/README.md`
 - 图表命名与归档规则：`figures/README.md`
+
+## 快速开始
+
+```bash
+python code/em_model.py --demo
+python code/build_femm_model.py --sample-id S001
+python code/test_em_model.py
+```
+
+第一条命令检查默认设计，第二条生成 FEMM 建模脚本，第三条运行几何自检。
 

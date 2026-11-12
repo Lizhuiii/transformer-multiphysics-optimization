@@ -1,0 +1,11 @@
+name,value,unit,description
+frequency,50,Hz,operating frequency
+stack_depth,0.12,m,laminated core depth for 2D-to-3D scaling
+clearance,0.010,m,insulation and winding clearance
+fill_factor,0.60,1,copper fill factor in the winding window
+winding_gap,0.004,m,radial air gap between primary and secondary windings
+winding_width_fraction,0.72,1,window width fraction allocated to both winding blocks
+outer_limb_ratio,0.60,1,outer limb width divided by core_w
+yoke_ratio,0.60,1,yoke height divided by core_w
+window_w_ratio,1.00,1,window width divided by core_w
+mmf_rms,1500,A,reference primary MMF used for the base case

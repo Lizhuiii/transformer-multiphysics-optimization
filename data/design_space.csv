@@ -1,0 +1,6 @@
+variable,lower,upper,unit,description
+core_w,0.10,0.16,m,central limb width
+window_h,0.18,0.35,m,winding window height
+turns,200,500,1,number of turns per winding
+wire_r,0.0005,0.0012,m,conductor radius
+h_conv,5,25,W/(m^2*K),convection coefficient

@@ -4,16 +4,26 @@
 
 ## 文件约定
 
+`design_space.csv`：5 个设计变量的上下界和单位。
+
+```text
+variable, lower, upper, unit, description
+```
+
+`fixed_parameters.csv`：频率、叠片深度、填充系数、安匝等固定假设。
+
 `design_samples.csv`：
 
 ```text
 sample_id, core_w, core_h, window_h, turns, wire_r, h_conv
 ```
 
+其中 `core_w`、`window_h`、`turns`、`wire_r`、`h_conv` 是设计变量，`core_h` 是派生几何量，保留用于追溯。
+
 `fem_results.csv`：
 
 ```text
-sample_id, P_core, P_eddy, P_cu, P_total, T_max, T_avg, J_max, valid
+sample_id, P_core, P_eddy, P_cu, P_total, B_max, T_max, T_avg, J_max, valid
 ```
 
 `pareto_points.csv`：
