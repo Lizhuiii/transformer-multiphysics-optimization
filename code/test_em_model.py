@@ -6,9 +6,13 @@ import unittest
 import csv
 from pathlib import Path
 
-from pathlib import Path
-
-from build_femm_model import build_geometry, build_lua
+from build_femm_model import (
+    MESH_PRESETS,
+    CoreLossParameters,
+    build_geometry,
+    build_lua,
+    resolve_core_loss,
+)
 from em_model import TransformerDesign
 
 
@@ -83,6 +87,67 @@ class TransformerDesignTests(unittest.TestCase):
         self.assertIn('mi_addcircprop("primary_left", 5, 1)', lua)
         self.assertIn('mi_addcircprop("primary_right", -5, 1)', lua)
 
+    def test_lua_exports_core_loss_and_field_quantities(self) -> None:
+        design = TransformerDesign()
+        geometry = build_geometry(design)
+        lua = build_lua(
+            design,
+            geometry,
+            Path("model.fem"),
+            Path("fem_results.csv"),
+            "S001",
+            diagnostics_path=Path("diagnostics.csv"),
+            mesh_level="fine",
+            core_loss=CoreLossParameters(kh=180.0, alpha=1.9, ke=0.5),
+        )
+        self.assertIn("mo_getelement", lua)
+        self.assertIn("mo_getpointvalues", lua)
+        self.assertIn('mo_smooth("off")', lua)
+        self.assertIn("sample_id,P_core,P_eddy,P_cu,P_total,B_max", lua)
+        self.assertIn("local kh = 180", lua)
+        self.assertIn("local core_loss_calibrated = true", lua)
+        self.assertIn('add_block_label(0, 0.156, "Core", "<None>", 0.002, 1, 0)', lua)
+        self.assertNotIn("io.open", lua)
+
+    def test_uncalibrated_loss_is_marked_invalid(self) -> None:
+        design = TransformerDesign()
+        lua = build_lua(
+            design,
+            build_geometry(design),
+            Path("model.fem"),
+            Path("fem_results.csv"),
+            "S001",
+        )
+        self.assertIn("local core_loss_calibrated = false", lua)
+        self.assertIn("local valid = 0", lua)
+        self.assertIn("uncalibrated", lua)
+
+    def test_core_loss_parameters_must_be_complete(self) -> None:
+        with self.assertRaises(ValueError):
+            resolve_core_loss(180.0, None, 0.5)
+        with self.assertRaises(ValueError):
+            resolve_core_loss(-1.0, 1.9, 0.5)
+        params = resolve_core_loss(180.0, 1.9, 0.5)
+        self.assertEqual(params, CoreLossParameters(180.0, 1.9, 0.5))
+
+    def test_mesh_levels_change_core_element_size(self) -> None:
+        design = TransformerDesign()
+        geometry = build_geometry(design)
+        scripts = {
+            level: build_lua(
+                design,
+                geometry,
+                Path("model.fem"),
+                Path("fem_results.csv"),
+                "S001",
+                mesh_level=level,
+            )
+            for level in MESH_PRESETS
+        }
+        self.assertIn(f'{MESH_PRESETS["coarse"]["core"]}', scripts["coarse"])
+        self.assertIn(f'{MESH_PRESETS["fine"]["core"]}', scripts["fine"])
+        self.assertNotEqual(scripts["coarse"], scripts["fine"])
+
     def test_design_space_corners_are_feasible(self) -> None:
         path = Path("data/design_space.csv")
         with path.open(newline="", encoding="utf-8") as handle:
@@ -95,6 +160,18 @@ class TransformerDesignTests(unittest.TestCase):
             kwargs = dict(zip(keys, values))
             kwargs["turns"] = int(kwargs["turns"])
             TransformerDesign(**kwargs).validate()
+
+    def test_s001_sample_matches_default_design(self) -> None:
+        with Path("data/design_samples.csv").open(newline="", encoding="utf-8") as handle:
+            rows = {row["sample_id"]: row for row in csv.DictReader(handle)}
+        row = rows["S001"]
+        design = TransformerDesign()
+        self.assertAlmostEqual(float(row["core_w"]), design.core_w)
+        self.assertAlmostEqual(float(row["core_h"]), design.core_h)
+        self.assertAlmostEqual(float(row["window_h"]), design.window_h)
+        self.assertEqual(int(row["turns"]), design.turns)
+        self.assertAlmostEqual(float(row["wire_r"]), design.wire_r)
+        self.assertAlmostEqual(float(row["h_conv"]), design.h_conv)
 
     def test_impossible_winding_raises(self) -> None:
         design = TransformerDesign(

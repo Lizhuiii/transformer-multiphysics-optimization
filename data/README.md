@@ -26,6 +26,27 @@ sample_id, core_w, core_h, window_h, turns, wire_r, h_conv
 sample_id, P_core, P_eddy, P_cu, P_total, B_max, T_max, T_avg, J_max, valid
 ```
 
+字段口径：
+
+- `P_core`：铁心磁滞损耗，W。
+- `P_eddy`：铁心涡流损耗，W。
+- `P_cu`：绕组铜损，W；当前由均匀化绕组的 `I²R` 估算。
+- `P_total = P_core + P_eddy + P_cu`，W。
+- `B_max`：铁心单元质心磁密幅值最大值，T。
+- `J_max`：导线内最大电流密度，A/m²。
+- `T_max`、`T_avg`：A 留空，由 B 的热场计算补齐，°C。
+- `valid = 1` 仅表示电磁结果完整且铁损系数已标定；未标定时保留场量，但损耗列写 `nan`、`valid = 0`。
+
+铁心损耗采用 Steinmetz 后处理：
+
+```text
+p_core = k_h f B^alpha
+p_eddy = k_e f² B²
+P_core = ∫ p_core dV,  P_eddy = ∫ p_eddy dV
+```
+
+`k_h`、`alpha`、`k_e` 必须来自所用硅钢片的数据表或老师给定参数，仓库不填猜测值。对应数据记录至少应注明材料牌号、频率适用范围和来源。
+
 `pareto_points.csv`：
 
 ```text

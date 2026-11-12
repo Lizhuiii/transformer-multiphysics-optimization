@@ -46,6 +46,28 @@ python code/build_femm_model.py --sample-id S001
 python code/build_femm_model.py --sample-id S001 --run
 ```
 
+FEMM 运行后会生成：
+
+- `fem_results.csv`：可直接并入 `data/fem_results.csv` 的单行结果。
+- `diagnostics.csv`：铁心体积、`B_max`、`B_rms`、各绕组电路属性和损耗模型状态。
+
+网格档位用 `--mesh coarse|medium|fine` 选择。三套网格必须保持同一几何和激励：
+
+```bash
+python code/build_femm_model.py --sample-id S001 --mesh coarse
+python code/build_femm_model.py --sample-id S001 --mesh medium
+python code/build_femm_model.py --sample-id S001 --mesh fine
+```
+
+铁心损耗必须使用材料数据表中的 Steinmetz 系数，且三项同时提供：
+
+```bash
+python code/build_femm_model.py --sample-id S001 --mesh medium \
+  --core-kh KH --core-alpha ALPHA --core-ke KE
+```
+
+未提供系数时，脚本仍会导出 `B_max`、`J_max` 和诊断量，但 `P_core`、`P_eddy`、`P_total` 写为 `nan`，`valid` 写为 `0`，防止未经标定的损耗进入训练集。
+
 绘制几何图：
 
 ```bash

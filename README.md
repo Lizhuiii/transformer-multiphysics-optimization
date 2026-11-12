@@ -67,7 +67,8 @@ transformer-multiphysics-optimization/
 
 - [x] 建立 GitHub 仓库和基本目录结构。
 - [x] 完成小组分工与论文执行安排。
-- [ ] 确定二维几何、5 个设计变量、2 个优化目标和约束。
+- [x] 确定二维几何、5 个设计变量、2 个优化目标和约束。
+- [x] 完成 FEMM 几何、网格档位和损耗后处理脚本的脚手架。
 - [ ] 完成电磁场与热场单工况计算。
 - [ ] 完成耦合迭代和首批有限元样本。
 - [ ] 完成代理模型训练与误差评估。
@@ -100,9 +101,9 @@ transformer-multiphysics-optimization/
 
 ```bash
 python code/em_model.py --demo
-python code/build_femm_model.py --sample-id S001
+python code/build_femm_model.py --sample-id S001 --mesh coarse
 python code/test_em_model.py
 ```
 
-第一条命令检查默认设计，第二条生成 FEMM 建模脚本，第三条运行几何自检。
+第一条命令检查默认设计，第二条生成粗网格 FEMM 建模脚本，第三条运行几何与导出逻辑自检。
 

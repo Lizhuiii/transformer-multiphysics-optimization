@@ -120,30 +120,63 @@ B 做温度场与耦合    C 做代理模型与优化
 P_cu = ∫Ω ρ |J|² dΩ · stack_depth
 ```
 
-铁心损耗用 Steinmetz 形式做后处理：
+铁心损耗用 Steinmetz 形式拆分磁滞项和涡流项：
 
 ```text
-p_core = k_h f B^α + k_e f² B²
-P_core = ∫Ω p_core dΩ · stack_depth
+p_hyst = k_h f B^α
+p_eddy = k_e f² B²
+P_core = ∫Ω p_hyst dΩ · stack_depth
+P_eddy = ∫Ω p_eddy dΩ · stack_depth
+P_total = P_core + P_eddy + P_cu
 ```
 
-`k_h`、`α`、`k_e` 必须来自所用硅钢片的数据表或老师提供的参数；没有数据时先记录为“待标定”，不要凭空写一个精确值。
+这里的 `P_core` 专指磁滞损耗，`P_eddy` 专指铁心涡流损耗。`k_h`、`α`、`k_e` 必须来自所用硅钢片的数据表或老师提供的参数；没有数据时先记录为“待标定”，不要凭空写一个精确值。
 
 ## 5. FEMM 操作顺序
 
-1. 在仓库根目录运行 `python code/build_femm_model.py --sample-id S001`。
-2. 打开 `results/femm/S001/model.lua`，先核对几何坐标和绕组标签。
-3. 安装 FEMM 4.2 后，用 FEMM 的 Lua 脚本功能运行 `model.lua`；也可以在安装了 FEMM 后运行：
+1. 在仓库根目录先生成粗网格模型：
 
    ```bash
-   python code/build_femm_model.py --sample-id S001 --run
+   python code/build_femm_model.py --sample-id S001 --mesh coarse
    ```
 
-4. 脚本会创建一个 `Planar`、`50 Hz`、深度 `0.12 m`、长度单位 `meters` 的问题，并按参数生成铁心、窗口和四个绕组块。
-5. 先跑粗网格；确认磁力线闭合、没有明显畸变，再检查网格和材料赋值。
-6. 依次加密网格，记录 `P_total`、`B_max`、`J_max`。
-7. 导出磁力线、磁密云图、损耗密度云图和计算结果。
-8. 把结果写入 `data/fem_results.csv`，字段严格按 `data/README.md`。
+2. 打开 `results/femm/S001/model.lua`，先核对几何坐标、四个绕组标签和组号：
+
+   - 铁心组号 `1`；
+   - `primary_left`、`secondary_left`、`primary_right`、`secondary_right` 分别为 `2` 至 `5`。
+
+3. 安装 FEMM 4.2 x64 后，用 FEMM 的 Lua 脚本功能运行 `model.lua`；也可以在安装后运行：
+
+   ```bash
+   python code/build_femm_model.py --sample-id S001 --mesh coarse --run
+   ```
+
+4. 脚本会创建一个 `Planar`、`50 Hz`、深度 `0.12 m`、长度单位 `meters` 的问题，并按参数生成铁心、窗口和四个绕组块。运行结束后重点查看：
+
+   - `fem_results.csv`：标准结果行；
+   - `diagnostics.csv`：铁心体积、`B_max`、`B_rms`、各绕组电流/电压/磁链和损耗模型状态。
+
+5. 首次运行必须检查：
+
+   - 磁力线闭合，且主要穿过中间柱和轭部，没有明显漏到外边界；
+   - 外边界 `A_z = 0` 生效；
+   - 左右绕组的电流方向相反，FEMM 返回的各侧电流绝对值约为 `5 A`；
+   - `B_max` 在合理范围。若远大于 `3 T`，先检查材料磁导率、电流单位和边界条件；
+   - `core_volume_m3` 不为零。若为零，检查铁心块标签和组号。
+
+6. 铁心损耗系数来自硅钢片数据表后，重新生成并依次跑中、细网格：
+
+   ```bash
+   python code/build_femm_model.py --sample-id S001 --mesh medium \
+     --core-kh KH --core-alpha ALPHA --core-ke KE
+   python code/build_femm_model.py --sample-id S001 --mesh fine \
+     --core-kh KH --core-alpha ALPHA --core-ke KE
+   ```
+
+   未提供系数时仍会得到 `B_max`、`J_max`，但 `P_core`、`P_eddy`、`P_total` 写为 `nan`，`valid = 0`。
+
+7. 对比粗/中/细网格的 `P_total` 和 `B_max`。中网格与细网格差异小于 3% 后，把 `fem_results.csv` 的结果行并入 `data/fem_results.csv`，`T_max`、`T_avg` 留空给 B。
+8. 导出磁力线、磁密云图和损耗密度云图，保留 FEMM 工程文件路径和绘图参数。
 
 批量计算时，优先用 FEMM 的 Lua 脚本或 `pyfemm`；不要手工重复点 100 次。
 

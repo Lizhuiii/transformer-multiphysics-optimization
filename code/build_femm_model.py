@@ -19,13 +19,57 @@ import os
 import shutil
 import subprocess
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 try:
     from em_model import TransformerDesign
 except ImportError:  # Allows importing as ``code.build_femm_model``.
     from code.em_model import TransformerDesign
+
+
+MESH_PRESETS: dict[str, dict[str, float]] = {
+    "coarse": {"core": 0.008, "winding": 0.008, "window_air": 0.015, "air": 0.025},
+    "medium": {"core": 0.004, "winding": 0.004, "window_air": 0.010, "air": 0.020},
+    "fine": {"core": 0.002, "winding": 0.0025, "window_air": 0.007, "air": 0.015},
+}
+
+
+@dataclass(frozen=True)
+class CoreLossParameters:
+    """Steinmetz coefficients for P_hyst + P_eddy post-processing.
+
+    The coefficients must be calibrated from the lamination datasheet. They are
+    intentionally not filled with guesses in this repository.
+    """
+
+    kh: float
+    alpha: float
+    ke: float
+
+    def validate(self) -> None:
+        if self.kh < 0.0 or self.ke < 0.0:
+            raise ValueError("core-loss coefficients must be non-negative")
+        if self.alpha <= 0.0:
+            raise ValueError("Steinmetz exponent alpha must be positive")
+
+    def as_dict(self) -> dict[str, float]:
+        return asdict(self)
+
+
+def resolve_core_loss(
+    kh: float | None, alpha: float | None, ke: float | None
+) -> CoreLossParameters | None:
+    """Return a complete parameter set, or None when loss calibration is absent."""
+
+    values = (kh, alpha, ke)
+    if all(value is None for value in values):
+        return None
+    if any(value is None for value in values):
+        raise ValueError("--core-kh, --core-alpha and --core-ke must be supplied together")
+    params = CoreLossParameters(kh=float(kh), alpha=float(alpha), ke=float(ke))
+    params.validate()
+    return params
 
 
 def _n(value: float) -> str:
@@ -115,8 +159,25 @@ def _lua_rect(name: str, rect: tuple[float, float, float, float]) -> str:
     return f"add_rect({_n(x1)}, {_n(y1)}, {_n(x2)}, {_n(y2)})  -- {name}"
 
 
-def build_lua(design: TransformerDesign, geometry: dict[str, object],
-              fem_path: Path, result_path: Path, sample_id: str) -> str:
+def build_lua(
+    design: TransformerDesign,
+    geometry: dict[str, object],
+    fem_path: Path,
+    result_path: Path,
+    sample_id: str,
+    diagnostics_path: Path | None = None,
+    mesh_level: str = "medium",
+    core_loss: CoreLossParameters | None = None,
+) -> str:
+    """Build a complete FEMM Lua script for one operating point."""
+    if mesh_level not in MESH_PRESETS:
+        raise ValueError(f"unknown mesh level: {mesh_level}; choose {sorted(MESH_PRESETS)}")
+    mesh = MESH_PRESETS[mesh_level]
+    core_loss_enabled = core_loss is not None
+    kh = core_loss.kh if core_loss else 0.0
+    alpha = core_loss.alpha if core_loss else 0.0
+    ke = core_loss.ke if core_loss else 0.0
+    diag_target = diagnostics_path or result_path.with_name("diagnostics.csv")
     labels = geometry["labels"]
     regions = geometry["winding_regions"]
     air = geometry["air"]
@@ -129,11 +190,12 @@ def build_lua(design: TransformerDesign, geometry: dict[str, object],
         return f"{_n(point[0])}, {_n(point[1])}"
 
     def set_label(key: str, material: str, circuit: str = "<None>",
-                  turns: float = 0.0) -> str:
+                  turns: float = 0.0, group: int = 0,
+                  mesh_size: float = 0.0) -> str:
         x, y = labels[key]
         return (
             f"add_block_label({_n(x)}, {_n(y)}, {json.dumps(material)}, "
-            f"{json.dumps(circuit)}, {_n(turns)})"
+            f"{json.dumps(circuit)}, {_n(mesh_size)}, {group}, {_n(turns)})"
         )
 
     lines: list[str] = [
@@ -179,11 +241,11 @@ def build_lua(design: TransformerDesign, geometry: dict[str, object],
         "  add_segment(x1, y2, x1, y1)",
         "end",
         "",
-        "local function add_block_label(x, y, material, circuit, turns)",
+        "local function add_block_label(x, y, material, circuit, mesh_size, group, turns)",
         "  mi_clearselected()",
         "  mi_addblocklabel(x, y)",
         "  mi_selectlabel(x, y)",
-        "  mi_setblockprop(material, 1, 0, circuit, 0, 0, turns)",
+        "  mi_setblockprop(material, 1, mesh_size, circuit, 0, group, turns)",
         "  mi_clearselected()",
         "end",
         "",
@@ -230,35 +292,117 @@ def build_lua(design: TransformerDesign, geometry: dict[str, object],
         "mi_clearselected()",
         "",
         "-- Block labels",
-        set_label("air_outside", "Air"),
-        set_label("core", "Core"),
-        set_label("window_air_left", "Air"),
-        set_label("window_air_right", "Air"),
-        set_label("primary_left", "Copper", "primary_left", turns_per_side),
-        set_label("secondary_left", "Copper", "secondary_left", turns_per_side),
-        set_label("primary_right", "Copper", "primary_right", turns_per_side),
-        set_label("secondary_right", "Copper", "secondary_right", turns_per_side),
+        set_label("air_outside", "Air", mesh_size=mesh["air"]),
+        set_label("core", "Core", group=1, mesh_size=mesh["core"]),
+        set_label("window_air_left", "Air", mesh_size=mesh["window_air"]),
+        set_label("window_air_right", "Air", mesh_size=mesh["window_air"]),
+        set_label("primary_left", "Copper", "primary_left", turns_per_side,
+                  group=2, mesh_size=mesh["winding"]),
+        set_label("secondary_left", "Copper", "secondary_left", turns_per_side,
+                  group=3, mesh_size=mesh["winding"]),
+        set_label("primary_right", "Copper", "primary_right", turns_per_side,
+                  group=4, mesh_size=mesh["winding"]),
+        set_label("secondary_right", "Copper", "secondary_right", turns_per_side,
+                  group=5, mesh_size=mesh["winding"]),
         "",
         "mi_createmesh()",
         f"mi_saveas({json.dumps(str(fem_path))})",
         "mi_analyze()",
         "mi_loadsolution()",
+        "mo_smooth(\"off\")",
         "",
-        "-- Minimal circuit report. Field and loss export can be added after the",
-        "-- geometry and mesh have been checked visually in FEMM.",
-        f"local report = io.open({json.dumps(str(result_path))}, \"w\")",
-        "if report then",
-        "  report:write(\"quantity,value\\n\")",
-        "  -- mo_getcircuitproperties returns current, voltage, flux linkage.",
-        "  local i, v, flux = mo_getcircuitproperties(\"primary_left\")",
-        "  report:write(string.format(\"primary_left_current,%.12g\\n\", i or 0))",
-        "  report:write(string.format(\"primary_left_voltage,%.12g\\n\", v or 0))",
-        "  report:write(string.format(\"primary_left_flux_linkage,%.12g\\n\", flux or 0))",
-        "  local i2, v2, flux2 = mo_getcircuitproperties(\"primary_right\")",
-        "  report:write(string.format(\"primary_right_current,%.12g\\n\", i2 or 0))",
-        "  report:write(string.format(\"primary_right_voltage,%.12g\\n\", v2 or 0))",
-        "  report:write(string.format(\"primary_right_flux_linkage,%.12g\\n\", flux2 or 0))",
-        "  report:close()",
+        "-- Post-processing: FEMM uses complex values for time-harmonic fields;",
+        "-- abs() returns the phasor magnitude. Each triangle contributes",
+        "-- area * depth to the volume integral, using values at its centroid.",
+        f"local mesh_level = {json.dumps(mesh_level)}",
+        f"local core_loss_calibrated = {'true' if core_loss_enabled else 'false'}",
+        f"local kh = {_n(kh)}",
+        f"local alpha = {_n(alpha)}",
+        f"local ke = {_n(ke)}",
+        f"local frequency_hz = {_n(design.frequency)}",
+        f"local p_cu_dc = {_n(design.copper_loss_estimate)}",
+        f"local j_max = {_n(design.current_density)}",
+        "",
+        "local function fmt(x)",
+        "  if x == nil then return \"nan\" end",
+        "  return string.format(\"%.12g\", x)",
+        "end",
+        "",
+        "local function write_quantity(handle, name, value, unit)",
+        "  write(handle, name .. \",\" .. fmt(value) .. \",\" .. unit .. \"\\n\")",
+        "end",
+        "",
+        "local problem_type, problem_freq, depth = mo_getprobleminfo()",
+        "local core_volume = 0.0",
+        "local core_b2 = 0.0",
+        "local core_b_alpha = 0.0",
+        "local b_max = 0.0",
+        "for k = 1, mo_numelements() do",
+        "  local p1, p2, p3, x, y, area, group = mo_getelement(k)",
+        "  if group == 1 then",
+        "    local A, B1, B2, Sig, E, H1, H2, J = mo_getpointvalues(x, y)",
+        "    local bx = abs(B1)",
+        "    local by = abs(B2)",
+        "    local bmag = sqrt(bx * bx + by * by)",
+        "    local dvol = abs(area) * depth",
+        "    core_volume = core_volume + dvol",
+        "    core_b2 = core_b2 + dvol * bmag * bmag",
+        "    core_b_alpha = core_b_alpha + dvol * bmag ^ alpha",
+        "    if bmag > b_max then b_max = bmag end",
+        "  end",
+        "end",
+        "",
+        "local b_rms = 0.0",
+        "if core_volume > 0.0 then b_rms = sqrt(core_b2 / core_volume) end",
+        "local p_hyst = kh * frequency_hz * core_b_alpha",
+        "local p_eddy = ke * frequency_hz ^ 2 * core_b2",
+        "local p_total = p_cu_dc + p_hyst + p_eddy",
+        "local valid = 0",
+        "if core_loss_calibrated and core_volume > 0.0 then valid = 1 end",
+        "local p_core_text = core_loss_calibrated and fmt(p_hyst) or \"nan\"",
+        "local p_eddy_text = core_loss_calibrated and fmt(p_eddy) or \"nan\"",
+        "local p_total_text = core_loss_calibrated and fmt(p_total) or \"nan\"",
+        "",
+        f"local results = openfile({json.dumps(str(result_path))}, \"w\")",
+        "if results then",
+        "  write(results, \"sample_id,P_core,P_eddy,P_cu,P_total,B_max,T_max,T_avg,J_max,valid\\n\")",
+        "  write(results, sample_id .. \",\" .. p_core_text .. \",\" .. p_eddy_text .. \",\" "
+        ".. fmt(p_cu_dc) .. \",\" .. p_total_text .. \",\" .. fmt(b_max) .. \",,,\" "
+        ".. fmt(j_max) .. \",\" .. fmt(valid) .. \"\\n\")",
+        "  closefile(results)",
+        "end",
+        "",
+        f"local diagnostics = openfile({json.dumps(str(diag_target))}, \"w\")",
+        "if diagnostics then",
+        "  write(diagnostics, \"quantity,value,unit\\n\")",
+        "  write(diagnostics, \"sample_id,\" .. sample_id .. \",\\n\")",
+        "  write(diagnostics, \"mesh_level,\" .. mesh_level .. \",\\n\")",
+        "  write_quantity(diagnostics, \"solver_frequency_hz\", problem_freq, \"Hz\")",
+        "  write_quantity(diagnostics, \"stack_depth_m\", depth, \"m\")",
+        "  write_quantity(diagnostics, \"core_volume_m3\", core_volume, \"m^3\")",
+        "  write_quantity(diagnostics, \"B_max_T\", b_max, \"T\")",
+        "  write_quantity(diagnostics, \"B_rms_T\", b_rms, \"T\")",
+        "  write_quantity(diagnostics, \"P_hyst_W\", p_hyst, \"W\")",
+        "  write_quantity(diagnostics, \"P_eddy_W\", p_eddy, \"W\")",
+        "  write_quantity(diagnostics, \"P_cu_W\", p_cu_dc, \"W\")",
+        "  write_quantity(diagnostics, \"P_total_W\", p_total, \"W\")",
+        "  write_quantity(diagnostics, \"J_max_A_m2\", j_max, \"A/m^2\")",
+        "  write_quantity(diagnostics, \"valid\", valid, \"1\")",
+        "  write(diagnostics, \"loss_model,\" .. (core_loss_calibrated and \"steinmetz\" "
+        "or \"uncalibrated\") .. \",\\n\")",
+        "  local function write_circuit(name)",
+        "    local i, v, flux = mo_getcircuitproperties(name)",
+        "    if i ~= nil then write_quantity(diagnostics, name .. \"_current_abs\", abs(i), \"A\") end",
+        "    if v ~= nil then write_quantity(diagnostics, name .. \"_voltage_abs\", abs(v), \"V\") end",
+        "    if flux ~= nil then",
+        "      write_quantity(diagnostics, name .. \"_flux_linkage_abs\", abs(flux), \"Wb\")",
+        "    end",
+        "  end",
+        "  write_circuit(\"primary_left\")",
+        "  write_circuit(\"primary_right\")",
+        "  write_circuit(\"secondary_left\")",
+        "  write_circuit(\"secondary_right\")",
+        "  closefile(diagnostics)",
         "end",
         "",
     ]
@@ -289,6 +433,13 @@ def main() -> int:
     parser.add_argument("--turns", type=int, default=300)
     parser.add_argument("--wire-r", type=float, default=0.001)
     parser.add_argument("--h-conv", type=float, default=10.0)
+    parser.add_argument("--mesh", choices=sorted(MESH_PRESETS), default="medium")
+    parser.add_argument("--core-kh", type=float, default=None,
+                        help="Steinmetz hysteresis coefficient (datasheet)")
+    parser.add_argument("--core-alpha", type=float, default=None,
+                        help="Steinmetz flux-density exponent (datasheet)")
+    parser.add_argument("--core-ke", type=float, default=None,
+                        help="Steinmetz eddy-current coefficient (datasheet)")
     parser.add_argument("--femm-exe", default=None, help="Path to femm.exe")
     parser.add_argument("--run", action="store_true", help="Launch FEMM after generation")
     args = parser.parse_args()
@@ -302,14 +453,28 @@ def main() -> int:
     )
     design.validate()
     geometry = build_geometry(design)
+    try:
+        core_loss = resolve_core_loss(args.core_kh, args.core_alpha, args.core_ke)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     case_dir = (args.outdir / args.sample_id).resolve()
     case_dir.mkdir(parents=True, exist_ok=True)
     lua_path = case_dir / "model.lua"
     fem_path = case_dir / "model.fem"
-    result_path = case_dir / "circuit_properties.csv"
+    result_path = case_dir / "fem_results.csv"
+    diagnostics_path = case_dir / "diagnostics.csv"
 
-    lua_text = build_lua(design, geometry, fem_path, result_path, args.sample_id)
+    lua_text = build_lua(
+        design,
+        geometry,
+        fem_path,
+        result_path,
+        args.sample_id,
+        diagnostics_path=diagnostics_path,
+        mesh_level=args.mesh,
+        core_loss=core_loss,
+    )
     lua_path.write_text(lua_text, encoding="utf-8")
 
     metadata = {
@@ -317,10 +482,14 @@ def main() -> int:
         "design": asdict(design),
         "summary": design.summary(),
         "geometry": geometry,
+        "mesh_level": args.mesh,
+        "mesh_sizes_m": MESH_PRESETS[args.mesh],
+        "core_loss": core_loss.as_dict() if core_loss else None,
         "files": {
             "lua": str(lua_path.resolve()),
             "fem": str(fem_path.resolve()),
-            "circuit_report": str(result_path.resolve()),
+            "fem_results": str(result_path.resolve()),
+            "diagnostics": str(diagnostics_path.resolve()),
         },
     }
     (case_dir / "design.json").write_text(
@@ -331,14 +500,20 @@ def main() -> int:
         "FEMM case generated.\n"
         f"Lua script: {lua_path.resolve()}\n"
         f"FEMM model: {fem_path.resolve()}\n"
-        f"Circuit report: {result_path.resolve()}\n\n"
+        f"Result row: {result_path.resolve()}\n"
+        f"Diagnostics: {diagnostics_path.resolve()}\n\n"
+        f"Mesh level: {args.mesh}\n"
+        f"Core-loss calibration: {'provided' if core_loss else 'not provided'}\n"
         "Open FEMM and run the Lua script, or use --run if FEMM is installed.\n"
+        "Without all three --core-kh/--core-alpha/--core-ke arguments, B_max and\n"
+        "J_max are exported but P_core/P_eddy/P_total are nan and valid=0.\n"
         "Check the geometry, mesh and field lines before batch generation.\n"
     )
     (case_dir / "README.txt").write_text(note, encoding="utf-8")
 
     print(f"Lua script: {lua_path.resolve()}")
     print(f"Design metadata: {(case_dir / 'design.json').resolve()}")
+    print(f"Expected results: {result_path.resolve()}")
 
     if args.run:
         femm = find_femm(args.femm_exe)
