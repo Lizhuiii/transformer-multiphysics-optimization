@@ -11,13 +11,25 @@ from matplotlib.patches import Patch, Rectangle
 from build_femm_model import build_geometry
 from em_model import TransformerDesign
 
+plt.rcParams.update(
+    {
+        "font.family": "Times New Roman",
+        "font.size": 9,
+        "axes.titlesize": 10,
+        "axes.labelsize": 9,
+        "legend.fontsize": 7.5,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+    }
+)
+
 
 def draw(design: TransformerDesign, output: Path) -> None:
     geometry = build_geometry(design)
     fig, (ax, detail) = plt.subplots(
         1,
         2,
-        figsize=(10.5, 6.0),
+        figsize=(8.6, 5.0),
         gridspec_kw={"width_ratios": [1.65, 1.0]},
     )
 
@@ -53,7 +65,7 @@ def draw(design: TransformerDesign, output: Path) -> None:
     ax.set_anchor("C")
     ax.set_xlabel("x (m)")
     ax.set_ylabel("y (m)")
-    ax.set_title("(a) Transformer cross-section", fontsize=11)
+    ax.set_title("Transformer cross-section")
     ax.grid(True, linewidth=0.3, alpha=0.35)
     ax.legend(
         handles=[
@@ -62,7 +74,7 @@ def draw(design: TransformerDesign, output: Path) -> None:
             Patch(facecolor="#c55a11", edgecolor="black", label="secondary"),
         ],
         loc="upper right",
-        fontsize=8,
+        fontsize=7.5,
         frameon=True,
     )
     detail.add_patch(
@@ -94,31 +106,10 @@ def draw(design: TransformerDesign, output: Path) -> None:
     detail.set_xlabel("x (m)")
     detail.set_ylabel("y (m)")
     detail.grid(True, linewidth=0.3, alpha=0.35)
-    detail.set_title("(b) Winding detail", fontsize=10)
-    detail.text(
-        0.5 * (regions["primary_right"][0] + regions["primary_right"][2]),
-        right_window[3] - 0.010,
-        "primary",
-        ha="center",
-        va="top",
-        fontsize=8,
-        color="white",
-        rotation=90,
-    )
-    detail.text(
-        0.5 * (regions["secondary_right"][0] + regions["secondary_right"][2]),
-        right_window[3] - 0.010,
-        "secondary",
-        ha="center",
-        va="top",
-        fontsize=8,
-        color="white",
-        rotation=90,
-    )
-
+    detail.set_title("Winding detail")
     fig.tight_layout()
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, dpi=220)
+    fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 

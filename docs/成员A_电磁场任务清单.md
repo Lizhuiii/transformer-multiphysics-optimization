@@ -4,70 +4,52 @@
 **角色：电磁场与损耗**  
 **目标：完成二维简化变压器的电磁场有限元计算、涡流与损耗提取，并向 B、C 输出统一格式的样本数据。**
 
-## 1. 你在项目中的位置
+## 1. 当前状态
+
+2026-11-12 已完成：
+
+- FEMM 4.2 与 Python COM 调用链路可用。
+- S001～S005 五组真实 FEMM 样本已写入 `data/fem_results.csv`。
+- S001 粗、中、细三套网格已完成，结果在 `data/mesh_convergence.csv`。
+- 第 3 章 Word 草稿已完成：`paper/sections/第3章_电磁场模型_江玉婷.docx`。
+- 磁场、铜损、电流密度已可用；M-19 铁损系数尚未确认，`P_core`、`P_eddy`、`P_total` 暂为 `nan`，`valid = 0`。
+
+当前唯一实质阻塞是 M-19 的 Steinmetz 系数 `k_h`、`alpha`、`k_e` 及适用频率范围。系数确认前，不把含 `nan` 的行交给 C 训练总损耗代理模型。
+
+## 2. 你在项目中的位置
 
 你的工作是把设计变量变成电磁场结果，再把结果交给下游：
 
 ```text
 data/design_space.csv
         ↓
-电磁场有限元模型
+二维 FEMM 电磁场模型
         ↓
-P_core, P_eddy, P_cu, P_total, J_max, B_max
+B_max, B_rms, P_cu, J_max
         ↓
 B 做温度场与耦合    C 做代理模型与优化
 ```
 
-你不需要等 B 和 C。先把单工况模型跑通，再批量生成样本。
+铁损系数确认后再补 `P_core`、`P_eddy`、`P_total`，并把 `valid` 改为 1。
 
-## 2. 今天先做这三件事
+## 3. 本周交付物
 
-1. 打开 `data/design_space.csv`，和组内确认 5 个设计变量的上下界。
-2. 在仓库根目录运行参数检查：
-
-   ```bash
-   python code/em_model.py --demo
-   ```
-
-   先检查几何、绕组窗口、电流密度和铜损估算是否合理，不合理的参数先改范围。
-3. 生成第一版 FEMM 建模脚本：
-
-   ```bash
-   python code/build_femm_model.py --sample-id S001
-   ```
-
-   输出在 `results/femm/S001/`，包括 `model.lua`、`design.json` 和 `README.txt`。先检查 `design.json` 中的几何坐标，再安装 FEMM 4.2 打开脚本。
-
-## 3. 第一周交付物
-
-| 交付物 | 内容 | 截止 |
+| 交付物 | 内容 | 状态 |
 |---|---|---|
-| 几何与假设 | 二维模型草图、尺寸关系、材料、边界条件 | 第 1 天 |
-| 单工况模型 | 50 Hz、固定 MMF、主副绕组反向电流 | 第 2 天 |
-| 网格无关性 | 粗/中/细三套网格，对比 `P_total` 和 `B_max` | 第 3 天 |
-| 首批样本 | 至少 5 组设计变量及对应损耗结果 | 第 4 天 |
-| 论文草稿 | 3.1 几何与假设、3.2 电磁场模型、3.3 网格与验证 | 第 5 天 |
+| 几何与假设 | 二维模型草图、尺寸关系、M-19 材料、边界条件 | 已完成 |
+| 单工况模型 | 50 Hz、1500 A-turns、副边开路 | 已完成 |
+| 网格无关性 | 粗/中/细三套网格，对比 `B_max`、`B_rms`、`P_cu` | 已完成 |
+| 首批样本 | S001～S005 设计变量及电磁结果 | 已完成 |
+| 论文草稿 | 3.1 至 3.6 节，含公式、表格和 6 张图 | 已完成 |
+| 铁损标定 | 补 `P_core`、`P_eddy`、`P_total`，置 `valid = 1` | 待系数 |
 
-第一周结束时，至少要有 1 张几何图、1 张磁力线图、1 张损耗密度图和 1 张网格无关性曲线。
+第一周结束时至少保留 1 张几何图、1 张磁力线图、1 张损耗密度图和 1 张网格无关性曲线。当前 6 张图都已生成在 `figures/`。
 
 ## 4. 模型约定
 
 ### 4.1 几何
 
-采用单相双绕组变压器的二维窗口模型。建议用壳式铁心：中间柱、左右旁柱、上下轭部，两个绕组套在中间柱上。
-
-```text
-              ┌────────────────────────────┐
-              │            上轭            │
-        ┌─────┴─────┐              ┌─────┴─────┐
-        │           │   左窗口     │           │
-        │  旁柱     │              │   旁柱    │
-        │           │   右窗口     │           │
-        └─────┬─────┘              └─────┬─────┘
-              │            下轭            │
-              └────────────────────────────┘
-                       中间柱 + 绕组
-```
+采用单相双绕组变压器的二维壳式铁心模型：中间柱、左右旁柱、上下轭部，两个绕组套在中间柱上。
 
 参数关系：
 
@@ -86,19 +68,25 @@ B 做温度场与耦合    C 做代理模型与优化
 
 | 区域 | 材料 | 说明 |
 |---|---|---|
-| 铁心 | M-19 或 50JN270 取向硅钢 | 先线性 `mu_r = 5000` 跑通，再换非线性 B-H 曲线 |
+| 铁心 | FEMM 材料库 `M-19 Steel` | 使用库内非线性 B-H 曲线，不使用线性 `mu_r = 5000` |
 | 绕组 | 铜 | `sigma = 5.8e7 S/m`，`rho = 1.72e-8 ohm·m` |
 | 窗口与外部 | 空气 | 相对磁导率 1 |
 
-外边界设置 `A_z = 0`，表示磁通平行于边界。二维平面模型使用 `stack_depth` 把二维结果换算为三维损耗。
+外边界设置 `A_z = 0`，表示磁通平行于边界。二维平面模型使用 `stack_depth` 把二维结果换算为三维体积分。
+
+线性 `mu_r = 5000` 会把 S001 的 `B_max` 推到约 26.7 T，结果不可用。必须保留 M-19 的非线性曲线。
 
 ### 4.3 激励
 
 - 频率：50 Hz。
-- 主、副绕组匝数相同，电流方向相反。
-- 用固定安匝 `N I = 1500 A`（RMS）作为基准工况，即 `I = 1500 / turns`。
-- 先做电流源激励，不做外电路；这样便于批量计算和对比。
+- 主、副绕组匝数相同。
+- 主边施加额定安匝 `N I = 1500 A-turns`（RMS），即 `I = 1500 / turns`。
+- 磁场求解时副边开路，副边电流为 0。这样主边单独建立铁心磁场，不会出现主副边磁通相互抵消。
+- 铜损按额定负载下两个绕组的 `I^2 R` 独立估算，不依赖 FEMM 中的副边电流。
 - 记录每个样本的 `J_max`，用于后续电流密度约束。
+- 1500 A-turns 下 `B_max` 约 2.43～2.54 T，铁心已进入饱和段。为增强设计间差异，后续应补 600～900 A-turns 的对照样本。
+
+最初让主副边同时通反向 5 A，磁通几乎抵消，`B_max` 只有约 0.006 T；该做法已废弃。
 
 ### 4.4 控制方程
 
@@ -117,7 +105,7 @@ B 做温度场与耦合    C 做代理模型与优化
 铜损：
 
 ```text
-P_cu = ∫Ω ρ |J|² dΩ · stack_depth
+P_cu = 2 × I² × R_winding
 ```
 
 铁心损耗用 Steinmetz 形式拆分磁滞项和涡流项：
@@ -130,71 +118,97 @@ P_eddy = ∫Ω p_eddy dΩ · stack_depth
 P_total = P_core + P_eddy + P_cu
 ```
 
-这里的 `P_core` 专指磁滞损耗，`P_eddy` 专指铁心涡流损耗。`k_h`、`α`、`k_e` 必须来自所用硅钢片的数据表或老师提供的参数；没有数据时先记录为“待标定”，不要凭空写一个精确值。
+这里的 `P_core` 专指磁滞损耗，`P_eddy` 专指铁心涡流损耗。`k_h`、`α`、`k_e` 必须来自 M-19 硅钢片数据表或老师提供的参数；没有数据时记录为“待标定”，不要凭空写一个精确值。
 
-## 5. FEMM 操作顺序
+## 5. 运行顺序
 
-1. 在仓库根目录先生成粗网格模型：
+所有命令都在仓库根目录执行。
 
-   ```bash
-   python code/build_femm_model.py --sample-id S001 --mesh coarse
-   ```
+### 5.1 单工况
 
-2. 打开 `results/femm/S001/model.lua`，先核对几何坐标、四个绕组标签和组号：
+```bash
+python code/build_femm_model.py --sample-id S001 --mesh medium --figures --run
+```
 
-   - 铁心组号 `1`；
-   - `primary_left`、`secondary_left`、`primary_right`、`secondary_right` 分别为 `2` 至 `5`。
+脚本通过 `femm.ActiveFEMM` COM 接口调用 FEMM。不要使用 `femm.exe lua-script=...` 的命令行写法，FEMM 4.2 会把 `lua-script=` 当成路径的一部分并报错。
 
-3. 安装 FEMM 4.2 x64 后，用 FEMM 的 Lua 脚本功能运行 `model.lua`；也可以在安装后运行：
+输出在 `results/femm/S001/`：
 
-   ```bash
-   python code/build_femm_model.py --sample-id S001 --mesh coarse --run
-   ```
+- `model.lua`：完整建模脚本；
+- `model.fem`、`model.ans`：FEMM 工程和求解结果；
+- `fem_results.csv`：单行标准结果；
+- `diagnostics.csv`：铁心体积、`B_max`、`B_rms`、`J_max` 和各绕组电路量；
+- `export/`：`--figures` 生成的场采样和网格 CSV。
 
-4. 脚本会创建一个 `Planar`、`50 Hz`、深度 `0.12 m`、长度单位 `meters` 的问题，并按参数生成铁心、窗口和四个绕组块。运行结束后重点查看：
+### 5.2 批量样本
 
-   - `fem_results.csv`：标准结果行；
-   - `diagnostics.csv`：铁心体积、`B_max`、`B_rms`、各绕组电流/电压/磁链和损耗模型状态。
+```bash
+python code/run_batch.py --mesh medium --keep-going
+```
 
-5. 首次运行必须检查：
+`--keep-going` 表示单个样本失败后继续跑其余样本。只重跑缺失样本时用：
 
-   - 磁力线闭合，且主要穿过中间柱和轭部，没有明显漏到外边界；
-   - 外边界 `A_z = 0` 生效；
-   - 左右绕组的电流方向相反，FEMM 返回的各侧电流绝对值约为 `5 A`；
-   - `B_max` 在合理范围。若远大于 `3 T`，先检查材料磁导率、电流单位和边界条件；
-   - `core_volume_m3` 不为零。若为零，检查铁心块标签和组号。
+```bash
+python code/run_batch.py --mesh medium --skip-existing --keep-going
+```
 
-6. 铁心损耗系数来自硅钢片数据表后，重新生成并依次跑中、细网格：
+### 5.3 网格无关性
 
-   ```bash
-   python code/build_femm_model.py --sample-id S001 --mesh medium \
-     --core-kh KH --core-alpha ALPHA --core-ke KE
-   python code/build_femm_model.py --sample-id S001 --mesh fine \
-     --core-kh KH --core-alpha ALPHA --core-ke KE
-   ```
+```bash
+python code/mesh_convergence.py --sample-id S001
+```
 
-   未提供系数时仍会得到 `B_max`、`J_max`，但 `P_core`、`P_eddy`、`P_total` 写为 `nan`，`valid = 0`。
+默认输出 `data/mesh_convergence.csv`。当前结果：
 
-7. 对比粗/中/细网格的 `P_total` 和 `B_max`。中网格与细网格差异小于 3% 后，把 `fem_results.csv` 的结果行并入 `data/fem_results.csv`，`T_max`、`T_avg` 留空给 B。
-8. 导出磁力线、磁密云图和损耗密度云图，保留 FEMM 工程文件路径和绘图参数。
+| 网格 | 单元数 | 节点数 | B_max (T) | B_rms (T) | P_cu (W) |
+|---|---:|---:|---:|---:|---:|
+| coarse | 14 825 | 7 555 | 2.4971 | 1.6200 | 90.80 |
+| medium | 33 475 | 16 881 | 2.4911 | 1.6192 | 90.80 |
+| fine | 101 800 | 51 042 | 2.4345 | 1.6184 | 90.80 |
 
-批量计算时，优先用 FEMM 的 Lua 脚本或 `pyfemm`；不要手工重复点 100 次。
+中等网格相对细网格：`B_max` 偏差 2.27%，`B_rms` 偏差 0.05%，`P_cu` 偏差 0，满足 3% 判据。
 
-## 6. 网格无关性与验证
+### 5.4 出图
+
+```bash
+python code/plot_geometry.py
+python code/plot_femm_fields.py --case results/femm/S001
+python code/plot_mesh_convergence.py
+```
+
+### 5.5 铁损系数确认后
+
+```bash
+python code/run_batch.py --mesh medium --keep-going   --core-kh KH --core-alpha ALPHA --core-ke KE
+```
+
+三个系数必须同时给出。程序会把 `P_core`、`P_eddy`、`P_total` 写入结果表，并把 `valid` 置为 1。之后重跑网格无关性，确认铁损也满足 3% 判据。
+
+## 6. 网格与验证
 
 至少做三套网格：
 
 | 网格 | 目的 | 判断 |
 |---|---|---|
 | 粗 | 快速检查几何和边界 | 磁力线闭合、无报错 |
-| 中 | 批量样本默认网格 | `P_total` 与细网格差小于 3% |
-| 细 | 验证基准 | `P_total`、`B_max` 变化小于 3% |
+| 中 | 批量样本默认网格 | `B_max`、`B_rms` 与细网格差小于 3% |
+| 细 | 验证基准 | 场量和 `P_total` 变化小于 3% |
 
 提交前至少做三项检查：
 
 1. 铜损与 `I²R` 估算对照，误差应在合理范围内。
-2. 所有损耗非负，`P_total = P_core + P_eddy + P_cu`。
+2. 所有损耗非负；铁损标定后检查 `P_total = P_core + P_eddy + P_cu`。
 3. 同一组参数重复运行，结果差异应接近零。
+
+### 关键网格设置
+
+`mi_setblockprop` 的 `automesh` 参数必须为 `0`：
+
+```lua
+mi_setblockprop(material, 0, mesh_size, circuit, 0, group, turns)
+```
+
+若写成 `1`，FEMM 会忽略 `meshsize`，粗、中、细三套网格会生成相同模型，网格无关性检查失效。当前脚本已固定为 `0`，修改模型时不要改回 `1`。
 
 ## 7. 给 B、C 的交接格式
 
@@ -206,6 +220,8 @@ sample_id, P_core, P_eddy, P_cu, P_total, B_max, T_max, T_avg, J_max, valid
 
 你负责填写 `P_core`、`P_eddy`、`P_cu`、`P_total`、`B_max`、`J_max` 和 `valid`；`T_max`、`T_avg` 由 B 补。数据单位统一用 SI。
 
+当前可供 C 使用的已验证字段为 `B_max`、`B_rms`、`P_cu`、`J_max`。铁损标定前不要把 `nan` 损耗作为训练标签。
+
 达到以下节点就在群里通知：
 
 - 第 1 行有效样本：通知 B 可以开始热场接口联调。
@@ -214,21 +230,23 @@ sample_id, P_core, P_eddy, P_cu, P_total, B_max, T_max, T_avg, J_max, valid
 
 ## 8. 论文里你负责写的部分
 
-你先写这三节，不要等全部结果出来：
+第 3 章草稿已完成，路径为 `paper/sections/第3章_电磁场模型_江玉婷.docx`。包含：
 
 - **3.1 几何与假设**：二维简化、尺寸关系、材料、边界条件。
-- **3.2 电磁场模型**：控制方程、弱形式、激励和损耗计算。
+- **3.2 电磁场模型**：控制方程、边界条件、激励和损耗计算。
 - **3.3 网格与验证**：三套网格、收敛曲线、铜损对照和误差说明。
+- **3.4 本章小结**：当前结果、模型局限和待标定项。
+- **3.5 本章交付物与复现命令**：脚本、数据和命令。
 
-写作时把每个公式、每张图和每个数据表都对应到 `code/` 或 `data/` 中的文件。
+写作时把每个公式、每张图和每个数据表都对应到 `code/`、`data/` 或 `figures/` 中的文件。
 
 ## 9. 完成标准
 
-- [ ] 二维几何能按参数重新生成。
-- [ ] 单工况模型能稳定收敛。
-- [ ] 三套网格的结果差异小于 3%。
-- [ ] 至少 5 组有效样本写入 CSV。
-- [ ] 至少 3 张图完成：几何/网格、磁力线或磁密、损耗密度。
-- [ ] 3.1 至 3.3 节有初稿。
-- [ ] 在 GitHub Desktop 中提交并 push，提交信息写清楚本次完成了什么。
-
+- [x] 二维几何能按参数重新生成。
+- [x] 单工况模型能稳定收敛。
+- [x] 三套网格的场量差异小于 3%。
+- [x] 至少 5 组样本写入 CSV。
+- [x] 至少 3 张图完成：几何/网格、磁力线或磁密、损耗密度。
+- [x] 3.1 至 3.6 节有初稿。
+- [ ] M-19 铁损系数确认，补齐 `P_core`、`P_eddy`、`P_total`，`valid = 1`。
+- [ ] 在 GitHub Desktop 中提交并 push 本次结果。

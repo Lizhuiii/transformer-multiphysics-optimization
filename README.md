@@ -68,9 +68,10 @@ transformer-multiphysics-optimization/
 - [x] 建立 GitHub 仓库和基本目录结构。
 - [x] 完成小组分工与论文执行安排。
 - [x] 确定二维几何、5 个设计变量、2 个优化目标和约束。
-- [x] 完成 FEMM 几何、网格档位和损耗后处理脚本的脚手架。
-- [ ] 完成电磁场与热场单工况计算。
-- [ ] 完成耦合迭代和首批有限元样本。
+- [x] 完成 FEMM 几何、网格档位和损耗后处理脚本。
+- [x] 完成 S001～S005 真实 FEMM 电磁场样本和 S001 网格无关性验证。
+- [x] 完成第 3 章电磁场 Word 草稿。
+- [ ] 完成热场单工况、电磁热耦合和温度结果。
 - [ ] 完成代理模型训练与误差评估。
 - [ ] 完成 NSGA-II 优化和 Pareto 回代验证。
 - [ ] 完成课程论文终稿。
@@ -101,9 +102,11 @@ transformer-multiphysics-optimization/
 
 ```bash
 python code/em_model.py --demo
-python code/build_femm_model.py --sample-id S001 --mesh coarse
+python code/build_femm_model.py --sample-id S001 --mesh medium --figures --run
 python code/test_em_model.py
 ```
 
-第一条命令检查默认设计，第二条生成粗网格 FEMM 建模脚本，第三条运行几何与导出逻辑自检。
+第一条命令检查默认设计，第二条生成并求解 S001 电磁模型，第三条运行几何与导出逻辑自检。批量计算用 `python code/run_batch.py --mesh medium --keep-going`，网格验证用 `python code/mesh_convergence.py --sample-id S001`。
+
+当前电磁结果已写入 `data/fem_results.csv`。M-19 铁损系数尚未确认，`P_core`、`P_eddy`、`P_total` 为 `nan`、`valid = 0`；系数确认前不要把含 `nan` 的行用于代理模型训练。
 

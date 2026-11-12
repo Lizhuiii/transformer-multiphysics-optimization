@@ -1,6 +1,6 @@
 # 图表目录
 
-本目录保存论文图表和生成脚本。
+本目录保存论文图表和生成脚本。所有图都能由仓库脚本重新生成，数据来源在下方列明。
 
 ## 命名规则
 
@@ -8,24 +8,35 @@
 fig_章节_序号_内容.png
 ```
 
-示例：
-
-```text
-fig_03_01_geometry.png
-fig_05_02_temperature_field.png
-fig_07_03_pareto_front.png
-```
-
-## 归档要求
-
-- 每张图都要能由脚本重新生成，图中使用的数据必须来自 `data/`。
-- 同一张图只保留一个当前版本；旧版本放入 `figures/archive/`，不覆盖历史结果。
-- 图中坐标轴、单位、图例和颜色在全文保持一致。
-- 论文中使用的最终图由 B 在合并阶段统一检查尺寸、字体和分辨率。
+章节和序号与论文中的图号一致，例如 `fig_03_06_mesh_convergence.png` 是第 3 章图 3-6。
 
 ## 当前图
 
-| 文件 | 内容 | 生成脚本 |
-|---|---|---|
-| `fig_03_01_geometry.png` | 二维铁心、窗口和主副绕组剖面 | `code/plot_geometry.py` |
+| 文件 | 论文图号 | 内容 | 生成脚本 |
+|---|---|---|---|
+| `fig_03_01_geometry.png` | 图 3-1 | 二维铁心、窗口和主副绕组剖面 | `code/plot_geometry.py` |
+| `fig_03_02_mesh.png` | 图 3-2 | S001 中等网格剖分 | `code/plot_femm_fields.py` |
+| `fig_03_03_bfield.png` | 图 3-3 | 铁心与窗口磁密分布 | `code/plot_femm_fields.py` |
+| `fig_03_04_fluxlines.png` | 图 3-4 | 磁力线分布 | `code/plot_femm_fields.py` |
+| `fig_03_05_eddy_density.png` | 图 3-5 | 归一化涡流损耗密度（`B^2` 代理） | `code/plot_femm_fields.py` |
+| `fig_03_06_mesh_convergence.png` | 图 3-6 | 中等网格相对细网格的偏差 | `code/plot_mesh_convergence.py` |
 
+## 生成命令
+
+```bash
+python code/plot_geometry.py
+python code/build_femm_model.py --sample-id S001 --mesh medium --figures --run
+python code/plot_femm_fields.py --case results/femm/S001
+python code/mesh_convergence.py --sample-id S001
+python code/plot_mesh_convergence.py
+```
+
+`plot_femm_fields.py` 依赖 `results/femm/S001/export/` 中的 `fields.csv`、`mesh_nodes.csv` 和 `mesh_elements.csv`，因此必须先带 `--figures` 跑一次 S001。
+
+## 归档要求
+
+- 每张图都要能由脚本重新生成，图中使用的数据必须来自 `data/` 或 `results/femm/`。
+- 同一张图只保留一个当前版本；旧版本放入 `figures/archive/`，不覆盖历史结果。
+- 图中坐标轴、单位、图例和颜色在全文保持一致。
+- 论文中使用的最终图由 B 在合并阶段统一检查尺寸、字体和分辨率。
+- 论文正文只引用当前文件，不引用预览图或临时渲染图。

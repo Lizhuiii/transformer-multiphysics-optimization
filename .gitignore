@@ -203,3 +203,8 @@ tmp/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Paper QA intermediates (final deliverable is Word only)
+paper/sections/*.pdf
+paper/sections/preview/
+

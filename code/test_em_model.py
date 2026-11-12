@@ -106,7 +106,10 @@ class TransformerDesignTests(unittest.TestCase):
         self.assertIn("sample_id,P_core,P_eddy,P_cu,P_total,B_max", lua)
         self.assertIn("local kh = 180", lua)
         self.assertIn("local core_loss_calibrated = true", lua)
-        self.assertIn('add_block_label(0, 0.156, "Core", "<None>", 0.002, 1, 0)', lua)
+        self.assertIn('mi_getmaterial("M-19 Steel")', lua)
+        self.assertIn('add_block_label(0, 0.156, "M-19 Steel", "<None>", 0.002, 1, 0)', lua)
+        self.assertIn('mi_addcircprop("secondary_left", 0, 1)', lua)
+        self.assertIn('mi_addcircprop("secondary_right", 0, 1)', lua)
         self.assertNotIn("io.open", lua)
 
     def test_uncalibrated_loss_is_marked_invalid(self) -> None:

@@ -1,88 +1,141 @@
 # 代码目录
 
-本目录保存电磁场、热场、耦合、代理模型和多目标优化代码。
+本目录保存电磁场、热场、耦合、代理模型和多目标优化代码。当前可运行的电磁场链路已由成员 A 完成，热场、代理模型和优化模块由 B、C 继续补充。
 
-## 计划模块
+## 运行环境
+
+- Windows 10/11，FEMM 4.2 已安装（本机路径为 `C:\femm42\bin\femm.exe`）。
+- Python 3.10 及以上，安装 `pywin32`、`numpy`、`matplotlib`。
+- 在仓库根目录运行脚本，路径和输出目录都按仓库根目录解释。
+
+先确认依赖可用：
+
+```bash
+python -c "import win32com.client, numpy, matplotlib; print('ok')"
+```
+
+FEMM 4.2 通过 COM 接口调用，Windows 上不要在命令行拼 `femm.exe lua-script=...`。脚本内部使用：
+
+```python
+import win32com.client
+app = win32com.client.Dispatch("femm.ActiveFEMM")
+app.mlab2femm("dofile('绝对路径/model.lua')")
+```
+
+## 当前文件
 
 | 文件 | 职责 | 负责人 |
 |---|---|---|
-| `em_model.py` | 设计变量、派生几何、绕组窗口检查和铜损估算 | A（江玉婷） |
-| `build_femm_model.py` | 根据 5 个设计变量生成 FEMM Lua 建模脚本 | A（江玉婷） |
-| `plot_geometry.py` | 绘制二维铁心、窗口和主副绕组剖面图 | A（江玉婷） |
-| `em_solver.py` | 电磁场计算、涡流与损耗提取（后续批量封装） | A |
-| `thermal_solver.py` | 温度场计算与边界条件 | B |
-| `coupling.py` | 损耗映射、Picard 耦合与能量守恒检查 | B |
-| `surrogate.py` | 数据划分、MLP 与物理约束代理模型 | C |
-| `optimize.py` | NSGA-II 多目标优化与 Pareto 分析 | C |
-| `plotting.py` | 论文图表统一生成 | 各模块负责人 |
+| `em_model.py` | 5 个设计变量、派生几何、绕组窗口检查、电流密度和铜损估算 | A（江玉婷） |
+| `build_femm_model.py` | 生成 FEMM Lua 模型；可加 `--run` 通过 COM 求解并导出结果 | A（江玉婷） |
+| `run_batch.py` | 读取 `data/design_samples.csv`，批量运行并合并 `data/fem_results.csv` | A（江玉婷） |
+| `mesh_convergence.py` | 对 S001 跑粗、中、细三套网格，输出偏差统计 | A（江玉婷） |
+| `plot_geometry.py` | 绘制铁心、窗口和主副绕组二维剖面 | A（江玉婷） |
+| `plot_femm_fields.py` | 从 `--figures` 导出的场数据生成网格、磁密、磁力线和损耗密度图 | A（江玉婷） |
+| `plot_mesh_convergence.py` | 绘制网格无关性偏差图 | A（江玉婷） |
+| `test_em_model.py` | 设计变量、几何、结果字段和脚本生成的自检 | A（江玉婷） |
+| `check_design_space.py` | 检查设计空间四个角的可行性 | A（江玉婷） |
+| `thermal_demo.py` | 热场边界条件演示，供 B 扩展 | B |
+| `surrogate.py`、`optimize.py` | 代理模型、NSGA-II 和 Pareto 分析（待实现） | C |
 
-## 开发约定
+## 单工况电磁计算
 
-- 所有随机过程固定 `seed = 42`，并记录软件版本和关键参数。
-- 模块之间只通过约定的 CSV 字段和函数输入输出连接，不直接修改对方文件。
-- 先保证单工况可运行，再扩展到批量计算和优化。
-- 提交前至少完成一次从原始样本到主结果图的复现检查。
-- 大型有限元工程文件不进入 Git，只提交求解脚本、参数配置和清理后的结果数据。
-
-## 当前可用脚本
-
-在仓库根目录运行：
+生成模型并直接求解：
 
 ```bash
-python code/em_model.py --demo
+python code/build_femm_model.py --sample-id S001 --mesh medium --figures --run
 ```
 
-该脚本只使用 Python 标准库，不依赖 FEMM，可以先用来检查设计变量和几何是否合理。
+输出在 `results/femm/S001/`：
 
-生成一版 FEMM 模型：
+- `model.lua`：完整 FEMM 建模脚本。
+- `model.fem`、`model.ans`：FEMM 工程和求解结果。
+- `design.json`：设计变量、几何坐标、材料、网格和损耗参数。
+- `fem_results.csv`：一行标准结果，可并入 `data/fem_results.csv`。
+- `diagnostics.csv`：铁心体积、`B_max`、`B_rms`、`J_max`、各绕组电流/磁链和损耗状态。
+- `export/`：`--figures` 生成的场采样和网格 CSV，供 Python 绘图。
+
+只生成脚本、不启动 FEMM 时去掉 `--run`。修改激励安匝数用 `--mmf`；默认 `1500 A-turns`（RMS）。
+
+## 批量样本
 
 ```bash
-python code/build_femm_model.py --sample-id S001
+python code/run_batch.py --mesh medium --keep-going
 ```
 
-输出在 `results/femm/S001/`，包括 `model.lua`、`design.json` 和运行说明。安装 FEMM 4.2 后可以加 `--run` 直接启动：
+脚本按 `sample_id` 更新总表，保留 B 已填写的 `T_max`、`T_avg`。常用参数：
 
 ```bash
-python code/build_femm_model.py --sample-id S001 --run
+python code/run_batch.py --mesh coarse --limit 2
+python code/run_batch.py --mesh medium --skip-existing --keep-going
+python code/run_batch.py --mesh medium --figures --keep-going
 ```
 
-FEMM 运行后会生成：
+`--keep-going` 表示单个样本失败后继续跑其余样本；`--skip-existing` 表示已有单工况结果时跳过重算。
 
-- `fem_results.csv`：可直接并入 `data/fem_results.csv` 的单行结果。
-- `diagnostics.csv`：铁心体积、`B_max`、`B_rms`、各绕组电路属性和损耗模型状态。
-
-网格档位用 `--mesh coarse|medium|fine` 选择。三套网格必须保持同一几何和激励：
+FEMM 系数确认后追加：
 
 ```bash
-python code/build_femm_model.py --sample-id S001 --mesh coarse
-python code/build_femm_model.py --sample-id S001 --mesh medium
-python code/build_femm_model.py --sample-id S001 --mesh fine
-```
-
-铁心损耗必须使用材料数据表中的 Steinmetz 系数，且三项同时提供：
-
-```bash
-python code/build_femm_model.py --sample-id S001 --mesh medium \
+python code/run_batch.py --mesh medium --keep-going \
   --core-kh KH --core-alpha ALPHA --core-ke KE
 ```
 
-未提供系数时，脚本仍会导出 `B_max`、`J_max` 和诊断量，但 `P_core`、`P_eddy`、`P_total` 写为 `nan`，`valid` 写为 `0`，防止未经标定的损耗进入训练集。
+三个系数必须同时给出，不能只给其中一两个。
 
-绘制几何图：
+## 网格无关性
+
+```bash
+python code/mesh_convergence.py --sample-id S001
+```
+
+脚本依次跑粗、中、细网格，默认把结果写到 `data/mesh_convergence.csv`。当前 S001 结果：
+
+| 网格 | 单元数 | 节点数 | B_max (T) | B_rms (T) | P_cu (W) |
+|---|---:|---:|---:|---:|---:|
+| coarse | 14 825 | 7 555 | 2.4971 | 1.6200 | 90.80 |
+| medium | 33 475 | 16 881 | 2.4911 | 1.6192 | 90.80 |
+| fine | 101 800 | 51 042 | 2.4345 | 1.6184 | 90.80 |
+
+中等网格相对细网格：`B_max` 偏差 2.27%，`B_rms` 偏差 0.05%，`P_cu` 偏差 0，满足 3% 判据。
+
+## 绘图
 
 ```bash
 python code/plot_geometry.py
+python code/plot_femm_fields.py --case results/femm/S001
+python code/plot_mesh_convergence.py
 ```
 
-运行自检：
+`plot_femm_fields.py` 需要该工况先带 `--figures` 求解。输出的图写入 `figures/`，论文中由 `make_chapter3.py` 引用。
+
+## 电磁模型约定
+
+- 铁心材料为 FEMM 材料库 `M-19 Steel`，直接使用其非线性 B-H 曲线，不使用线性 `mu_r = 5000`。线性材料会把 `B_max` 推到约 26.7 T，结果不可用。
+- 频率 50 Hz，二维平面模型，叠片深度 0.12 m。
+- 副边开路（`secondary_current_ratio = 0`），主边施加额定安匝建立铁心磁场。最初让主副边同时通反向电流会使磁通几乎抵消，`B_max` 仅约 0.006 T，不能作为铁心工作点。
+- 铜损按额定负载的 `I^2 R` 独立计算，不依赖副边是否开路；因此 `P_cu` 与 FEMM 中的副边电流为零并不矛盾。
+- 1500 A-turns 下 `B_max` 约为 2.43～2.54 T，铁心已进入饱和段。该工作点会压缩不同设计之间的磁场差异，后续应补充 600～900 A-turns 的低饱和对照样本。
+- `mi_setblockprop` 的 `automesh` 参数必须为 `0`。若写成 `1`，FEMM 会忽略 `meshsize`，粗、中、细三套网格会生成相同模型，网格无关性检查失效。
+
+## 铁损标定
+
+铁损采用 Steinmetz 后处理：
+
+```text
+p_hyst = k_h f B^alpha
+p_eddy = k_e f^2 B^2
+P_core = integral(p_hyst dV)
+P_eddy = integral(p_eddy dV)
+P_total = P_core + P_eddy + P_cu
+```
+
+`k_h`、`alpha`、`k_e` 必须来自 M-19 硅钢片数据表或老师给定参数，并记录来源、单位和适用频率范围。仓库不填猜测值。未标定时 `P_core`、`P_eddy`、`P_total` 写 `nan`，`valid = 0`，但 `B_max`、`B_rms`、`P_cu`、`J_max` 仍可用于分析和代理模型的特征输入。
+
+## 测试
 
 ```bash
 python code/test_em_model.py
+python -B -m py_compile code/build_femm_model.py code/run_batch.py code/mesh_convergence.py code/plot_femm_fields.py
 ```
 
-检查设计空间四角是否都可行：
-
-```bash
-python code/check_design_space.py
-```
-
+测试只检查几何、结果字段和脚本生成逻辑，不会自动启动 FEMM。真正的求解验证以 `diagnostics.csv` 和 `data/fem_results.csv` 为准。

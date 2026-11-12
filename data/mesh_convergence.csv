@@ -1,0 +1,4 @@
+sample_id,mesh,core_volume_m3,B_max_T,B_rms_T,P_cu_W,P_hyst_W,P_eddy_W,P_total_W,valid
+S001,coarse,0.01631232,2.4970513823,1.61995706282,90.7962398225,nan,nan,nan,0
+S001,medium,0.01631232,2.49111181776,1.6191727736,90.7962398225,nan,nan,nan,0
+S001,fine,0.01631232,2.43454191556,1.61843283409,90.7962398225,nan,nan,nan,0

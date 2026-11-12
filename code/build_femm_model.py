@@ -15,9 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import shutil
-import subprocess
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -74,6 +71,8 @@ def resolve_core_loss(
 
 def _n(value: float) -> str:
     """Format a number for Lua without locale-dependent separators."""
+    if value == 0.0:
+        value = 0.0
     return f"{value:.12g}"
 
 
@@ -168,6 +167,7 @@ def build_lua(
     diagnostics_path: Path | None = None,
     mesh_level: str = "medium",
     core_loss: CoreLossParameters | None = None,
+    export_data_dir: Path | None = None,
 ) -> str:
     """Build a complete FEMM Lua script for one operating point."""
     if mesh_level not in MESH_PRESETS:
@@ -204,19 +204,20 @@ def build_lua(
         f"-- sample_id: {sample_id}",
         "",
         "newdocument(0)",
+        f"local sample_id = {json.dumps(sample_id)}",
         f"mi_probdef({_n(design.frequency)}, \"meters\", \"planar\", 1e-8, "
         f"{_n(design.stack_depth)}, 30)",
         "",
-        "local nodes = {}",
-        "local segments = {}",
+        "nodes = {}",
+        "segments = {}",
         "",
-        "local function key(x, y)",
-        "  if math.abs(x) < 1e-12 then x = 0.0 end",
-        "  if math.abs(y) < 1e-12 then y = 0.0 end",
-        "  return string.format(\"%.12f,%.12f\", x, y)",
+        "function key(x, y)",
+        "  if abs(x) < 1e-12 then x = 0.0 end",
+        "  if abs(y) < 1e-12 then y = 0.0 end",
+        "  return format(\"%.12f,%.12f\", x, y)",
         "end",
         "",
-        "local function add_node(x, y)",
+        "function add_node(x, y)",
         "  local k = key(x, y)",
         "  if not nodes[k] then",
         "    nodes[k] = true",
@@ -224,7 +225,7 @@ def build_lua(
         "  end",
         "end",
         "",
-        "local function add_segment(x1, y1, x2, y2)",
+        "function add_segment(x1, y1, x2, y2)",
         "  add_node(x1, y1); add_node(x2, y2)",
         "  local a = key(x1, y1); local b = key(x2, y2)",
         "  local k = a < b and (a .. \"|\" .. b) or (b .. \"|\" .. a)",
@@ -234,18 +235,18 @@ def build_lua(
         "  end",
         "end",
         "",
-        "local function add_rect(x1, y1, x2, y2)",
+        "function add_rect(x1, y1, x2, y2)",
         "  add_segment(x1, y1, x2, y1)",
         "  add_segment(x2, y1, x2, y2)",
         "  add_segment(x2, y2, x1, y2)",
         "  add_segment(x1, y2, x1, y1)",
         "end",
         "",
-        "local function add_block_label(x, y, material, circuit, mesh_size, group, turns)",
+        "function add_block_label(x, y, material, circuit, mesh_size, group, turns)",
         "  mi_clearselected()",
         "  mi_addblocklabel(x, y)",
         "  mi_selectlabel(x, y)",
-        "  mi_setblockprop(material, 1, mesh_size, circuit, 0, group, turns)",
+        "  mi_setblockprop(material, 0, mesh_size, circuit, 0, group, turns)",
         "  mi_clearselected()",
         "end",
         "",
@@ -265,20 +266,21 @@ def build_lua(
 
     lines += [
         "",
-        "-- Materials: Cduct is in MS/m. Core is linear first; replace with",
-        "-- a nonlinear B-H curve after the geometry is validated.",
+        "-- Materials: Cduct is in MS/m. M-19 Steel carries the FEMM library",
+        "-- nonlinear B-H curve; the reported field is therefore saturation-aware.",
         "-- mi_addmaterial(name, mu_x, mu_y, H_c, J, Cduct, Lam_d, Phi_hmax,",
         "--                Lam_fill, Phi_hx, Phi_hy, NStrands, wire_d)",
         "mi_addmaterial(\"Air\", 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
         "mi_addmaterial(\"Copper\", 1, 1, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0)",
-        "mi_addmaterial(\"Core\", 5000, 5000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)",
+        f"mi_getmaterial({json.dumps(design.core_material)})",
         "",
         "-- Currents are per-turn currents. Each winding is split over two sides.",
-        "-- Current directions are opposite on the two sides of the central limb.",
+        "-- The secondary is open for core-field extraction; rated-load copper",
+        "-- loss is still reported separately by the I^2 R post-processing.",
         f"mi_addcircprop(\"primary_left\", {_n(design.current_rms)}, 1)",
         f"mi_addcircprop(\"primary_right\", {_n(-design.current_rms)}, 1)",
-        f"mi_addcircprop(\"secondary_left\", {_n(-design.current_rms)}, 1)",
-        f"mi_addcircprop(\"secondary_right\", {_n(design.current_rms)}, 1)",
+        f"mi_addcircprop(\"secondary_left\", {_n(-design.current_rms * design.secondary_current_ratio)}, 1)",
+        f"mi_addcircprop(\"secondary_right\", {_n(design.current_rms * design.secondary_current_ratio)}, 1)",
         "",
         "-- A_z = 0 on the outer boundary.",
         "-- mi_addboundprop(name, A0, A1, A2, Phi, Mu, Sig, c0, c1, w, h)",
@@ -293,7 +295,7 @@ def build_lua(
         "",
         "-- Block labels",
         set_label("air_outside", "Air", mesh_size=mesh["air"]),
-        set_label("core", "Core", group=1, mesh_size=mesh["core"]),
+        set_label("core", design.core_material, group=1, mesh_size=mesh["core"]),
         set_label("window_air_left", "Air", mesh_size=mesh["window_air"]),
         set_label("window_air_right", "Air", mesh_size=mesh["window_air"]),
         set_label("primary_left", "Copper", "primary_left", turns_per_side,
@@ -323,12 +325,12 @@ def build_lua(
         f"local p_cu_dc = {_n(design.copper_loss_estimate)}",
         f"local j_max = {_n(design.current_density)}",
         "",
-        "local function fmt(x)",
+        "function fmt(x)",
         "  if x == nil then return \"nan\" end",
-        "  return string.format(\"%.12g\", x)",
+        "  return format(\"%.12g\", x)",
         "end",
         "",
-        "local function write_quantity(handle, name, value, unit)",
+        "function write_quantity(handle, name, value, unit)",
         "  write(handle, name .. \",\" .. fmt(value) .. \",\" .. unit .. \"\\n\")",
         "end",
         "",
@@ -382,46 +384,121 @@ def build_lua(
         "  write_quantity(diagnostics, \"core_volume_m3\", core_volume, \"m^3\")",
         "  write_quantity(diagnostics, \"B_max_T\", b_max, \"T\")",
         "  write_quantity(diagnostics, \"B_rms_T\", b_rms, \"T\")",
-        "  write_quantity(diagnostics, \"P_hyst_W\", p_hyst, \"W\")",
-        "  write_quantity(diagnostics, \"P_eddy_W\", p_eddy, \"W\")",
+        "  local p_hyst_diag = core_loss_calibrated and p_hyst or nil",
+        "  local p_eddy_diag = core_loss_calibrated and p_eddy or nil",
+        "  local p_total_diag = core_loss_calibrated and p_total or nil",
+        "  write_quantity(diagnostics, \"P_hyst_W\", p_hyst_diag, \"W\")",
+        "  write_quantity(diagnostics, \"P_eddy_W\", p_eddy_diag, \"W\")",
         "  write_quantity(diagnostics, \"P_cu_W\", p_cu_dc, \"W\")",
-        "  write_quantity(diagnostics, \"P_total_W\", p_total, \"W\")",
+        "  write_quantity(diagnostics, \"P_total_W\", p_total_diag, \"W\")",
         "  write_quantity(diagnostics, \"J_max_A_m2\", j_max, \"A/m^2\")",
         "  write_quantity(diagnostics, \"valid\", valid, \"1\")",
         "  write(diagnostics, \"loss_model,\" .. (core_loss_calibrated and \"steinmetz\" "
         "or \"uncalibrated\") .. \",\\n\")",
-        "  local function write_circuit(name)",
+        "  function write_circuit(handle, name)",
         "    local i, v, flux = mo_getcircuitproperties(name)",
-        "    if i ~= nil then write_quantity(diagnostics, name .. \"_current_abs\", abs(i), \"A\") end",
-        "    if v ~= nil then write_quantity(diagnostics, name .. \"_voltage_abs\", abs(v), \"V\") end",
+        "    if i ~= nil then write_quantity(handle, name .. \"_current_abs\", abs(i), \"A\") end",
+        "    if v ~= nil then write_quantity(handle, name .. \"_voltage_abs\", abs(v), \"V\") end",
         "    if flux ~= nil then",
-        "      write_quantity(diagnostics, name .. \"_flux_linkage_abs\", abs(flux), \"Wb\")",
+        "      write_quantity(handle, name .. \"_flux_linkage_abs\", abs(flux), \"Wb\")",
         "    end",
         "  end",
-        "  write_circuit(\"primary_left\")",
-        "  write_circuit(\"primary_right\")",
-        "  write_circuit(\"secondary_left\")",
-        "  write_circuit(\"secondary_right\")",
+        "  write_circuit(diagnostics, \"primary_left\")",
+        "  write_circuit(diagnostics, \"primary_right\")",
+        "  write_circuit(diagnostics, \"secondary_left\")",
+        "  write_circuit(diagnostics, \"secondary_right\")",
         "  closefile(diagnostics)",
         "end",
         "",
     ]
+
+    if export_data_dir is not None:
+        export_data_dir.mkdir(parents=True, exist_ok=True)
+        field_path = (export_data_dir / "fields.csv").as_posix()
+        node_path = (export_data_dir / "mesh_nodes.csv").as_posix()
+        element_path = (export_data_dir / "mesh_elements.csv").as_posix()
+        lines += [
+            "-- Export field samples and mesh connectivity for Python plotting.",
+            f"local field_file = openfile({json.dumps(field_path)}, \"w\")",
+            "if field_file then",
+            "  write(field_file, \"x,y,A,Bmag\\n\")",
+            f"  local x1, y1, x2, y2 = {_n(air[0])}, {_n(air[1])}, {_n(air[2])}, {_n(air[3])}",
+            "  local nx, ny = 161, 161",
+            "  for i = 0, nx - 1 do",
+            "    local x = x1 + (x2 - x1) * i / (nx - 1)",
+            "    for j = 0, ny - 1 do",
+            "      local y = y1 + (y2 - y1) * j / (ny - 1)",
+            "      local A, B1, B2 = mo_getpointvalues(x, y)",
+            "      if B1 ~= nil then",
+            "        local bx = abs(B1); local by = abs(B2)",
+            "        local bmag = sqrt(bx * bx + by * by)",
+            "        write(field_file, format(\"%.9g,%.9g,%.9g,%.9g\\n\", x, y, A, bmag))",
+            "      end",
+            "    end",
+            "  end",
+            "  closefile(field_file)",
+            "end",
+            "",
+            f"local node_file = openfile({json.dumps(node_path)}, \"w\")",
+            "if node_file then",
+            "  write(node_file, \"id,x,y\\n\")",
+            "  for n = 1, mo_numnodes() do",
+            "    local x, y = mo_getnode(n)",
+            "    write(node_file, format(\"%d,%.9g,%.9g\\n\", n, x, y))",
+            "  end",
+            "  closefile(node_file)",
+            "end",
+            "",
+            f"local element_file = openfile({json.dumps(element_path)}, \"w\")",
+            "if element_file then",
+            "  write(element_file, \"n1,n2,n3,group\\n\")",
+            "  for k = 1, mo_numelements() do",
+            "    local p1, p2, p3, x, y, area, group = mo_getelement(k)",
+            "    write(element_file, format(\"%d,%d,%d,%d\\n\", p1, p2, p3, group))",
+            "  end",
+            "  closefile(element_file)",
+            "end",
+            "",
+        ]
     return "\n".join(lines)
 
 
-def find_femm(explicit: str | None = None) -> str | None:
-    candidates = [
-        explicit,
-        os.environ.get("FEMM_EXE"),
-        r"C:\Program Files\FEMM 4.2\femm.exe",
-        r"C:\Program Files (x86)\FEMM 4.2\femm.exe",
-        r"C:\Program Files\FEMM 4.2\bin\femm.exe",
-        shutil.which("femm"),
-    ]
-    for candidate in candidates:
-        if candidate and Path(candidate).is_file():
-            return str(Path(candidate))
-    return None
+def run_lua_script(
+    lua_path: Path,
+    expected_outputs: tuple[Path, ...] = (),
+    hidden: bool = True,
+) -> None:
+    """Run a generated script through FEMM's COM interface.
+
+    FEMM 4.2 on Windows does not accept ``-lua`` from the command line in the
+    same way as the documented newer interface. The ActiveFEMM COM object is
+    the reliable route and also lets batch jobs reuse one FEMM process.
+    """
+    try:
+        import win32com.client
+    except ImportError as exc:
+        raise RuntimeError(
+            "pywin32 is required to launch FEMM on Windows; install pywin32 "
+            "or run the generated model.lua manually from FEMM."
+        ) from exc
+
+    app = win32com.client.Dispatch("femm.ActiveFEMM")
+    app.mlab2femm("mi_close()")
+    app.mlab2femm(f"setcurrentdirectory('{Path.cwd().as_posix()}')")
+    if hidden:
+        app.mlab2femm("main_minimize()")
+    result = app.mlab2femm(f"dofile('{lua_path.resolve().as_posix()}')")
+    app.mlab2femm("mi_close()")
+    if result and "error" in result.lower():
+        # FEMM 4.2 can leave a stale "data file must be loaded" message after a
+        # successful scripted solve. Accept it only when every expected result
+        # file was actually written.
+        complete = expected_outputs and all(
+            path.exists() and path.stat().st_size > 0 for path in expected_outputs
+        )
+        if not complete:
+            raise RuntimeError(result.strip())
+        print(f"FEMM warning (results were written): {result.strip()}")
 
 
 def main() -> int:
@@ -433,14 +510,17 @@ def main() -> int:
     parser.add_argument("--turns", type=int, default=300)
     parser.add_argument("--wire-r", type=float, default=0.001)
     parser.add_argument("--h-conv", type=float, default=10.0)
+    parser.add_argument("--mmf", type=float, default=1500.0,
+                        help="excitation MMF in A-turns (RMS)")
     parser.add_argument("--mesh", choices=sorted(MESH_PRESETS), default="medium")
+    parser.add_argument("--figures", action="store_true",
+                        help="export field and mesh CSV data for Python plotting")
     parser.add_argument("--core-kh", type=float, default=None,
                         help="Steinmetz hysteresis coefficient (datasheet)")
     parser.add_argument("--core-alpha", type=float, default=None,
                         help="Steinmetz flux-density exponent (datasheet)")
     parser.add_argument("--core-ke", type=float, default=None,
                         help="Steinmetz eddy-current coefficient (datasheet)")
-    parser.add_argument("--femm-exe", default=None, help="Path to femm.exe")
     parser.add_argument("--run", action="store_true", help="Launch FEMM after generation")
     args = parser.parse_args()
 
@@ -450,6 +530,7 @@ def main() -> int:
         turns=args.turns,
         wire_r=args.wire_r,
         h_conv=args.h_conv,
+        mmf_rms=args.mmf,
     )
     design.validate()
     geometry = build_geometry(design)
@@ -464,6 +545,7 @@ def main() -> int:
     fem_path = case_dir / "model.fem"
     result_path = case_dir / "fem_results.csv"
     diagnostics_path = case_dir / "diagnostics.csv"
+    export_data_dir = case_dir / "export" if args.figures else None
 
     lua_text = build_lua(
         design,
@@ -474,6 +556,7 @@ def main() -> int:
         diagnostics_path=diagnostics_path,
         mesh_level=args.mesh,
         core_loss=core_loss,
+        export_data_dir=export_data_dir,
     )
     lua_path.write_text(lua_text, encoding="utf-8")
 
@@ -516,15 +599,15 @@ def main() -> int:
     print(f"Expected results: {result_path.resolve()}")
 
     if args.run:
-        femm = find_femm(args.femm_exe)
-        if not femm:
-            print("FEMM executable not found. Set FEMM_EXE or pass --femm-exe.", file=sys.stderr)
+        try:
+            run_lua_script(lua_path, (result_path, diagnostics_path))
+        except RuntimeError as exc:
+            print(f"FEMM run failed: {exc}", file=sys.stderr)
             return 2
-        print(f"Launching FEMM: {femm}")
-        subprocess.run([femm, "-lua", str(lua_path.resolve())], check=False)
 
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

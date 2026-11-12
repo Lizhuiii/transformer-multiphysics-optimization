@@ -39,6 +39,8 @@ class TransformerDesign:
     window_w_ratio: float = 1.00
     mmf_rms: float = 1500.0
     rho_cu: float = 1.72e-8
+    secondary_current_ratio: float = 0.0
+    core_material: str = "M-19 Steel"
 
     @property
     def yoke_h(self) -> float:
@@ -128,6 +130,10 @@ class TransformerDesign:
             raise ValueError("h_conv must be positive")
         if not 0.0 < self.fill_factor <= 1.0:
             raise ValueError("fill_factor must be in (0, 1]")
+        if not 0.0 <= self.secondary_current_ratio <= 1.0:
+            raise ValueError("secondary_current_ratio must be in [0, 1]")
+        if not self.core_material:
+            raise ValueError("core_material must not be empty")
         if self.wire_pack_thickness > self.side_radial_build:
             raise ValueError(
                 "copper pack is thicker than the allocated winding slot; "
@@ -169,6 +175,8 @@ class TransformerDesign:
             "resistance_per_winding_ohm": self.resistance_per_winding,
             "copper_loss_estimate_W": self.copper_loss_estimate,
             "core_cross_section_m2": self.core_cross_section,
+            "secondary_current_ratio": self.secondary_current_ratio,
+            "core_material": self.core_material,
         }
 
 
@@ -179,6 +187,7 @@ def main() -> None:
     parser.add_argument("--turns", type=int, default=300)
     parser.add_argument("--wire-r", type=float, default=0.001)
     parser.add_argument("--h-conv", type=float, default=10.0)
+    parser.add_argument("--mmf", type=float, default=1500.0, help="rated MMF in A-turns (RMS)")
     parser.add_argument("--demo", action="store_true", help="print the default design")
     args = parser.parse_args()
 
@@ -188,6 +197,7 @@ def main() -> None:
         turns=args.turns,
         wire_r=args.wire_r,
         h_conv=args.h_conv,
+        mmf_rms=args.mmf,
     )
     design.validate()
     print(json.dumps(design.summary(), ensure_ascii=False, indent=2))

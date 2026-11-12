@@ -1,6 +1,6 @@
 # 数据目录
 
-本目录保存设计变量、有限元结果和 Pareto 解数据。
+本目录保存设计变量、有限元结果和 Pareto 解数据。所有数值按仓库约定使用 SI 单位，论文展示时可以换算为 mm、kW 和 °C。
 
 ## 文件约定
 
@@ -30,28 +30,53 @@ sample_id, P_core, P_eddy, P_cu, P_total, B_max, T_max, T_avg, J_max, valid
 
 - `P_core`：铁心磁滞损耗，W。
 - `P_eddy`：铁心涡流损耗，W。
-- `P_cu`：绕组铜损，W；当前由均匀化绕组的 `I²R` 估算。
+- `P_cu`：绕组铜损，W；当前按额定负载的均匀化绕组 `I^2 R` 估算。
 - `P_total = P_core + P_eddy + P_cu`，W。
 - `B_max`：铁心单元质心磁密幅值最大值，T。
 - `J_max`：导线内最大电流密度，A/m²。
 - `T_max`、`T_avg`：A 留空，由 B 的热场计算补齐，°C。
 - `valid = 1` 仅表示电磁结果完整且铁损系数已标定；未标定时保留场量，但损耗列写 `nan`、`valid = 0`。
 
-铁心损耗采用 Steinmetz 后处理：
+`mesh_convergence.csv`：
 
 ```text
-p_core = k_h f B^alpha
-p_eddy = k_e f² B²
-P_core = ∫ p_core dV,  P_eddy = ∫ p_eddy dV
+sample_id, mesh, core_volume_m3, B_max_T, B_rms_T, P_cu_W, P_hyst_W, P_eddy_W, P_total_W, valid
 ```
 
-`k_h`、`alpha`、`k_e` 必须来自所用硅钢片的数据表或老师给定参数，仓库不填猜测值。对应数据记录至少应注明材料牌号、频率适用范围和来源。
+记录 S001 在粗、中、细三套网格下的铁心体积、磁密和损耗。当前铁损未标定，`P_hyst_W`、`P_eddy_W`、`P_total_W` 为 `nan`，`valid = 0`。网格无关性以 `B_max`、`B_rms` 和 `P_cu` 判断；铁损系数确认后再补损耗列。
 
 `pareto_points.csv`：
 
 ```text
 sample_id, x_1, x_2, x_3, x_4, x_5, P_total, delta_T_max, source
 ```
+
+## 当前样本状态
+
+首批 S001～S005 已完成真实 FEMM 求解，结果已写入 `fem_results.csv`：
+
+| 样本 | B_max (T) | B_rms (T) | P_cu (W) | J_max (A/mm²) | valid |
+|---|---:|---:|---:|---:|---:|
+| S001 | 2.4911 | 1.6192 | 90.80 | 1.59 | 0 |
+| S002 | 2.5380 | 1.6506 | 437.56 | 9.55 | 0 |
+| S003 | 2.4285 | 1.5745 | 52.04 | 0.66 | 0 |
+| S004 | 2.4655 | 1.6096 | 246.49 | 3.90 | 0 |
+| S005 | 2.5155 | 1.6080 | 78.62 | 1.31 | 0 |
+
+铁损列仍为 `nan`，原因是 M-19 的 `k_h`、`alpha`、`k_e` 尚未确认。`valid = 0` 不是求解失败；磁场、铜损和电流密度均已得到，只是总损耗尚未闭合。系数确认后重跑并补齐 `P_core`、`P_eddy`、`P_total`，再把 `valid` 置为 1。
+
+## 铁损计算口径
+
+铁心损耗采用 Steinmetz 后处理：
+
+```text
+p_core = k_h f B^alpha
+p_eddy = k_e f^2 B^2
+P_core = integral(p_core dV)
+P_eddy = integral(p_eddy dV)
+```
+
+`k_h`、`alpha`、`k_e` 必须来自所用硅钢片的数据表或老师给定参数，仓库不填猜测值。对应数据记录至少应注明材料牌号、频率适用范围和来源。
 
 ## 单位与质量要求
 
@@ -60,4 +85,4 @@ sample_id, x_1, x_2, x_3, x_4, x_5, P_total, delta_T_max, source
 - 训练、验证、测试集的划分索引必须单独保存，避免重复调参造成数据泄漏。
 - 所有字段名、单位和样本编号以本文件为准，变更前先在组内确认。
 - `data/raw/` 用于大型原始导出文件，不提交到 Git；清理后的 CSV 可以提交。
-
+- 含 `nan` 的行不能作为 C 的代理模型训练标签。C 只能使用 `B_max`、`B_rms`、`P_cu`、`J_max` 等已验证字段，或等铁损标定完成后再训练总损耗模型。
