@@ -1,5 +1,5 @@
 # 代码目录
-> 2026-11-17 核对更新：旧场解使用 RMS/峰值与半匝数混合约定，需按 v2 重算；S001～S005 数值是旧版本；第2章和第3章理论已修订，v2数值待重算。当前 M-19 片厚 0.635 mm，查得的约 0.36 mm 损耗候选参数不能直接使用。以 [激励与铁损核实记录](../docs/成员A_激励核对与铁损资料核实_20261117.md) 为最新技术状态。
+> 2026-11-17 新结果：v2八档励磁扫描及25、50、100 RMS A·turn三组网格验证已完成；三组磁密偏差满足当前3%判据。S001～S005设计批量表仍为旧版本，额定点及铁损未定。以[本轮实算核验](../docs/成员A_v2实算结果核验.md)和新版第3章为当前状态，下文旧数值仅供追溯。
 
 
 本目录保存电磁场、热场、耦合、代理模型和多目标优化代码。当前可运行的电磁场链路已由成员 A 完成，热场、代理模型和优化模块由 B、C 继续补充。
@@ -69,11 +69,10 @@ python code/run_batch.py --mesh medium --keep-going
 
 ```bash
 python code/run_batch.py --mesh coarse --limit 2
-python code/run_batch.py --mesh medium --skip-existing --keep-going
 python code/run_batch.py --mesh medium --figures --keep-going
 ```
 
-`--keep-going` 表示单个样本失败后继续跑其余样本；`--skip-existing` 表示已有单工况结果时跳过重算。
+`--keep-going` 表示单个样本失败后继续跑其余样本；`--skip-existing` 当前已禁用，防止复用不同配置的旧结果。
 
 FEMM 系数确认后追加：
 
@@ -141,3 +140,7 @@ python -B -m py_compile code/build_femm_model.py code/run_batch.py code/mesh_con
 ```
 
 测试只检查几何、结果字段和脚本生成逻辑，不会自动启动 FEMM。真正的求解验证以 `diagnostics.csv` 和 `data/fem_results.csv` 为准。
+
+## v2结果汇总与重绘
+
+运行 `python code/summarize_v2_results.py` 可从已提交的摘要CSV重绘两张v2新图，不执行FEMM。默认新版单工况目录为`results/femm_v2/`，批量表为`data/fem_results_v2.csv`，网格表为`data/mesh_convergence_v2.csv`；旧版本同名目录和表不要混用。最终工作点未选定，不能把改变励磁带来的铜损降低解释为同输出节能。
