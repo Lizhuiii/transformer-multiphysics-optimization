@@ -1,0 +1,28 @@
+{
+  "model_revision": "em-v2-peak-full-turns",
+  "sources": [
+    {
+      "filename": "20261117_181631_992381.zip",
+      "sha256": "5a853ab89fc5e360b4f0b425dd9815d7c6b2bacc1f073dc3d112d485d3b51fd3",
+      "root": "20261117_181631_992381/"
+    },
+    {
+      "filename": "mesh_check_25(1).zip",
+      "sha256": "b8ebdfcad6e8337b2f0f48c42274bd79ca2a7b68d921157341dc82bea4b2a2cc",
+      "root": "mesh_check_25/"
+    },
+    {
+      "filename": "mesh_check_50.zip",
+      "sha256": "3cd672d31711969b8c9a056c7cf9133d1eba937b956a0734ec0ddd34072d49e7",
+      "root": "mesh_check_50/"
+    },
+    {
+      "filename": "mesh_check_100.zip",
+      "sha256": "d4d1a3a0889ad5d13174b3ad7387d01d36ecd5155babe6e53baec53484d489de",
+      "root": "mesh_check_100/"
+    }
+  ],
+  "loss_status": "uncalibrated",
+  "working_point": "not_selected",
+  "error_reference": "abs(Q_mesh-Q_fine)/abs(Q_fine)*100"
+}
