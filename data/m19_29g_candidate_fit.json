@@ -1,0 +1,23 @@
+{
+  "status": "reference_candidate_only_not_current_model_calibration",
+  "source": "MIT OCW Lamination Steels Third Edition, M-19 29 gauge, table p.5",
+  "thickness_mm": 0.3556,
+  "density_kg_m3": 7650.0,
+  "B_range_T": [
+    0.4,
+    1.7
+  ],
+  "frequency_range_Hz": [
+    50.0,
+    100.0
+  ],
+  "fit_method": "positive two-term loss separation, log least squares",
+  "kh_W_kg_Hz_Talpha": 0.019134691360451407,
+  "alpha": 1.7597563522533033,
+  "ke_W_kg_Hz2_T2": 8.739515030954453e-05,
+  "kh_W_m3_Hz_Talpha": 146.38038890745327,
+  "ke_W_m3_Hz2_T2": 0.6685728998680156,
+  "fit_MAPE_pct": 5.165721470987253,
+  "fit_max_relative_error_pct": 8.16407169311153,
+  "qualification": "in-sample fit only; empirical separation, not measured hysteresis/eddy components; no extrapolation to 2.5 T or thickness 0.635 mm"
+}

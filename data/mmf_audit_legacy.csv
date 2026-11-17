@@ -1,0 +1,5 @@
+sample_id,input_mmf_label,actual_side_peak_Aturn,actual_side_rms_Aturn,B_max_T,B_spatial_rms_T,P_cu_formula_W,mesh,status,source
+M400,400.0,200.0,141.42135623730948,2.23228408547,1.3635232364,6.45662149849,coarse,legacy_excitation_requires_rerun,results/mmf_probe/M400
+M600,600.0,300.0,212.13203435596424,2.34037762202,1.47521721137,14.5273983716,coarse,legacy_excitation_requires_rerun,results/mmf_probe/M600
+M800,800.0,400.0,282.84271247461896,2.40004807594,1.52777309027,25.826485994,coarse,legacy_excitation_requires_rerun,results/mmf_probe/M800
+S001,1500.0,750.0,530.3300858899106,2.4970513823,1.61995706282,90.7962398225,coarse,legacy_excitation_requires_rerun,results/mesh_convergence/coarse/S001
