@@ -45,8 +45,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="FEMM mesh convergence check")
     parser.add_argument("--sample-id", default="S001")
     parser.add_argument("--samples", type=Path, default=repo_root / "data/design_samples.csv")
-    parser.add_argument("--workdir", type=Path, default=repo_root / "results/mesh_convergence")
-    parser.add_argument("--output", type=Path, default=repo_root / "data/mesh_convergence.csv")
+    parser.add_argument("--workdir", type=Path, default=repo_root / "results/mesh_convergence_v2")
+    parser.add_argument("--output", type=Path, default=repo_root / "data/mesh_convergence_v2.csv")
+    parser.add_argument("--mmf", type=float, default=1500.0)
     parser.add_argument("--core-kh", default=None)
     parser.add_argument("--core-alpha", default=None)
     parser.add_argument("--core-ke", default=None)
@@ -69,7 +70,7 @@ def main() -> int:
     for mesh in MESHES:
         outdir = args.workdir / mesh
         print(f"Running {args.sample_id} on {mesh} mesh")
-        command = build_command(sample, script, outdir, mesh, core_loss, figures=False)
+        command = build_command(sample, script, outdir, mesh, core_loss, figures=False, mmf=args.mmf)
         subprocess.run(command, cwd=repo_root, check=True)
         diagnostics = read_diagnostics(outdir / args.sample_id / "diagnostics.csv")
         rows.append(

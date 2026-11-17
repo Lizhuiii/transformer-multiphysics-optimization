@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 from dataclasses import dataclass
-from math import pi
+from math import pi, sqrt, isfinite
 
 
 @dataclass(frozen=True)
@@ -105,6 +105,11 @@ class TransformerDesign:
         return self.mmf_rms / self.turns
 
     @property
+    def current_peak(self) -> float:
+        """FEMM AC circuit currents are peak amplitudes, not RMS."""
+        return sqrt(2.0) * self.current_rms if self.frequency > 0 else self.current_rms
+
+    @property
     def current_density(self) -> float:
         return self.current_rms / self.wire_area
 
@@ -118,6 +123,10 @@ class TransformerDesign:
         return self.core_w * self.stack_depth
 
     def validate(self) -> None:
+        if not isfinite(self.mmf_rms) or self.mmf_rms <= 0:
+            raise ValueError("mmf_rms must be finite and positive")
+        if not isfinite(self.frequency) or self.frequency < 0:
+            raise ValueError("frequency must be finite and non-negative")
         if self.core_w <= 0:
             raise ValueError("core_w must be positive")
         if self.window_h <= 2.0 * self.clearance:
@@ -171,6 +180,7 @@ class TransformerDesign:
             "wire_pack_thickness_m": self.wire_pack_thickness,
             "mean_turn_length_m": self.mean_turn_length,
             "current_rms_A": self.current_rms,
+            "current_peak_A": self.current_peak,
             "current_density_A_m2": self.current_density,
             "resistance_per_winding_ohm": self.resistance_per_winding,
             "copper_loss_estimate_W": self.copper_loss_estimate,

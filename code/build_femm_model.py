@@ -25,6 +25,8 @@ except ImportError:  # Allows importing as ``code.build_femm_model``.
     from code.em_model import TransformerDesign
 
 
+MODEL_REVISION = "em-v2-peak-full-turns"
+
 MESH_PRESETS: dict[str, dict[str, float]] = {
     "coarse": {"core": 0.008, "winding": 0.008, "window_air": 0.015, "air": 0.025},
     "medium": {"core": 0.004, "winding": 0.004, "window_air": 0.010, "air": 0.020},
@@ -184,7 +186,9 @@ def build_lua(
     core = geometry["core"]
     left_window = geometry["left_window"]
     right_window = geometry["right_window"]
-    turns_per_side = design.turns / 2.0
+    # Each planar block is one cross-section of ALL N turns of a closed coil.
+    # The return side carries the same N conductors, not N/2.
+    turns_per_side = design.turns
 
     def lua_point(point: tuple[float, float]) -> str:
         return f"{_n(point[0])}, {_n(point[1])}"
@@ -274,13 +278,13 @@ def build_lua(
         "mi_addmaterial(\"Copper\", 1, 1, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0)",
         f"mi_getmaterial({json.dumps(design.core_material)})",
         "",
-        "-- Currents are per-turn currents. Each winding is split over two sides.",
+        "-- FEMM AC currents are PEAK per-turn currents; both sides contain N turns.",
         "-- The secondary is open for core-field extraction; rated-load copper",
         "-- loss is still reported separately by the I^2 R post-processing.",
-        f"mi_addcircprop(\"primary_left\", {_n(design.current_rms)}, 1)",
-        f"mi_addcircprop(\"primary_right\", {_n(-design.current_rms)}, 1)",
-        f"mi_addcircprop(\"secondary_left\", {_n(-design.current_rms * design.secondary_current_ratio)}, 1)",
-        f"mi_addcircprop(\"secondary_right\", {_n(design.current_rms * design.secondary_current_ratio)}, 1)",
+        f"mi_addcircprop(\"primary_left\", {_n(design.current_peak)}, 1)",
+        f"mi_addcircprop(\"primary_right\", {_n(-design.current_peak)}, 1)",
+        f"mi_addcircprop(\"secondary_left\", {_n(-design.current_peak * design.secondary_current_ratio)}, 1)",
+        f"mi_addcircprop(\"secondary_right\", {_n(design.current_peak * design.secondary_current_ratio)}, 1)",
         "",
         "-- A_z = 0 on the outer boundary.",
         "-- mi_addboundprop(name, A0, A1, A2, Phi, Mu, Sig, c0, c1, w, h)",
@@ -314,7 +318,7 @@ def build_lua(
         "mo_smooth(\"off\")",
         "",
         "-- Post-processing: FEMM uses complex values for time-harmonic fields;",
-        "-- abs() returns the phasor magnitude. Each triangle contributes",
+        "-- abs() returns the PEAK phasor magnitude. Each triangle contributes",
         "-- area * depth to the volume integral, using values at its centroid.",
         f"local mesh_level = {json.dumps(mesh_level)}",
         f"local core_loss_calibrated = {'true' if core_loss_enabled else 'false'}",
@@ -380,6 +384,9 @@ def build_lua(
         "  write(diagnostics, \"sample_id,\" .. sample_id .. \",\\n\")",
         "  write(diagnostics, \"mesh_level,\" .. mesh_level .. \",\\n\")",
         "  write_quantity(diagnostics, \"solver_frequency_hz\", problem_freq, \"Hz\")",
+        f"  write_quantity(diagnostics, \"specified_mmf_rms_Aturn\", {_n(design.mmf_rms)}, \"Aturn\")",
+        f"  write_quantity(diagnostics, \"circuit_current_peak_A\", {_n(design.current_peak)}, \"A\")",
+        f"  write_quantity(diagnostics, \"turns_each_cross_section\", {_n(turns_per_side)}, \"1\")",
         "  write_quantity(diagnostics, \"stack_depth_m\", depth, \"m\")",
         "  write_quantity(diagnostics, \"core_volume_m3\", core_volume, \"m^3\")",
         "  write_quantity(diagnostics, \"B_max_T\", b_max, \"T\")",
@@ -504,7 +511,7 @@ def run_lua_script(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate a FEMM model for one design")
     parser.add_argument("--sample-id", default="S001")
-    parser.add_argument("--outdir", type=Path, default=Path("results/femm"))
+    parser.add_argument("--outdir", type=Path, default=Path("results/femm_v2"))
     parser.add_argument("--core-w", type=float, default=0.12)
     parser.add_argument("--window-h", type=float, default=0.24)
     parser.add_argument("--turns", type=int, default=300)
@@ -566,6 +573,7 @@ def main() -> int:
         "summary": design.summary(),
         "geometry": geometry,
         "mesh_level": args.mesh,
+        "model_revision": MODEL_REVISION,
         "mesh_sizes_m": MESH_PRESETS[args.mesh],
         "core_loss": core_loss.as_dict() if core_loss else None,
         "files": {

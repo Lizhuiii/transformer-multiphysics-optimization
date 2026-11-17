@@ -88,6 +88,7 @@ def build_command(
     mesh: str,
     core_loss: tuple[str, str, str] | None,
     figures: bool,
+    mmf: float = 1500.0,
 ) -> list[str]:
     command = [
         sys.executable,
@@ -108,6 +109,8 @@ def build_command(
         sample["wire_r"],
         "--h-conv",
         sample["h_conv"],
+        "--mmf",
+        str(mmf),
         "--run",
     ]
     if core_loss:
@@ -128,8 +131,9 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description="Batch FEMM runs and result merge")
     parser.add_argument("--samples", type=Path, default=repo_root / "data/design_samples.csv")
-    parser.add_argument("--results", type=Path, default=repo_root / "data/fem_results.csv")
-    parser.add_argument("--outdir", type=Path, default=repo_root / "results/femm")
+    parser.add_argument("--results", type=Path, default=repo_root / "data/fem_results_v2.csv")
+    parser.add_argument("--outdir", type=Path, default=repo_root / "results/femm_v2")
+    parser.add_argument("--mmf", type=float, default=1500.0)
     parser.add_argument("--mesh", choices=("coarse", "medium", "fine"), default="medium")
     parser.add_argument("--core-kh", default=None)
     parser.add_argument("--core-alpha", default=None)
@@ -139,6 +143,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--keep-going", action="store_true")
     args = parser.parse_args()
+    if args.skip_existing:
+        parser.error("--skip-existing is disabled until revision/configuration-aware caching is implemented")
 
     loss_values = (args.core_kh, args.core_alpha, args.core_ke)
     if any(value is not None for value in loss_values) and not all(
@@ -164,7 +170,7 @@ def main() -> int:
             print(f"[{index}/{len(samples)}] {sample_id}: existing result, skipped")
         else:
             print(f"[{index}/{len(samples)}] {sample_id}: running FEMM ({args.mesh})")
-            command = build_command(sample, script, args.outdir, args.mesh, core_loss, args.figures)
+            command = build_command(sample, script, args.outdir, args.mesh, core_loss, args.figures, mmf=args.mmf)
             try:
                 subprocess.run(command, cwd=repo_root, check=True)
             except subprocess.CalledProcessError as exc:

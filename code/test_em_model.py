@@ -84,8 +84,8 @@ class TransformerDesignTests(unittest.TestCase):
         )
         for name in ("primary_left", "primary_right", "secondary_left", "secondary_right"):
             self.assertIn(f'mi_addcircprop("{name}"', lua)
-        self.assertIn('mi_addcircprop("primary_left", 5, 1)', lua)
-        self.assertIn('mi_addcircprop("primary_right", -5, 1)', lua)
+        self.assertIn('mi_addcircprop("primary_left", 7.07106781187, 1)', lua)
+        self.assertIn('mi_addcircprop("primary_right", -7.07106781187, 1)', lua)
 
     def test_lua_exports_core_loss_and_field_quantities(self) -> None:
         design = TransformerDesign()
