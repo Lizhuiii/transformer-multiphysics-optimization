@@ -1,4 +1,6 @@
 # 数据—物理双驱动的变压器多物理场电磁热耦合优化
+> 2026-11-17 核对更新：旧场解使用 RMS/峰值与半匝数混合约定，需按 v2 重算；现有 Word 和 S001～S005 数值是旧版本。当前 M-19 片厚 0.635 mm，查得的约 0.36 mm 损耗候选参数不能直接使用。以 [激励与铁损核实记录](docs/成员A_激励核对与铁损资料核实_20261117.md) 为最新技术状态。
+
 
 > 微分方程课程论文 · 题目9
 
@@ -108,5 +110,5 @@ python code/test_em_model.py
 
 第一条命令检查默认设计，第二条生成并求解 S001 电磁模型，第三条运行几何与导出逻辑自检。批量计算用 `python code/run_batch.py --mesh medium --keep-going`，网格验证用 `python code/mesh_convergence.py --sample-id S001`。
 
-当前电磁结果已写入 `data/fem_results.csv`。M-19 铁损系数尚未确认，`P_core`、`P_eddy`、`P_total` 为 `nan`、`valid = 0`；系数确认前不要把含 `nan` 的行用于代理模型训练。
+历史电磁结果已写入 `data/fem_results.csv`。M-19 铁损系数尚未确认，`P_core`、`P_eddy`、`P_total` 为 `nan`、`valid = 0`；系数确认前不要把含 `nan` 的行用于代理模型训练。
 
