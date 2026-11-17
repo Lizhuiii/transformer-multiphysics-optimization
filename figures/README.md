@@ -40,3 +40,9 @@ python code/plot_mesh_convergence.py
 - 图中坐标轴、单位、图例和颜色在全文保持一致。
 - 论文中使用的最终图由 B 在合并阶段统一检查尺寸、字体和分辨率。
 - 论文正文只引用当前文件，不引用预览图或临时渲染图。
+
+## v2实际求解结果图
+
+- `fig_03_08_mmf_sweep_v2.png`：八档修正励磁扫描，对应新版第3章图3-1。
+- `fig_03_09_mesh_v2.png`：25、50、100 RMS A·turn中网格相对细网格的偏差，对应新版第3章图3-2。
+- 重绘命令：`python code/summarize_v2_results.py`。读取已提交的两份`*_v2_checked.csv`汇总；来源校验值见`data/v2_result_sources.json`。旧图编号仅用于历史稿，不再与新版章内图号一一对应。
