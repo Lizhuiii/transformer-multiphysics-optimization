@@ -1,0 +1,174 @@
+{
+  "interface_version": "thermal-handoff-v1",
+  "case_id": "S001_INTERFACE_50_MEDIUM",
+  "purpose": "copper_only_mapping_test_not_rated_operation",
+  "model_revision": "em-v2-peak-full-turns",
+  "source": {
+    "zip_filename": "mesh_check_50.zip",
+    "zip_sha256": "3cd672d31711969b8c9a056c7cf9133d1eba937b956a0734ec0ddd34072d49e7",
+    "internal_case_path": "mesh_check_50/medium/S001/",
+    "nodes": 16881,
+    "elements": 33475
+  },
+  "units": {
+    "length": "m",
+    "power": "W",
+    "volume_heat_source": "W/m^3",
+    "volume": "m^3"
+  },
+  "design": {
+    "core_w": 0.12,
+    "window_h": 0.24,
+    "turns": 300,
+    "wire_r": 0.001,
+    "h_conv": 10.0,
+    "frequency": 50.0,
+    "stack_depth": 0.12,
+    "clearance": 0.01,
+    "fill_factor": 0.6,
+    "winding_gap": 0.004,
+    "winding_width_fraction": 0.72,
+    "outer_limb_ratio": 0.6,
+    "yoke_ratio": 0.6,
+    "window_w_ratio": 1.0,
+    "mmf_rms": 50.0,
+    "rho_cu": 1.72e-08,
+    "secondary_current_ratio": 0.0,
+    "core_material": "M-19 Steel"
+  },
+  "geometry": {
+    "air": [
+      -0.352,
+      -0.29200000000000004,
+      0.352,
+      0.29200000000000004
+    ],
+    "core": [
+      -0.252,
+      -0.192,
+      0.252,
+      0.192
+    ],
+    "left_window": [
+      -0.18,
+      -0.12000000000000001,
+      -0.06,
+      0.12000000000000001
+    ],
+    "right_window": [
+      0.06,
+      -0.12000000000000001,
+      0.18,
+      0.12000000000000001
+    ],
+    "winding_regions": {
+      "primary_left": [
+        -0.1112,
+        -0.11,
+        -0.06999999999999999,
+        0.11
+      ],
+      "secondary_left": [
+        -0.15639999999999998,
+        -0.11,
+        -0.1152,
+        0.11
+      ],
+      "primary_right": [
+        0.06999999999999999,
+        -0.11,
+        0.1112,
+        0.11
+      ],
+      "secondary_right": [
+        0.1152,
+        -0.11,
+        0.15639999999999998,
+        0.11
+      ]
+    },
+    "labels": {
+      "air_outside": [
+        0.0,
+        0.24200000000000005
+      ],
+      "core": [
+        0.0,
+        0.156
+      ],
+      "window_air_left": [
+        -0.065,
+        0.0
+      ],
+      "window_air_right": [
+        0.065,
+        0.0
+      ],
+      "primary_left": [
+        -0.09059999999999999,
+        0.0
+      ],
+      "secondary_left": [
+        -0.13579999999999998,
+        0.0
+      ],
+      "primary_right": [
+        0.09059999999999999,
+        0.0
+      ],
+      "secondary_right": [
+        0.13579999999999998,
+        0.0
+      ]
+    },
+    "air_margin_m": 0.1
+  },
+  "excitation": {
+    "frequency_Hz": 50.0,
+    "mmf_rms_Aturn": 50,
+    "current_rms_A": 0.16666666666666666,
+    "current_peak_A": 0.235702260396,
+    "secondary_EM_current_ratio": 0
+  },
+  "field": {
+    "B_max_T": 1.8904272916,
+    "B_spatial_rms_T": 0.700022670507
+  },
+  "heat_source": {
+    "P_cu_formula_W": 0.100884710914,
+    "P_hyst_W": null,
+    "P_eddy_W": null,
+    "P_total_W": null,
+    "core_volume_m3": 0.01631232,
+    "core_heat_available": false,
+    "complete_transformer_heat_available": false,
+    "copper_mapping_integral_W": 0.100884710914,
+    "copper_mapping_assumption": "two_equal_turn_windings_equal_RMS_load_estimates_split_each_into_two_blocks",
+    "volume_basis": "homogenized_winding_blocks_not_bare_copper",
+    "source_power_geometry_validated": false,
+    "source_power_status": "historical_mean_turn_length_requires_revision_mapping_test_only"
+  },
+  "thermal_conditions": {
+    "ambient_temperature_C": null,
+    "material_conductivity_W_mK": null,
+    "h_conv_from_design_W_m2K": 10.0,
+    "convection_surfaces": null,
+    "copper_resistivity_reference_temperature_C": null,
+    "temperature_feedback_enabled": false
+  },
+  "validity": {
+    "EM_loss_complete_flag": 0,
+    "mapping_complete": true,
+    "thermal_solved": false,
+    "rated_operation_validated": false,
+    "usable_for_physical_temperature_prediction": false
+  },
+  "limitations": [
+    "No zero substitution for missing iron losses.",
+    "Uniform winding-block source is a homogenized approximation.",
+    "Copper length and reference temperature need independent checking.",
+    "Magnetic air truncation boundary is not a thermal convection boundary.",
+    "This export is not a complete electrical load model or temperature prediction.",
+    "2026-11-18 audit: historical turn length uses window height rather than stack depth and equal winding resistances. Existing source power is not geometry-validated; use only for software mapping checks."
+  ]
+}

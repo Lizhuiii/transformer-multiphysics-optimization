@@ -1,0 +1,22 @@
+{
+  "benchmark_id": "COURSE-MMF50-50HZ-v1",
+  "basis": "self_defined_numerical_case_teacher_does_not_require_ratings",
+  "model_revision": "em-v2-peak-full-turns",
+  "frequency_Hz": 50.0,
+  "mmf_rms_Aturn": 50.0,
+  "mesh": "medium",
+  "stack_depth_m": 0.12,
+  "secondary_current_ratio": 0.0,
+  "sensitivity_mmf_rms_Aturn": [25.0, 100.0],
+  "samples_file": "data/design_samples.csv",
+  "sample_ids": ["S001", "S002", "S003", "S004", "S005"],
+  "export_fields": true,
+  "copper_loss_basis": "two_equal_windings_equal_RMS_current_geometric_resistance_estimate",
+  "rated_capacity_constraint_enabled": false,
+  "rated_voltage_V": null,
+  "rated_capacity_VA": null,
+  "thermal_feedback_enabled": false,
+  "core_loss_calibration": null,
+  "comparison_scope": "same_specified_RMS_MMF_not_equal_rated_output",
+  "notes": "h_conv remains a cooling scenario parameter; no free cooling-efficiency claim."
+}

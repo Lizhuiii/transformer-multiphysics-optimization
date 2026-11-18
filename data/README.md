@@ -92,3 +92,14 @@ P_eddy = integral(p_eddy dV)
 ## v2实算摘要
 
 `mmf_sweep_v2_checked.csv`含8条粗网格励磁记录；`mesh_v2_checked.csv`含3个励磁值各3档网格的9条记录，偏差以细网格为分母。`v2_result_sources.json`记录四份原始ZIP的校验值。它们是励磁与网格验证数据，不替代待重算的五组设计训练样本，也不包含已标定的铁损或温度标签。
+
+
+## 成员A 2026年11月18日数据更新
+
+- `designs_50_checked.csv`、`fem_results_v2_benchmark50.csv`：五组基准磁场结果，旧匝长铜损保留为历史值。
+- `mesh_designs50_checked.csv`、`mesh_designs50_comparison_checked.csv`：四组补充网格的12行结果与4行偏差。
+- `mesh_designs50_baseline/`：冻结的中网格来源与建模文件哈希。
+- `winding_model_rect_v1.json`、`copper_v2_50.csv`、`copper_v2_sources.json`：明确假设后的分层电阻与版本化铜损结果。
+- `thermal_active_copper_v2_50/`：五组开路副绕组有效段热源；端部铜损未映射，铁心热源为null，不能直接用于完整温升预测。
+
+新增CSV含版本与额外字段，不直接覆盖旧`fem_results.csv`。`P_total`缺失、温度为空、`valid=0`的行仍不能作为完整损耗与温升标签。组员C的`design_samples_lhs.csv`保持不变。

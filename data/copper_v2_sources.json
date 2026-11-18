@@ -1,0 +1,27 @@
+{
+  "copper_revision": "cu-rect-v1-constant-rho",
+  "magnetic_revision": "em-v2-peak-full-turns",
+  "original_solver_changed": false,
+  "original_solved_results_changed": false,
+  "core_loss_calibrated": false,
+  "thermal_solved": false,
+  "experimentally_validated": false,
+  "input_sha256": {
+    "data/winding_model_rect_v1.json": "4dd3297e29d4dbad58d4c0dedfb3245231bb61acc3e1b38a91a5b00e6a4a913c",
+    "data/design_samples.csv": "09df2b1867baf0e2907b78f2845d0ada95479eb44bb889268325c5134b2008ea",
+    "data/benchmark_conditions.json": "84ffceb1193a2bc540a371bee56a2a9e0cf6ab2f72d69fc3d5158d62614a42bf",
+    "data/designs_50_checked.csv": "cb799b28e08097a01eb28d97f0fc4e372a058e00fc927bca8446b3c6d2df5a55",
+    "data/mesh_designs50_baseline/manifest.json": "d93386f85c5389b38903e80624c726a300ccceb0840f0f39fd772afffdc77da4",
+    "code/em_model.py": "2094e2d1db11f289252a975f742146682fd5a4ebd9a710fa27840d58d152f37e",
+    "code/build_femm_model.py": "26f6e17b71a982f25a865cb6780c3ebde250f926da6d1b8de8fc67006fd48ba0",
+    "code/postprocess_copper_v2.py": "af68ae2fd54682cd63c2ac09b04685512b87ad13b9fd09a5b285c3d3a402f66f"
+  },
+  "output_sha256": {
+    "data/copper_v2_50.csv": "5106a3656f4743cb2c3aae7a0d66857083947992476ebe1e6ee47eb445e79468",
+    "data/thermal_active_copper_v2_50/S001.json": "f2453e19840cd62d8ec225417a10303676a6cbcfd1b98d4adfa14105594385bd",
+    "data/thermal_active_copper_v2_50/S002.json": "3d159c62565807428f95d81ab64598cabc1c2cf614cdd5cdbccd2991d9c6fac1",
+    "data/thermal_active_copper_v2_50/S003.json": "e9a4f7907bd2402581be6d7e358d899db31b69fd992cf03066dc20c66680e6ee",
+    "data/thermal_active_copper_v2_50/S004.json": "8df51c87341680c75d0f243a6e2c6885c93f7442cd141a79cc4bb7d1656f3a55",
+    "data/thermal_active_copper_v2_50/S005.json": "1ba44b99324b7bfa4aa3c658036c34808b54d1bbcfbd9f20a3549f383cc59170"
+  }
+}
