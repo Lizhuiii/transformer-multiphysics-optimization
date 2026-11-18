@@ -1,0 +1,185 @@
+{
+  "interface_version": "thermal-active-copper-v2",
+  "sample_id": "S001",
+  "copper_revision": "cu-rect-v1-constant-rho",
+  "scope": "open_secondary_active_z_segments_only",
+  "magnetic_revision": "em-v2-peak-full-turns",
+  "geometry": {
+    "air": [
+      -0.352,
+      -0.29200000000000004,
+      0.352,
+      0.29200000000000004
+    ],
+    "core": [
+      -0.252,
+      -0.192,
+      0.252,
+      0.192
+    ],
+    "left_window": [
+      -0.18,
+      -0.12000000000000001,
+      -0.06,
+      0.12000000000000001
+    ],
+    "right_window": [
+      0.06,
+      -0.12000000000000001,
+      0.18,
+      0.12000000000000001
+    ],
+    "winding_regions": {
+      "primary_left": [
+        -0.1112,
+        -0.11,
+        -0.06999999999999999,
+        0.11
+      ],
+      "secondary_left": [
+        -0.15639999999999998,
+        -0.11,
+        -0.1152,
+        0.11
+      ],
+      "primary_right": [
+        0.06999999999999999,
+        -0.11,
+        0.1112,
+        0.11
+      ],
+      "secondary_right": [
+        0.1152,
+        -0.11,
+        0.15639999999999998,
+        0.11
+      ]
+    },
+    "labels": {
+      "air_outside": [
+        0.0,
+        0.24200000000000005
+      ],
+      "core": [
+        0.0,
+        0.156
+      ],
+      "window_air_left": [
+        -0.065,
+        0.0
+      ],
+      "window_air_right": [
+        0.065,
+        0.0
+      ],
+      "primary_left": [
+        -0.09059999999999999,
+        0.0
+      ],
+      "secondary_left": [
+        -0.13579999999999998,
+        0.0
+      ],
+      "primary_right": [
+        0.09059999999999999,
+        0.0
+      ],
+      "secondary_right": [
+        0.13579999999999998,
+        0.0
+      ]
+    },
+    "air_margin_m": 0.1
+  },
+  "design": {
+    "sample_id": "S001",
+    "core_w": "0.12",
+    "core_h": "0.384",
+    "window_h": "0.24",
+    "turns": "300",
+    "wire_r": "0.001",
+    "h_conv": "10"
+  },
+  "excitation": {
+    "mmf_rms_Aturn": 50,
+    "frequency_Hz": 50,
+    "primary_current_rms_A": 0.16666666666666666,
+    "secondary_current_rms_A": 0
+  },
+  "source": {
+    "full_winding_copper_W": 0.03306857745586164,
+    "mapped_active_copper_W": 0.0109498600847224,
+    "endturn_copper_not_mapped_W": 0.022118717371139244,
+    "core_heat_W": null,
+    "total_transformer_heat_W": null,
+    "volume_basis": "homogenized_allocated_winding_blocks_not_bare_copper",
+    "regions": [
+      {
+        "region": "primary_left",
+        "x_min_m": -0.1112,
+        "y_min_m": -0.11,
+        "x_max_m": -0.06999999999999999,
+        "y_max_m": 0.11,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0010876800000000002,
+        "allocated_power_W": 0.0054749300423612,
+        "q_W_m3": 5.033585284606869
+      },
+      {
+        "region": "primary_right",
+        "x_min_m": 0.06999999999999999,
+        "y_min_m": -0.11,
+        "x_max_m": 0.1112,
+        "y_max_m": 0.11,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0010876800000000002,
+        "allocated_power_W": 0.0054749300423612,
+        "q_W_m3": 5.033585284606869
+      },
+      {
+        "region": "secondary_left",
+        "x_min_m": -0.15639999999999998,
+        "y_min_m": -0.11,
+        "x_max_m": -0.1152,
+        "y_max_m": 0.11,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0010876799999999997,
+        "allocated_power_W": 0.0,
+        "q_W_m3": 0.0
+      },
+      {
+        "region": "secondary_right",
+        "x_min_m": 0.1152,
+        "y_min_m": -0.11,
+        "x_max_m": 0.15639999999999998,
+        "y_max_m": 0.11,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0010876799999999997,
+        "allocated_power_W": 0.0,
+        "q_W_m3": 0.0
+      }
+    ]
+  },
+  "thermal_conditions": {
+    "ambient_temperature_C": null,
+    "conductivities_W_mK": null,
+    "convection_surfaces": null,
+    "h_conv_scenario_W_m2K": 10.0,
+    "resistivity_reference_temperature_C": null,
+    "temperature_feedback_enabled": false
+  },
+  "validity": {
+    "mapping_conservative": true,
+    "complete_copper_heat_mapped": false,
+    "core_loss_available": false,
+    "thermal_solved": false,
+    "experimentally_validated": false,
+    "usable_as_complete_transformer_heat_source": false
+  },
+  "limitations": [
+    "End turns are outside the 2D active block domain and are not artificially redistributed into it.",
+    "An end-region or explicitly justified equivalent thermal model is needed before complete device temperatures.",
+    "Only constant-resistivity I-squared-R losses; no calibrated AC excess or core loss.",
+    "Zero secondary copper heat follows the open-secondary current assumption; missing core heat remains null."
+  ]
+}
