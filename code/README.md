@@ -38,7 +38,31 @@ app.mlab2femm("dofile('绝对路径/model.lua')")
 | `test_em_model.py` | 设计变量、几何、结果字段和脚本生成的自检 | A（江玉婷） |
 | `check_design_space.py` | 检查设计空间四个角的可行性 | A（江玉婷） |
 | `thermal_demo.py` | 热场边界条件演示，供 B 扩展 | B |
+| `prepare_samples.py` | 拉丁超立方采样、标签核查与固定数据集划分 | C |
 | `surrogate.py`、`optimize.py` | 代理模型、NSGA-II 和 Pareto 分析（待实现） | C |
+
+## C 的采样与训练数据准备
+
+`data/design_samples_lhs.csv` 包含 120 组按 `data/design_space.csv` 生成的候选设计，随机种子为 42。脚本对 5 个变量分别分层采样，匝数映射到整数；派生尺寸 `core_h` 和几何检查复用电磁模型。重新生成到新路径可核对采样结果。
+
+```bash
+python code/prepare_samples.py sample --count 120 --seed 42 --output results/lhs_check.csv
+```
+
+主数据集按 **50 Hz、50 RMS A·turn、中网格**计算。25 和 100 RMS A·turn 的结果用于励磁敏感性分析，单独归档。比较口径为规定励磁下的数值结果，容量约束不进入本数据准备流程。
+
+铁损参数定稿后，A 批算时将 `run_batch.py` 的 `--samples` 指向 `data/design_samples_lhs.csv`，指定 `--mmf 50 --mesh medium` 及已标定的铁损系数，并使用独立的结果文件与求解目录。B 在同一批次结果中按 `sample_id` 补齐温度。CSV 没有励磁和网格字段，输入批次的工况应从 A、B 的求解配置核对。
+
+待同批次标签齐全后，按实际环境温度运行。下面以 20 °C 为例。
+
+```bash
+python code/prepare_samples.py prepare --samples data/design_samples_lhs.csv --results results/fem_results_lhs_50at.csv --ambient-c 20 --seed 42 --outdir results/member_c_baseline
+```
+
+- `dataset.csv` 保留 `valid=1` 且有有限总损耗和最高温度的行，标签为总损耗（W）和最高温升（K，最高温度减环境温度）。
+- `sample_quality.csv` 为每个设计记录可用状态及排除原因，原始 CSV 保留。
+- `split_indices.csv` 按 `sample_id` 固定训练、验证、测试归属，比例约 70/15/15。120 组全部有效时为 84/18/18。少于 3 组时只输出核查结果和数据表。正式训练和模型对比使用同一份索引。
+- `metadata.json` 记录目标工况、环境温度、随机种子及各组样本数。命令要求使用新输出目录，以保留已生成的数据和划分。
 
 ## 单工况电磁计算
 
