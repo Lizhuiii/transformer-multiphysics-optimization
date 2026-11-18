@@ -1,0 +1,13 @@
+{
+  "description": "Frozen medium-mesh results verified from member_a_designs_50.zip; no new FEMM solve implied.",
+  "files": {
+    "benchmark_conditions.json": "84ffceb1193a2bc540a371bee56a2a9e0cf6ab2f72d69fc3d5158d62614a42bf",
+    "design_samples.csv": "09df2b1867baf0e2907b78f2845d0ada95479eb44bb889268325c5134b2008ea",
+    "designs_50_checked.csv": "cb799b28e08097a01eb28d97f0fc4e372a058e00fc927bca8446b3c6d2df5a55",
+    "designs_50_sources.json": "cef5e472a02181e97a6addb3c7fa1505dfa1e36b0daad24b5965a0cff8af7234"
+  },
+  "solver_files": {
+    "code/build_femm_model.py": "26f6e17b71a982f25a865cb6780c3ebde250f926da6d1b8de8fc67006fd48ba0",
+    "code/em_model.py": "2094e2d1db11f289252a975f742146682fd5a4ebd9a710fa27840d58d152f37e"
+  }
+}

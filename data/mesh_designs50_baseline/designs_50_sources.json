@@ -1,0 +1,133 @@
+{
+  "benchmark_id": "COURSE-MMF50-50HZ-v1",
+  "config_sha256": "84ffceb1193a2bc540a371bee56a2a9e0cf6ab2f72d69fc3d5158d62614a42bf",
+  "samples_sha256": "09df2b1867baf0e2907b78f2845d0ada95479eb44bb889268325c5134b2008ea",
+  "loss_calibrated": false,
+  "thermal_solved": false,
+  "files": [
+    {
+      "file": "S001/design.json",
+      "sha256": "e607b21a546854828029a573e7c42d896f7474d678665e5c2d8afdb698b0cd61"
+    },
+    {
+      "file": "S001/diagnostics.csv",
+      "sha256": "45b1460a43207d9934fd54c6d2adcaffa53bbc43bac6fa775de52699d89acd2d"
+    },
+    {
+      "file": "S001/fem_results.csv",
+      "sha256": "78a10dd8e7a974cc9c1deae9e8a6350ac11dfffde7325c3ed86da64fb8c4c68d"
+    },
+    {
+      "file": "S001/export/fields.csv",
+      "sha256": "49a181bfbccfba0b7e7491f05819faed50aa8e2890a13186642e95d111d49155"
+    },
+    {
+      "file": "S001/export/mesh_nodes.csv",
+      "sha256": "0c85fa2ecd535b8b7d9346b199c9fa00a6e5785abd8439412af58181f7877cbb"
+    },
+    {
+      "file": "S001/export/mesh_elements.csv",
+      "sha256": "972b3a8c9278b3737ecf3d5726d65485f8e2e5101b2c4976aefacd7ad555909c"
+    },
+    {
+      "file": "S002/design.json",
+      "sha256": "aeedde272c9ebad55e6a621fd4d8cb5ed0cafa53c62345fcaac5f818af149dbd"
+    },
+    {
+      "file": "S002/diagnostics.csv",
+      "sha256": "7ca93900984b01c9d46479ca718eaefc7491b809bd39c9a7fffb959d49839740"
+    },
+    {
+      "file": "S002/fem_results.csv",
+      "sha256": "aa3ab4a2ce284ac9f08a4dc332a707c1bfd296ebaabceeaa126a72352559e036"
+    },
+    {
+      "file": "S002/export/fields.csv",
+      "sha256": "aaa018402167cf008d14ac7af5af3c103134ae53b5c8630299bc88a467eb0f5a"
+    },
+    {
+      "file": "S002/export/mesh_nodes.csv",
+      "sha256": "0d591cccbadfc3dcb3eeb4fd86567616fbc1edd2d68486d653e74a50ca6843fe"
+    },
+    {
+      "file": "S002/export/mesh_elements.csv",
+      "sha256": "d96cffb7adf08e39e75e1a675e2c06257efac857f52252c3cd1ff42e0b9afea9"
+    },
+    {
+      "file": "S003/design.json",
+      "sha256": "b9422f1bba09007f6dcec4f2c39c3e2f8145345f94a625bd69d3f724a5e74ef5"
+    },
+    {
+      "file": "S003/diagnostics.csv",
+      "sha256": "6abe75e30c6ffd2e421a5229cb045c12e33ce35c73b2eb513515c900cf2dab4c"
+    },
+    {
+      "file": "S003/fem_results.csv",
+      "sha256": "dd25fcac202d503ec240758e2b7da9e8e196b4300d652cc603fdd40117905ace"
+    },
+    {
+      "file": "S003/export/fields.csv",
+      "sha256": "0cf7d0ba55b32bc73b5df7355d6ab57ff43acc4db64aaef249437ffed855fa84"
+    },
+    {
+      "file": "S003/export/mesh_nodes.csv",
+      "sha256": "f855887eb2f543a27a567da62dc18688a90c2d2cf99b1b2bbaac1ec4379d916b"
+    },
+    {
+      "file": "S003/export/mesh_elements.csv",
+      "sha256": "3dfa7ccbe33e75efc8594c4f06341e87291f156e3321a0a943d29e70c4823d2f"
+    },
+    {
+      "file": "S004/design.json",
+      "sha256": "5092431aef12ac17ec2842d3e71bbd2fa6722f4bcbe6e682f46193a74de88c77"
+    },
+    {
+      "file": "S004/diagnostics.csv",
+      "sha256": "270e65529159c7b920c19ffa0efe273ba41bce72b74a8a23e15e5e44b2145bd5"
+    },
+    {
+      "file": "S004/fem_results.csv",
+      "sha256": "f84b32ecf6c92e77dc119dddd553bcf833dc04badd88e25f6949f26033659b35"
+    },
+    {
+      "file": "S004/export/fields.csv",
+      "sha256": "e8f934f03bd65ad7e893f6a94223c50964500df2ad15392616c481c6dc779c6d"
+    },
+    {
+      "file": "S004/export/mesh_nodes.csv",
+      "sha256": "f065b7672049bb3bdf8e5a8893fb7050722d17472dec49fa0b0d593e017fd287"
+    },
+    {
+      "file": "S004/export/mesh_elements.csv",
+      "sha256": "25923ebe9dde776059372e310a67141f8a3d94b95eeef69136ab2235923300ba"
+    },
+    {
+      "file": "S005/design.json",
+      "sha256": "6824ca5f2ff7eca0e197bdcfe6757c579f9e6f9cd405391b075e94550f74d071"
+    },
+    {
+      "file": "S005/diagnostics.csv",
+      "sha256": "2b93374f3556dd275c73d1f63a2cda5bd0a1244d4d751912ad26327a9cda9372"
+    },
+    {
+      "file": "S005/fem_results.csv",
+      "sha256": "d1bdad87bc4bebfb8ca1943b0c3903062b4b1179d388e39767d21c9ccba02715"
+    },
+    {
+      "file": "S005/export/fields.csv",
+      "sha256": "4fdd79d4fb83c0d0a90d879e71a2f526e57785517961675761a5c1d4976ad89d"
+    },
+    {
+      "file": "S005/export/mesh_nodes.csv",
+      "sha256": "cfc7e67fb239316390593ca9c5bc6bff2e35a06fe46f2d91ca3ab363a0260fae"
+    },
+    {
+      "file": "S005/export/mesh_elements.csv",
+      "sha256": "1a1c907d913addd1993a9fd990fb6ea5aa7a41cff2dbc4ff25a4680d74b41063"
+    }
+  ],
+  "source_archive": {
+    "filename": "member_a_designs_50.zip",
+    "sha256": "8699e56686f722dcf1d599f3050f3aea0ebce82a909a3a9e148f36ca456fb3bf"
+  }
+}
