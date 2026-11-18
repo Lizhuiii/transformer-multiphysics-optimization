@@ -168,3 +168,15 @@ python -B -m py_compile code/build_femm_model.py code/run_batch.py code/mesh_con
 ## v2结果汇总与重绘
 
 运行 `python code/summarize_v2_results.py` 可从已提交的摘要CSV重绘两张v2新图，不执行FEMM。默认新版单工况目录为`results/femm_v2/`，批量表为`data/fem_results_v2.csv`，网格表为`data/mesh_convergence_v2.csv`；旧版本同名目录和表不要混用。最终工作点未选定，不能把改变励磁带来的铜损降低解释为同输出节能。
+
+
+## 成员A 2026年11月18日新增入口
+
+- `run_member_a_designs.py`：50 RMS A·turn下五组实际求解与场导出。
+- `run_member_a_mesh_designs.py`：复用冻结中网格，补充四组粗、细网格与比较。
+- `analyze_designs_50.py`、`analyze_mesh_designs50.py`：原始结果核验与论文图重绘。
+- `audit_copper_geometry.py`：旧匝长公式的独立核对。
+- `postprocess_copper_v2.py`：声明矩形绕组模型后的独立铜损后处理与有效段热源。
+- `export_thermal_handoff.py`：历史铜损映射测试入口，源功率沿用旧公式；完整热源应以新版本说明为准。
+
+五组基准计算与补充网格求解均已完成，无需重复运行。新铜损结果属于声明假设下的数值模型，不覆盖历史解文件，铁损与温度仍缺失；相关测试共49项通过。组员C的采样入口和说明保留。
