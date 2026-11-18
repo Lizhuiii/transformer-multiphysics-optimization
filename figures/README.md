@@ -46,3 +46,9 @@ python code/plot_mesh_convergence.py
 - `fig_03_08_mmf_sweep_v2.png`：八档修正励磁扫描，对应新版第3章图3-1。
 - `fig_03_09_mesh_v2.png`：25、50、100 RMS A·turn中网格相对细网格的偏差，对应新版第3章图3-2。
 - 重绘命令：`python code/summarize_v2_results.py`。读取已提交的两份`*_v2_checked.csv`汇总；来源校验值见`data/v2_result_sources.json`。旧图编号仅用于历史稿，不再与新版章内图号一一对应。
+
+## 五组50 RMS A·turn基准结果
+
+新增fig_03_10_designs50_bfield.png、fig_03_11_designs50_fluxlines.png和fig_03_12_designs50_comparison.png，对应新版第三章图3-3至图3-5。用code/analyze_designs_50.py读取实际结果目录重绘；图像采样峰值与单元质心诊断峰值分开记录。
+
+- `fig_03_13_designs50_mesh.png`：第三章图3-6，S002至S005中网格相对细网格的磁密统计量偏差，细网格为分母。
