@@ -1,0 +1,24 @@
+{
+  "source_air50_manifest_sha256": "66d387022dd9466618f27da7157d9f6c1ae30547508f080e78059c6d21c2badc",
+  "analysis_script_sha256": "d582f80567cf2a3265e8489ad0fbbee1c471e2b8b238591f05e0f7e182388460",
+  "verified_raw_case_hashes": 150,
+  "raw_cases": 15,
+  "fixed_probe_values": 240,
+  "fixed_probe_comparisons": 120,
+  "probe_horizontal_offsets_mm": [
+    0.5,
+    1,
+    2
+  ],
+  "probe_vertical_offset_ratio": 0.73,
+  "probe_rule": "offset into core from each of eight window corners; no smoothing; unique containing triangle",
+  "boundary_criterion_changed": false,
+  "boundary_criterion_passed": false,
+  "new_FEMM_solves": 0,
+  "causal_boundary_error_isolated": false,
+  "output_sha256": {
+    "fixed_probes.csv": "368273aff278f50046ef36f6683d4a37beb24762143ee94971a63424201b45eb",
+    "peak_locations.csv": "d08c0607ddb0bc4998ed8b9bec5e7ef3ea11e20b5d90838af14c41fe4a6494ce",
+    "fixed_probe_summary.csv": "cf4510a771ab4630794b848b7c88ed6b01d9eac39e1b97f41b3ec34b33b27792"
+  }
+}
