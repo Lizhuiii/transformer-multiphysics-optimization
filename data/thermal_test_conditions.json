@@ -1,0 +1,15 @@
+{
+ "scenario":"assumed_conditions_software_test",
+ "ambient_C":20.0,
+ "k_core_W_mK":20.0,
+ "k_winding_W_mK":2.0,
+ "k_window_W_mK":0.026,
+ "h_outer_W_m2K":10.0,
+ "convection_surfaces":"four_outer_sides_of_core_rectangle",
+ "front_back":"adiabatic",
+ "window_model":"stationary_conduction",
+ "thermal_contact":"perfect_temperature_and_flux_continuity",
+ "radiation_enabled":false,
+ "temperature_feedback_enabled":false,
+ "conditions_physically_validated":false
+}
