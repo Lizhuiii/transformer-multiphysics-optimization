@@ -180,3 +180,8 @@ python -B -m py_compile code/build_femm_model.py code/run_batch.py code/mesh_con
 - `export_thermal_handoff.py`：历史铜损映射测试入口，源功率沿用旧公式；完整热源应以新版本说明为准。
 
 五组基准计算与补充网格求解均已完成，无需重复运行。新铜损结果属于声明假设下的数值模型，不覆盖历史解文件，铁损与温度仍缺失；相关测试共49项通过。组员C的采样入口和说明保留。
+
+
+## 成员A 后续验证与交接更新
+
+空气域检查与铁心单元复磁密导出入口为 `run_member_a_air_check_50.bat`，15组新案例已准备、尚未实际求解。铁损接收检查仍为blocked，不填入猜测损耗。完整安排见 `docs/成员A_阶段交接与后续验证安排_20261118.md`；离线整包核对入口为 `code/check_member_a_release.py`。
