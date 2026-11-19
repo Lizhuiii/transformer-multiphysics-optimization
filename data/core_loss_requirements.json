@@ -1,0 +1,18 @@
+{
+  "material": "M19",
+  "thickness_mm": 0.635,
+  "frequency_Hz": 50,
+  "loss_unit": "W/kg",
+  "B_definition": "alternating_peak_T",
+  "model_use": "total_core_loss_only",
+  "data_kind": null,
+  "review_status": "blocked_no_reviewed_numeric_table",
+  "source_url": null,
+  "source_locator": null,
+  "test_conditions": null,
+  "density_kg_m3": null,
+  "separated_hysteresis_eddy_claim_allowed": false,
+  "extrapolation_allowed": false,
+  "field_trajectory_review_required": true,
+  "notes": "An acceptance template, not a calibrated loss model. Published figure limits are screening clues, not a guaranteed application range."
+}

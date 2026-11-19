@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "loss_labels_generated": false,
+  "thermal_labels_generated": false,
+  "reason": "no reviewed numeric loss table supplied"
+}

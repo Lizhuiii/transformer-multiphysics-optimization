@@ -103,3 +103,8 @@ P_eddy = integral(p_eddy dV)
 - `thermal_active_copper_v2_50/`：五组开路副绕组有效段热源；端部铜损未映射，铁心热源为null，不能直接用于完整温升预测。
 
 新增CSV含版本与额外字段，不直接覆盖旧`fem_results.csv`。`P_total`缺失、温度为空、`valid=0`的行仍不能作为完整损耗与温升标签。组员C的`design_samples_lhs.csv`保持不变。
+
+
+## 成员A 后续验证与交接更新
+
+空气域检查与铁心单元复磁密导出入口为 `run_member_a_air_check_50.bat`，15组新案例已准备、尚未实际求解。铁损接收检查仍为blocked，不填入猜测损耗。完整安排见 `docs/成员A_阶段交接与后续验证安排_20261118.md`；离线整包核对入口为 `code/check_member_a_release.py`。
