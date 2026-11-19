@@ -1,0 +1,8 @@
+﻿sample_id,comparison,value_domain,reference_domain,value_level,reference_level,B_max_T_relative_difference,B_rms_T_relative_difference,max_fixed_probe_relative_difference,probes_exceeding_1pct,magnetic_pair_within_1pct,fixed_probes_all_within_1pct
+S003,domain_same_local_mesh,2,4,0,0,0.004501100630997377,6.915067367006541e-05,0.15875786275035478,20,True,False
+S003,domain_same_local_mesh,2,4,1,1,1.4791216174992808e-05,1.0208205226140207e-06,0.0007717367790766849,0,True,True
+S003,domain_same_local_mesh,2,4,2,2,5.57972607752469e-05,2.468179700420232e-06,0.00028967265519992127,0,True,True
+S003,mesh_same_domain,2,2,0,1,0.061604459945467496,3.477767223720987e-05,0.136470456692178,20,False,False
+S003,mesh_same_domain,2,2,1,2,0.04091717225739264,0.00010153997957852065,0.14665223058015775,18,False,False
+S003,mesh_same_domain,4,4,0,1,0.05734760665166552,0.00010494187412683569,0.17370462850781543,21,False,False
+S003,mesh_same_domain,4,4,1,2,0.04087784464588609,9.805133006721278e-05,0.14670259596774954,18,False,False

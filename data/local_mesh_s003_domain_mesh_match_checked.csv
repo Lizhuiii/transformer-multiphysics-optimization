@@ -1,0 +1,4 @@
+﻿sample_id,local_mesh_level,requested_local_mesh_m,identical_corner_patches,total_corner_patches,all_patch_triangles_identical
+S003,0,0.001,0,8,False
+S003,1,0.0005,8,8,True
+S003,2,0.00025,8,8,True

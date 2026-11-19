@@ -1,0 +1,172 @@
+{
+  "study_revision": "corner-patch-air-v1",
+  "source_archive_name": "20261119_205939_789448.zip",
+  "source_archive_sha256": "bc6feec9b50d7448d65b9bd79c036baccaa9fb2084b2807e3fa01c61fd25815e",
+  "run_id": "20261119_205939_789448",
+  "verification": "passed_hashes_actual_FEM_and_recomputed_nodal_A_gradients",
+  "verified_cases": 6,
+  "verified_designs": 1,
+  "input_files_verified": 12,
+  "raw_case_files_verified": 60,
+  "original_output_hashes_verified": 5,
+  "input_sha256": {
+    "data/member_a_local_mesh_plan.json": "228437304f25578cf753a7e9278080348f122ee87ef79c96ff11292088cf3574",
+    "data/benchmark_conditions.json": "84ffceb1193a2bc540a371bee56a2a9e0cf6ab2f72d69fc3d5158d62614a42bf",
+    "data/design_samples.csv": "09df2b1867baf0e2907b78f2845d0ada95479eb44bb889268325c5134b2008ea",
+    "data/mesh_designs50_baseline/manifest.json": "d93386f85c5389b38903e80624c726a300ccceb0840f0f39fd772afffdc77da4",
+    "code/build_femm_model.py": "26f6e17b71a982f25a865cb6780c3ebde250f926da6d1b8de8fc67006fd48ba0",
+    "code/em_model.py": "2094e2d1db11f289252a975f742146682fd5a4ebd9a710fa27840d58d152f37e",
+    "code/run_batch.py": "ee1c628cead55b8b7f70eec0060665cad4f6c7baba310052e7a38018698238ef",
+    "code/run_member_a_designs.py": "4cdb17a0a4c410e9a7f34908585e15877b85354c6c1e8c53f0345aaf4ea78cd9",
+    "code/run_member_a_mesh_designs.py": "8bdba0cef4a95ba3a76d1ae5a408e27e80885b42a25d6be2269f49a40e69ed8f",
+    "code/run_member_a_air_check.py": "16cc075428d9a0e497066c4509aeb48957317fc9e0d703dd97587e75d81ce7dc",
+    "code/analyze_designs_50.py": "051b65fad342cf0f19dc9f0b94dd81bb8bb865354b3fe0e4f80accb102cb9dba",
+    "code/run_member_a_local_mesh.py": "af04f5e099c606228a36c8d4b7ae020d57a062c9c92966239648912f6f5d324c"
+  },
+  "case_sha256": {
+    "S003/margin_2/local_0": {
+      "model.lua": "98d3bbd72e24d4323da2279d20a1f0112b6db67c63ac7f74b52ca25fbb48d5ff",
+      "design.json": "64ccd4022ebae9de91f8cabdc30a0fe0092fa9e7ab06628a759aaa737c9b24fa",
+      "model.fem": "0dc695fa2775162ebc46dd269797df20b90390e8259e2d7389571773ed1d1152",
+      "model.ans": "a16f66a0fc7f7515ff07ffd624f9a3010a4ae2811d94841619a384b9447ccedd",
+      "diagnostics.csv": "883070777086c0a9306f01ae5a797de0c0c1d3b782111b3669703c70f03e2fd5",
+      "fem_results.csv": "cf7ca817ca9c38cecd8bbccbbd13c61f936a51ff7f229d0ac239d9cf5499f1f9",
+      "export/core_centroids.csv": "155767e12de65b337b23f9533d8ba51dfae571f933c68e83f1509f02f5fbc2cc",
+      "export/fields.csv": "25c4a6af9efb5ee38af00be89929881e972fcb5086fcee70be2f48e187b5c7c2",
+      "export/mesh_nodes.csv": "20eaef40d64da67f20ab778c5060e4d3b4ef43774f7b6012e64ea62811c1c896",
+      "export/mesh_elements.csv": "6fe58846df902170d2568501146048879d2d8bbd3c9a51694105a685c4fb04b9"
+    },
+    "S003/margin_2/local_1": {
+      "model.lua": "e1f88210e21893ba39e365f51d97dd900f0b43e20c479cf6a19cc397de100fbf",
+      "design.json": "55cc82181553a5e2c3ef8fbed91db032e5549ffbd6c38c064e0038e4fca89925",
+      "model.fem": "ed56defe5f87e97c333419313f066c8df8e17492c969d4422cbcdf684a6afee3",
+      "model.ans": "38aed1b218acbb92f8fe8462e08281671edea85b065f1ac35f9b6b46903cfefd",
+      "diagnostics.csv": "66bbe23ec820474567a1aa13f1f5e1bd031df1f0559d79119a745a8ec0808753",
+      "fem_results.csv": "bdf07705d2427522b7f907e49097de8f6aab73f7705632d2dac65fdfe742658a",
+      "export/core_centroids.csv": "16c3443ffd3dbde66b6867dead6aeb4ab322e2153fd1ac6ca7c91d0db34ea7c9",
+      "export/fields.csv": "7039993807321abd39137517c5abc46ff9228297e9aa88c4f073195e6eb37d57",
+      "export/mesh_nodes.csv": "d9cbef10265ed2fe4eb44e3f2273960cbf015bd0d86f1e5eed1927c1651cbe8b",
+      "export/mesh_elements.csv": "8412ed87f2f369f87b1b525bd4f1074193440cd00dbeac61e28e6374b4d8d94e"
+    },
+    "S003/margin_2/local_2": {
+      "model.lua": "4285dce6cb0d18671d284b92ac4f69932dc17c3961f64a56cbb0b10168ede52c",
+      "design.json": "5eae3552ea71512503d9807f5c3d9d52a7edb884d5e661589523909cd4bed74b",
+      "model.fem": "3b2131166ca1a62cebd325623c7da9e941986cff9959f0bf7c8eec5442e761e8",
+      "model.ans": "1659f6cd0487468dff777aa2d4ccf65e0810f1e430e01a2c7aa4b60ff5587a1d",
+      "diagnostics.csv": "270e29bfc1e5b5d3c782d435b591a48d774d92e0b4689ed53e94a1785c5e34da",
+      "fem_results.csv": "5a3f2059693387f1bea915647e1bf181645bbfea4aa4be08935e4e504798c93d",
+      "export/core_centroids.csv": "f8a9debbbd908d858f789af8265e611eab6cedcd32cd5cf97590d2069950d99f",
+      "export/fields.csv": "9f18d91ec05bf18589e66ad36e80fecb6096ce73b29b22543e7cd5b73dee0a45",
+      "export/mesh_nodes.csv": "77097c8287a8d7a8d8497866a3fd89fb1edabdce8852bcdfafc3af0be64f666d",
+      "export/mesh_elements.csv": "b2984d0d78e30b829f9f7c3aff8a5b7c208efb5196c72cb099b91d40f51ff83e"
+    },
+    "S003/margin_4/local_0": {
+      "model.lua": "edf3a79a857807351c6cb146d08bda5caa819eee4d687be669964508120b2e6e",
+      "design.json": "205ab3a791264461c809df8bbb142ece98ad369209b721d2ee9b770677eeab8c",
+      "model.fem": "b211d79826052eac54d9f26819d1e8f8a78431527f5fde338ce81f2b2f50c5ce",
+      "model.ans": "388ee86e5da3b3d8304158b8ac7897b013b4e5cc65f7e25c53544a842c8c2c28",
+      "diagnostics.csv": "4c388a87511c3749be34675ba3bc994d87149030f458cdb11827f0630ed0ee8e",
+      "fem_results.csv": "a29870684ef73882c6e5dbd1ad352d61fe9015751f9bc403774f0cde3dc71666",
+      "export/core_centroids.csv": "85ade28cd3cd5080a72e525f53d3745477a61947e4c69d59c713576db1caad41",
+      "export/fields.csv": "10c6674b433e0b2dad9d24e32dd88b272b9cad70cb637ac83d2ad31b74d65ca7",
+      "export/mesh_nodes.csv": "1d8fef224f1c24be71a0d922fdf3204dac8a2875b7f8cfa3058b387f3c598799",
+      "export/mesh_elements.csv": "3a2057772ccb547d5575139717220a8f35819fd222466e95b9bb4dc93c4ffd8f"
+    },
+    "S003/margin_4/local_1": {
+      "model.lua": "3e86e2f818c44a87a4a59afcd2c8a74536931496591228cb3ecbecb4defc627c",
+      "design.json": "8768f6a7b6840136c870da1f71df47d74455082ae5a87afc0a74bf3f7c3f79a9",
+      "model.fem": "a03b6118353c984e21a62c906b8287fcbd2fd954cdea3e46db32c425d02a8afe",
+      "model.ans": "5c6d52faf7d87d78dc742b0bca0e709ce193dff9bc04a343b4f07697af274641",
+      "diagnostics.csv": "c90398962bd551a592f6a01028ac025ff8b6189d84e62996053a57684e8e42f8",
+      "fem_results.csv": "383e5dcd72ad679ea348817b35505e7ffe1984009283758fac9687ec494c8c18",
+      "export/core_centroids.csv": "598122e6dccb4ea298927949f039c68db2fc84715e9a216aeef63c7ee2d4b82b",
+      "export/fields.csv": "acf8e9106058b6e4ec2aad32f264070bfcfdadce8f509e65500a49dfac867f77",
+      "export/mesh_nodes.csv": "b1076bb8e2884eb92b64fb6c52f4dacb2f789d109429665a058db978110fe278",
+      "export/mesh_elements.csv": "b26712afcac548e387b97a45c8f142e6b4ac6babee86188ab891fe566cf7153f"
+    },
+    "S003/margin_4/local_2": {
+      "model.lua": "af49ad3ffaf0526d5427dedd8eb45c63145184f472303cf100fef6e43d1cbc9c",
+      "design.json": "b931ac8b7ba2657973586074dacc0924cd66bb28852142d386e821d2cb0288cf",
+      "model.fem": "b281daad701cafc9f243bedcdc5b749628a32039d007974eda7d5353da826575",
+      "model.ans": "8fc8080eef2904a82af200502659ddf32af1fd6bc5bcad771fd50cb8dd77bfc5",
+      "diagnostics.csv": "5ca8f703c649bd65e39b442733ff032a7f83b5d8877ce5826cea84bba2827a5a",
+      "fem_results.csv": "9b0addb15d7c7416588a1965ab6e0358d3bfdeca9e2cbb76a59590849f7cfdc6",
+      "export/core_centroids.csv": "64849242b4fd1287a589bb955d40a306b7e4ab8c232d7f7e7574c58d43e7f7c0",
+      "export/fields.csv": "62c19f669698425172177841b7bc9d4e52bf9a104534844da02f1f39537e36ff",
+      "export/mesh_nodes.csv": "73721a6cc740eff5efbda5431fb006d31b1a1d3bc125f38b1c4a66087b645649",
+      "export/mesh_elements.csv": "7f05f0b2b18c0e3ea392d15fbff83bde3c96917d5cb8ed696897abc85db2fd8b"
+    }
+  },
+  "original_run_status_sha256": "af4a7ffa2fd76b46511409030f2aef94bda9ca1f026973c8578f285443dba5f9",
+  "original_output_sha256": {
+    "local_mesh_summary.csv": "42cc9d92eea349e43459fd232c336ed77231c1e5a80810ebf4e176d921931544",
+    "corner_mesh_actual.csv": "04c05d32e7de94b122c69beac0063357471000905842e40c5123854bbc306836",
+    "fixed_probes.csv": "7b98e3c0ed2e26e5fb3f4beaf318543e86748304064ba3cbcaa7c98b0e749301",
+    "sensitivity_comparison.csv": "64982da7b82c449e9d05fb56c241634d98851524800726d49f1f402cbb651223",
+    "mesh_effectiveness.csv": "e6e6fc13662024417b824115e261b098721188e48a292309ef34fc703ae0a1f5"
+  },
+  "case_audits": [
+    {
+      "case": "S003/margin_2/local_0",
+      "core_vectors_recomputed": 37360,
+      "maximum_B_vector_absolute_error_T": 5.006096327780131e-12,
+      "material_definitions_sha256": "baed059eaa80eecdcfb899af3aa37eceb0693df0b532c2e03c044651e18f9c2a"
+    },
+    {
+      "case": "S003/margin_2/local_1",
+      "core_vectors_recomputed": 40941,
+      "maximum_B_vector_absolute_error_T": 5.0186297609503816e-12,
+      "material_definitions_sha256": "baed059eaa80eecdcfb899af3aa37eceb0693df0b532c2e03c044651e18f9c2a"
+    },
+    {
+      "case": "S003/margin_2/local_2",
+      "core_vectors_recomputed": 54796,
+      "maximum_B_vector_absolute_error_T": 5.040646217323372e-12,
+      "material_definitions_sha256": "baed059eaa80eecdcfb899af3aa37eceb0693df0b532c2e03c044651e18f9c2a"
+    },
+    {
+      "case": "S003/margin_4/local_0",
+      "core_vectors_recomputed": 37009,
+      "maximum_B_vector_absolute_error_T": 5.009401831362747e-12,
+      "material_definitions_sha256": "baed059eaa80eecdcfb899af3aa37eceb0693df0b532c2e03c044651e18f9c2a"
+    },
+    {
+      "case": "S003/margin_4/local_1",
+      "core_vectors_recomputed": 41332,
+      "maximum_B_vector_absolute_error_T": 5.0075609038139996e-12,
+      "material_definitions_sha256": "baed059eaa80eecdcfb899af3aa37eceb0693df0b532c2e03c044651e18f9c2a"
+    },
+    {
+      "case": "S003/margin_4/local_2",
+      "core_vectors_recomputed": 54921,
+      "maximum_B_vector_absolute_error_T": 5.041253170211691e-12,
+      "material_definitions_sha256": "baed059eaa80eecdcfb899af3aa37eceb0693df0b532c2e03c044651e18f9c2a"
+    }
+  ],
+  "core_vectors_recomputed": 266359,
+  "fixed_probe_values_verified": 144,
+  "local_patch_statistics_verified": 48,
+  "formal_boundary_validated": false,
+  "local_peak_mesh_converged_at_1pct": false,
+  "full_temperature_training_ready": false,
+  "core_loss_calibrated": false,
+  "thermal_solved": false,
+  "source_raw_files_modified": false,
+  "legacy_copper_excluded_from_checked_summary": true,
+  "fixed_area_integrals_added_as_posthoc_diagnostic": true,
+  "fixed_area_integrals_replace_acceptance_criterion": false,
+  "interpretation": "same-mesh domain sensitivity small at 0.5/0.25 mm; within-domain mesh sensitivity remains",
+  "analysis_script_sha256": "1aec3e56de6b487486aeeecb622254fa7360250cbd0bd30f33f5f3c8345c159d",
+  "source_library_file_id": "libfile_9b7ea793395081919647284b4b841cb0",
+  "output_sha256": {
+    "data/local_mesh_s003_summary_checked.csv": "83b2c34090d8b5fa2c5668fc439b34979ccb45f8b730760babd10778f8f9c6c1",
+    "data/local_mesh_s003_corner_mesh_checked.csv": "04c05d32e7de94b122c69beac0063357471000905842e40c5123854bbc306836",
+    "data/local_mesh_s003_fixed_probes_checked.csv": "7b98e3c0ed2e26e5fb3f4beaf318543e86748304064ba3cbcaa7c98b0e749301",
+    "data/local_mesh_s003_comparison_checked.csv": "5f6c7f528df22ba8e15cb1b86c86af8e511bf3cecc346e7622315f864e88d888",
+    "data/local_mesh_s003_effectiveness_checked.csv": "e6e6fc13662024417b824115e261b098721188e48a292309ef34fc703ae0a1f5",
+    "data/local_mesh_s003_domain_mesh_match_checked.csv": "770db881c44758e2444525bbfae0945bec1c833dfe1069b08cfdf0f68999e154",
+    "data/local_mesh_s003_region_integrals_checked.csv": "aeed9866ce889d5a7e07141f5d1ecb3d07c29c4ec052a90de58539dfa401c543",
+    "data/local_mesh_s003_region_comparison_checked.csv": "b3000d86390193d53f71e216a38cce8377601a0d721507610d2e70672797c9ab",
+    "figures/local_mesh_s003_checked.png": "91eb823bce21a3313543022878abfce118b3cfab131e9f59ba89d235687a5d2f"
+  }
+}

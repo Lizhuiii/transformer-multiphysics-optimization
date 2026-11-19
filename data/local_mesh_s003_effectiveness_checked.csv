@@ -1,0 +1,17 @@
+﻿sample_id,air_margin_factor,patch_id,measured_refinement_effective
+S003,2,w0_x0_y0,True
+S003,2,w0_x0_y1,True
+S003,2,w0_x1_y0,True
+S003,2,w0_x1_y1,True
+S003,2,w1_x0_y0,True
+S003,2,w1_x0_y1,True
+S003,2,w1_x1_y0,True
+S003,2,w1_x1_y1,True
+S003,4,w0_x0_y0,True
+S003,4,w0_x0_y1,True
+S003,4,w0_x1_y0,True
+S003,4,w0_x1_y1,True
+S003,4,w1_x0_y0,True
+S003,4,w1_x0_y1,True
+S003,4,w1_x1_y0,True
+S003,4,w1_x1_y1,True
