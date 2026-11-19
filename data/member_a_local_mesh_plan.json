@@ -1,0 +1,14 @@
+{
+  "study_revision": "corner-patch-air-v1",
+  "status": "prepared_not_solved",
+  "pilot_sample_ids": ["S003"],
+  "air_margin_factors": [2, 4],
+  "local_mesh_sizes_m": [0.001, 0.0005, 0.00025],
+  "patch_radius_m": 0.004,
+  "probe_horizontal_offsets_m": [0.0005, 0.001, 0.002],
+  "probe_vertical_offset_ratio": 0.73,
+  "comparison_relative_threshold": 0.01,
+  "reference_rule": "same-domain next-finer mesh; same-mesh factor4 domain",
+  "formal_boundary_validation_automatic": false,
+  "scope": "50 Hz, 50 RMS Aturn, open secondary; magnetic sensitivity only"
+}
