@@ -32,12 +32,24 @@ def check(root=ROOT):
     for key in ('B_max_T','B_rms_T'):
         err=abs(float(s001['medium'][key])-float(s001['fine'][key]))/float(s001['fine'][key])
         if err>.03:raise ValueError('S001 grid comparison exceeds criterion')
+    air_available=False;air_pass=False;air_cases=0
+    air_manifest=root/'data/air50_sources.json'
+    if air_manifest.exists():
+        air=json.loads(air_manifest.read_text())
+        for name,sha in {**air['input_sha256'],**air['output_sha256']}.items():
+            if digest(root/name)!=sha:raise ValueError('air provenance hash differs: '+name)
+        air_rows=read_csv(root/'data/air50_comparison_checked.csv')
+        if [v['sample_id'] for v in air_rows]!=ids or air['verified_cases']!=15:raise ValueError('air case count/IDs differ')
+        air_pass=all(float(v['factor2_'+key+'_relative_error'])<=.01 for v in air_rows for key in ('B_max_T','B_rms_T'))
+        if air_pass!=air['air_boundary_joint_criterion_satisfied']:raise ValueError('air criterion state differs')
+        air_available=True;air_cases=15
     return dict(benchmark_id=cfg['benchmark_id'],integrity_check='passed',verified_baseline_designs=5,
         baseline_mesh_comparisons_within_3pct=5,declared_copper_model_designs=5,active_copper_interfaces=5,
         ready_for_member_b_active_source_software_test=True,ready_for_complete_temperature_prediction=False,
-        ready_for_total_loss_temperature_surrogate_training=False,air_boundary_actual_results_available=False,
+        ready_for_total_loss_temperature_surrogate_training=False,air_boundary_actual_results_available=air_available,
+        air_boundary_verified_cases=air_cases,air_boundary_joint_criterion_satisfied=air_pass,
         new_air_cases_prepared=15,core_loss_table_review='blocked_no_reviewed_numeric_table',
-        blockers=['Run Windows air-boundary study and return original results.','Review 50 Hz 0.635 mm M19 loss data and element trajectories.','Define end-region thermal treatment, material properties, ambient and boundary conditions.'],
+        blockers=[('Resolve maximum-field air-domain sensitivity; completed 15-case study failed joint 1% criterion.' if air_available else 'Run Windows air-boundary study and return original results.'),'Review 50 Hz 0.635 mm M19 loss data and element trajectories.','Define end-region thermal treatment, material properties, ambient and boundary conditions.'],
         experimental_validation=False)
 
 

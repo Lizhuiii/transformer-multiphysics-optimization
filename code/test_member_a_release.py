@@ -8,6 +8,18 @@ class ReleaseReadinessTests(unittest.TestCase):
         self.assertTrue(result['ready_for_member_b_active_source_software_test'])
         self.assertFalse(result['ready_for_complete_temperature_prediction'])
         self.assertFalse(result['ready_for_total_loss_temperature_surrogate_training'])
+    def test_completed_air_run_does_not_mean_criterion_passed(self):
+        result=check()
+        self.assertTrue(result['air_boundary_actual_results_available'])
+        self.assertEqual(result['air_boundary_verified_cases'],15)
+        self.assertFalse(result['air_boundary_joint_criterion_satisfied'])
+    def test_claiming_air_pass_without_support_is_rejected(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);shutil.copytree(ROOT/'data',root/'data');(root/'code').mkdir()
+            for n in ('em_model.py','build_femm_model.py','postprocess_copper_v2.py','run_member_a_air_check.py'):
+                shutil.copyfile(ROOT/'code'/n,root/'code'/n)
+            p=root/'data/air50_sources.json';x=json.loads(p.read_text());x['air_boundary_joint_criterion_satisfied']=True;p.write_text(json.dumps(x))
+            with self.assertRaisesRegex(ValueError,'criterion'):check(root)
     def test_tampered_interface_is_caught_before_handoff(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);shutil.copytree(ROOT/'data',root/'data');(root/'code').mkdir()
