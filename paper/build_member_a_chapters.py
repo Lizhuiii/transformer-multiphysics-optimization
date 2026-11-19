@@ -19,7 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SECTIONS=ROOT/'paper/sections'
 STEMS={2:'第2章_问题描述与总体方案_江玉婷',3:'第3章_电磁场模型_江玉婷'}
 
-def font(style,name='Times New Roman',east='宋体',size=11):
+def font(style,name='Times New Roman',east='Noto Serif CJK SC',size=11):
     style.font.name=name;style.font.size=Pt(size);style.font.color.rgb=RGBColor(0,0,0)
     style.element.get_or_add_rPr().get_or_add_rFonts().set(qn('w:eastAsia'),east)
 
@@ -39,10 +39,10 @@ def format_document(path):
         try:st=style_by_name(doc,name)
         except StopIteration:continue
         font(st,size=11 if name not in ['Caption','Bibliography'] else 9.5)
-        st.paragraph_format.line_spacing=1.3
+        st.paragraph_format.line_spacing=1.15
         st.paragraph_format.space_after=Pt(6)
     for name in ['Title','Heading 1','Heading 2']:
-        st=style_by_name(doc,name);font(st,east='黑体',size={'Title':18,'Heading 1':14,'Heading 2':12}[name])
+        st=style_by_name(doc,name);font(st,east='Noto Sans CJK SC',size={'Title':18,'Heading 1':14,'Heading 2':12}[name])
         st.font.bold=True
         st.paragraph_format.space_before=Pt(12 if name!='Title' else 0)
         st.paragraph_format.space_after=Pt(7)
@@ -50,7 +50,7 @@ def format_document(path):
     style_by_name(doc,'Title').paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
     for p in doc.paragraphs:
         if p.style.name in ('Body Text','Normal','First Paragraph') and p.text.strip():
-            p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
             if not p.text.startswith(('表','[','图')):p.paragraph_format.first_line_indent=Pt(22)
         if p.text.startswith('表'):
             p.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
