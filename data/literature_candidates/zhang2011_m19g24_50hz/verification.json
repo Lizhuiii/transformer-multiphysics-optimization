@@ -1,0 +1,10 @@
+{
+  "source_PDF_sha256": "e844eacd13c901205a742c46c0a2489098b84859cd98895aabbdd71354435a5a",
+  "source_PDF_pages": 7,
+  "original_figure_xref": 24,
+  "source_figure_sha256": "87febc3f2dbea9e3e53c66789b0e11e8f92458dda19bede754a2a634879a03e4",
+  "independent_coarse_visual_anchors_passed": true,
+  "formal_receiver_rejects_candidate": true,
+  "rejection_reason": "unsupported or unreviewed B_definition",
+  "formal_labels_generated": false
+}

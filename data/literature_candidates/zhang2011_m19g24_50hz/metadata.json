@@ -1,0 +1,49 @@
+{
+  "title": "A Novel Hysteresis Core Loss Model for Magnetic Laminations",
+  "authors": [
+    "Yu Zhang",
+    "Ming C. Cheng",
+    "Pragasen Pillay"
+  ],
+  "year": 2011,
+  "doi": "10.1109/TEC.2011.2160866",
+  "source_url": "https://www.researchgate.net/publication/252056806_A_Novel_Hysteresis_Core_Loss_Model_for_Magnetic_Laminations",
+  "source_locator": "Printed page 997, Fig. 8; PDF page 5 of 7, image xref 24",
+  "web_gallery_warning": "ResearchGate gallery fig7 matches paper Fig.8; use original PDF caption.",
+  "material": "M19",
+  "thickness_mm": 0.635,
+  "frequency_Hz": 50,
+  "loss_unit": "W/kg",
+  "B_definition": "peak_of_measured_lamination_average_induction",
+  "curve": "Experiment Total, purple dashed; NOT simulated separated components",
+  "data_kind": "digitized_published_curve",
+  "review_status": "research_candidate_only",
+  "density_kg_m3": null,
+  "test_conditions": "Epstein frame; paper Section II-A notes imperfect sinusoidal control and ASTM-based loss calculation. Temperature not established here.",
+  "image_sha256": "87febc3f2dbea9e3e53c66789b0e11e8f92458dda19bede754a2a634879a03e4",
+  "calibration": {
+    "x0_px": 53,
+    "x1_px": 408,
+    "B0_T": 0,
+    "B1_T": 1.6,
+    "y0_px": 269,
+    "y1_px": 9,
+    "P0_W_kg": 0,
+    "P1_W_kg": 4
+  },
+  "method": "RGB purple-line mask, legend exclusion, per-column median, linear interpolation across dashed-line gaps; output rounded to 0.01 W/kg.",
+  "selection_sensitivity_note": "Per-row +/-2 pixel trace-selection scenario, not a confidence interval, experimental uncertainty, or complete digitization error bound.",
+  "B_min_T": 0.2,
+  "B_max_T": 1.5,
+  "points": 14,
+  "formal_model_approved": false,
+  "extrapolation_allowed": false,
+  "complete_field_coverage": false,
+  "loss_labels_generated": false,
+  "missing": [
+    "Low-B coverage below 0.2 T",
+    "High-B coverage above 1.5 T; actual S003 field reaches about 1.975 T before conversion",
+    "Independent digitization review and experimental uncertainty",
+    "Project field-to-material induction and mass-density conventions"
+  ]
+}

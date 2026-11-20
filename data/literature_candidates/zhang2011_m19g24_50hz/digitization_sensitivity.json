@@ -1,0 +1,195 @@
+{
+  "status": "digitization_sensitivity_reviewed_not_physical_validation",
+  "image_sha256": "87febc3f2dbea9e3e53c66789b0e11e8f92458dda19bede754a2a634879a03e4",
+  "original_14_point_table_preserved": true,
+  "additional_low_B_samples": "0.10 and 0.15 T, research only; not raw measurements",
+  "uncertainty_scope": "Three color masks; +/-1 px per axis endpoint; +/-1 px line position. Scenario extrema, NOT confidence bounds.",
+  "limitations": [
+    "No original numerical measurements or laboratory uncertainty",
+    "Interpolation across visible dashed-line gaps is still needed",
+    "Only valid scenarios included: high endpoint is censored when axis perturbation moves past visible trace",
+    "No samples below 0.10 T or above 1.50 T are asserted",
+    "No near-zero extension or physical loss bound inferred from this raster"
+  ],
+  "number_of_points": 16,
+  "independent_reading_completed": false,
+  "formal_loss_model_approved": false,
+  "rows": [
+    {
+      "B_peak_T": 0.1,
+      "candidate_W_kg": 0.0069,
+      "scenario_min_W_kg": -0.0299,
+      "scenario_max_W_kg": 0.0511,
+      "max_deviation_W_kg": 0.0442,
+      "max_deviation_percent_of_nominal": 645.26,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": true
+    },
+    {
+      "B_peak_T": 0.15,
+      "candidate_W_kg": 0.0385,
+      "scenario_min_W_kg": 0.0022,
+      "scenario_max_W_kg": 0.0755,
+      "max_deviation_W_kg": 0.037,
+      "max_deviation_percent_of_nominal": 96.25,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.2,
+      "candidate_W_kg": 0.0784,
+      "scenario_min_W_kg": 0.0371,
+      "scenario_max_W_kg": 0.1131,
+      "max_deviation_W_kg": 0.0412,
+      "max_deviation_percent_of_nominal": 52.64,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.3,
+      "candidate_W_kg": 0.165,
+      "scenario_min_W_kg": 0.112,
+      "scenario_max_W_kg": 0.2,
+      "max_deviation_W_kg": 0.053,
+      "max_deviation_percent_of_nominal": 32.12,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.4,
+      "candidate_W_kg": 0.2769,
+      "scenario_min_W_kg": 0.2346,
+      "scenario_max_W_kg": 0.3154,
+      "max_deviation_W_kg": 0.0423,
+      "max_deviation_percent_of_nominal": 15.28,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.5,
+      "candidate_W_kg": 0.3928,
+      "scenario_min_W_kg": 0.362,
+      "scenario_max_W_kg": 0.4308,
+      "max_deviation_W_kg": 0.038,
+      "max_deviation_percent_of_nominal": 9.67,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.6,
+      "candidate_W_kg": 0.5538,
+      "scenario_min_W_kg": 0.5163,
+      "scenario_max_W_kg": 0.5862,
+      "max_deviation_W_kg": 0.0375,
+      "max_deviation_percent_of_nominal": 6.77,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.7,
+      "candidate_W_kg": 0.7308,
+      "scenario_min_W_kg": 0.6894,
+      "scenario_max_W_kg": 0.768,
+      "max_deviation_W_kg": 0.0413,
+      "max_deviation_percent_of_nominal": 5.66,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.8,
+      "candidate_W_kg": 0.9308,
+      "scenario_min_W_kg": 0.8885,
+      "scenario_max_W_kg": 0.9846,
+      "max_deviation_W_kg": 0.0538,
+      "max_deviation_percent_of_nominal": 5.79,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 0.9,
+      "candidate_W_kg": 1.149,
+      "scenario_min_W_kg": 1.1077,
+      "scenario_max_W_kg": 1.2029,
+      "max_deviation_W_kg": 0.0538,
+      "max_deviation_percent_of_nominal": 4.69,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 1.0,
+      "candidate_W_kg": 1.4166,
+      "scenario_min_W_kg": 1.363,
+      "scenario_max_W_kg": 1.4685,
+      "max_deviation_W_kg": 0.0536,
+      "max_deviation_percent_of_nominal": 3.78,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 1.1,
+      "candidate_W_kg": 1.699,
+      "scenario_min_W_kg": 1.6426,
+      "scenario_max_W_kg": 1.7543,
+      "max_deviation_W_kg": 0.0564,
+      "max_deviation_percent_of_nominal": 3.32,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 1.2,
+      "candidate_W_kg": 2.0058,
+      "scenario_min_W_kg": 1.9519,
+      "scenario_max_W_kg": 2.0558,
+      "max_deviation_W_kg": 0.0538,
+      "max_deviation_percent_of_nominal": 2.68,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 1.3,
+      "candidate_W_kg": 2.3683,
+      "scenario_min_W_kg": 2.3221,
+      "scenario_max_W_kg": 2.4144,
+      "max_deviation_W_kg": 0.0462,
+      "max_deviation_percent_of_nominal": 1.95,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 1.4,
+      "candidate_W_kg": 2.7971,
+      "scenario_min_W_kg": 2.7587,
+      "scenario_max_W_kg": 2.8933,
+      "max_deviation_W_kg": 0.0962,
+      "max_deviation_percent_of_nominal": 3.44,
+      "valid_scenarios": 729,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    },
+    {
+      "B_peak_T": 1.5,
+      "candidate_W_kg": 3.3678,
+      "scenario_min_W_kg": 3.3293,
+      "scenario_max_W_kg": 3.4125,
+      "max_deviation_W_kg": 0.0447,
+      "max_deviation_percent_of_nominal": 1.33,
+      "valid_scenarios": 567,
+      "total_scenarios": 729,
+      "near_axis_unresolved": false
+    }
+  ]
+}
