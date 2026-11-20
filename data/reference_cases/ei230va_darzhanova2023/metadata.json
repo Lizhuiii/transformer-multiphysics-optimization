@@ -1,0 +1,132 @@
+{
+  "case_id": "EI230VA_DARZHANOVA2023",
+  "selected_on": "2026-11-20",
+  "selection": "FIRST_STAGE_CONTROLLED_HEAT_THERMAL_REFERENCE",
+  "status": "DATA_EXTRACTED_GEOMETRY_REVIEW_PENDING_NOT_REPRODUCED",
+  "source": {
+    "title": "Investigation of the Temperature Field Distribution in an EI Type Iron-Cored Coil Using 3D FEM Modeling at Different Load Conditions",
+    "authors": [
+      "Denitsa Darzhanova",
+      "Ilona Iatcheva"
+    ],
+    "doi": "10.3390/en16124581",
+    "url": "https://www.mdpi.com/1996-1073/16/12/4581",
+    "pdf_url": "https://www.mdpi.com/1996-1073/16/12/4581/pdf",
+    "pdf_sha256": "3cf4c0e73ea65cdb33c4f7525bf0e400f47c459b23f5abaff0342183df0bf06e",
+    "published": "2023-06-08",
+    "locators": {
+      "geometry": "PDF page 4, Fig.5 and Fig.6",
+      "model_settings_and_DC_experiment": "PDF page 6, Section 3",
+      "AC_experiment_and_no_load_table": "PDF page 7, Section 3, Table 1"
+    },
+    "checked_visually_pages": [
+      4,
+      6,
+      7
+    ]
+  },
+  "purpose": "Validate thermal heat-source accounting and heat transfer with reported powers; not a replacement M19 50 Hz loss curve or a full EM benchmark.",
+  "data_provenance": {
+    "experimental_reference.csv": "Published experimental temperature rises; not absolute temperature and not our measurements",
+    "author_simulation_NOT_our_results.csv": "Published author simulation, not our computed result",
+    "published_no_load_UP_NOT_material_Bp.csv": "Device-specific reported no-load voltage/current/power, not a W/kg versus B curve",
+    "member_b_results_TEMPLATE.csv": "Blank for future independently computed results"
+  },
+  "model_settings_from_author": {
+    "ambient_C": 20.0,
+    "open_surface_h_W_m2K": 10.0,
+    "coil_effective_k_W_mK": 4.0,
+    "core_k_xyz_W_mK": [
+      44.5,
+      2.5,
+      44.5
+    ],
+    "spool_k_W_mK": 0.06,
+    "spool_wall_mm": 1.8,
+    "general_delta1_mm": 0.2,
+    "thermal_material_density_kg_m3": null,
+    "air_gap_conductivity_W_mK": null,
+    "separate_radiation_model": "Not numerically specified; do not invent an emissivity. Retain the reported h convention; any added radiation is a separate sensitivity variant."
+  },
+  "geometry_from_figure5": {
+    "core_outer_width_mm": 120.0,
+    "core_outer_height_mm": 100.0,
+    "core_depth_mm": 40.0,
+    "central_limb_width_mm": 40.0,
+    "outer_limb_width_mm": 20.0,
+    "yoke_height_mm": 20.0,
+    "each_window_width_mm": 20.0,
+    "each_window_height_mm": 60.0,
+    "axis_mapping": "Fig.6 X horizontal, Z vertical, Y stack depth; low k is Y. Verify this in rebuilt CAD.",
+    "core_volume_from_rectangular_dimensions_m3": 0.000384,
+    "geometry_reviewed": false,
+    "unresolved": [
+      "Exact 3D winding and spool end contours/rounding and resulting coil volume",
+      "Exact thermocouple coordinates are described qualitatively rather than tabulated in 3D",
+      "Air-gap heat-transfer properties/treatment not numerically specified"
+    ]
+  },
+  "source_controls": {
+    "powers_are_full_device_totals": true,
+    "one_eighth_model": "Use q=P_full/V_full; integrated subdomain power is P_full/8. Sum or multiply symmetry heat out by 8 before full-device energy comparison.",
+    "temperature_feedback": "Prescribed measured powers; do not increase P_coil with temperature a second time.",
+    "DC": "16 W coil and 0 W core in steady state; this is not the current project AC open-secondary condition.",
+    "AC": "8.7 and 14.3 W are approximate component estimates; reported 23 +/-0.5 W applies to total power, not independent component uncertainty.",
+    "frequency_Hz": null,
+    "frequency_note": "Not explicitly specified in the inspected experimental section. No 50/60 Hz material claim is made."
+  },
+  "case_specific_geometry": {
+    "DC16": {
+      "delta1_mm": 0.6,
+      "delta2_mm": 3.5,
+      "basis": "Explicit DC comparison paragraph, page 6; differs from general delta1=0.2 mm."
+    },
+    "AC23": {
+      "delta1_mm": null,
+      "delta2_mm": null,
+      "basis": "AC experimental paragraph does not explicitly repeat gaps. Do not infer them from an unrelated case table.",
+      "sensitivity_plan_mm": [
+        [
+          0.2,
+          3.5
+        ],
+        [
+          0.6,
+          3.5
+        ]
+      ],
+      "sensitivity_plan_is_assumption": true,
+      "rule": "Freeze both gap variants before solving and report both, without selecting a variant by closest measured temperature. Additional gap values require explicit geometry evidence or sensitivity labeling."
+    }
+  },
+  "measurement_comparison": {
+    "quantity": "temperature_rise_K_at_thermocouple_location",
+    "coil_location": "Center between two winding sections; exact CAD coordinate pending",
+    "core_location": "Core surface; exact CAD coordinate pending",
+    "do_not_substitute": [
+      "domain-average temperature",
+      "whole-device maximum temperature",
+      "absolute degrees Celsius"
+    ]
+  },
+  "exploratory_screening_rules_project_chosen_not_paper_certification": {
+    "max_probe_absolute_deviation_K": 3.0,
+    "max_full_device_energy_balance_relative_error_percent": 0.1,
+    "max_probe_change_after_mesh_refinement_K": 0.5,
+    "status": "Screening only; no experimental uncertainty budget provided. Passing is not physical certification."
+  },
+  "known_gaps": [
+    "General delta1=0.2 mm versus DC-specific 0.6 mm",
+    "AC gaps unspecified; both predeclared sensitivity runs are provisional",
+    "3D paper cannot be fully validated by a 2D slice alone",
+    "Missing air-gap conductivity, exact sensor coordinates and winding end geometry need explicit documentation"
+  ],
+  "formal_project_effect": {
+    "existing_designs_modified": false,
+    "material_changed": false,
+    "formal_core_heat_exported": false,
+    "our_thermal_solve_completed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false
+  }
+}

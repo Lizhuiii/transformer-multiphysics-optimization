@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-20",
+  "status": "REFERENCE_INPUTS_PREPARED_NOT_A_COMPLETED_THERMAL_REPRODUCTION",
+  "checks": {
+    "guard_tests_passed": 9,
+    "source_pdf_pages_visually_checked": [
+      4,
+      6,
+      7
+    ],
+    "published_temperature_quantity": "temperature rise",
+    "own_thermal_results_generated": false,
+    "snapshot_generated_before_github_sync": true
+  },
+  "sha256": {
+    "code/check_ei230va_reference.py": "6b2a3afb76f6b6259321bbaa6387deb08298c37a7b3d8dd2a084dfdb9225b385",
+    "code/test_ei230va_reference.py": "03b53397e78af0dda77d1ab8275691ec589a292d9f822ff738857faa173ee9d5",
+    "data/reference_cases/ei230va_darzhanova2023/README.md": "e8efc418a4f4ec07fc13cb0faf542b9adfeb77fb9482523c6729e6fe8974f40f",
+    "data/reference_cases/ei230va_darzhanova2023/author_simulation_NOT_our_results.csv": "57b3e2c6a8334488a08298e492ebabf82e62f57e79ed59ef10e1f41c96b086c9",
+    "data/reference_cases/ei230va_darzhanova2023/experimental_reference.csv": "2cc56e74732031320bf78e3e368a397bdab00eabfbd8d862af13acd93826d3b0",
+    "data/reference_cases/ei230va_darzhanova2023/member_b_results_TEMPLATE.csv": "8dffa22dd15049cbbc4e66272f1bd1fc4545c991f453eba0673c92e640c3222a",
+    "data/reference_cases/ei230va_darzhanova2023/metadata.json": "e427b10d6ec889206e96929c45c14e1d10e5bbec76946655de4671a553f937f9",
+    "data/reference_cases/ei230va_darzhanova2023/published_no_load_UP_NOT_material_Bp.csv": "cb52aa5f1213cab4e6dd677d33a8a10a263befe805061b7ceec167d18daa866c",
+    "data/reference_cases/ei230va_darzhanova2023/reference_audit_NOT_our_solve.json": "1567c6aceaeefacb332791035720d31caa9b066510fcc5215c068935b1e43315",
+    "data/reference_cases/search_inventory_20261120.json": "648a6d2312301138084614fccaa540e2e2136123f172dbad4e2b522ffe25f35f",
+    "docs/成员A_实测参考算例筛选与复现安排_20261120.md": "f9565c9e448587738174ac2364ec38f00edd87d4a04368274c0f43908baaa427",
+    "run_member_a_reference_check.bat": "76650baf899c6d76e43b8da12f48a62d146d0c48e9d50c47e1bd479237278abf"
+  }
+}

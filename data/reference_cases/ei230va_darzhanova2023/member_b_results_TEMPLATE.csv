@@ -1,0 +1,4 @@
+case_id,variant_id,coil_probe_rise_K,core_probe_rise_K,P_coil_full_device_W,P_core_full_device_W,Q_out_full_device_W,dimension,delta1_mm,delta2_mm,geometry_sha256,measurement_basis,mesh_change_max_probe_K,gap_configuration_status
+DC16,DC_reported_gaps,,,,,,,,,,,,
+AC23,AC_delta1_0p2_assumption,,,,,,,,,,,,
+AC23,AC_delta1_0p6_assumption,,,,,,,,,,,,

@@ -1,0 +1,50 @@
+{
+  "status": "REFERENCE_AUDITED_NO_OWN_THERMAL_SOLVE",
+  "source": {
+    "title": "Investigation of the Temperature Field Distribution in an EI Type Iron-Cored Coil Using 3D FEM Modeling at Different Load Conditions",
+    "authors": [
+      "Denitsa Darzhanova",
+      "Ilona Iatcheva"
+    ],
+    "doi": "10.3390/en16124581",
+    "url": "https://www.mdpi.com/1996-1073/16/12/4581",
+    "pdf_url": "https://www.mdpi.com/1996-1073/16/12/4581/pdf",
+    "pdf_sha256": "3cf4c0e73ea65cdb33c4f7525bf0e400f47c459b23f5abaff0342183df0bf06e",
+    "published": "2023-06-08",
+    "locators": {
+      "geometry": "PDF page 4, Fig.5 and Fig.6",
+      "model_settings_and_DC_experiment": "PDF page 6, Section 3",
+      "AC_experiment_and_no_load_table": "PDF page 7, Section 3, Table 1"
+    },
+    "checked_visually_pages": [
+      4,
+      6,
+      7
+    ]
+  },
+  "author_comparison_NOT_our_results": [
+    {
+      "case_id": "DC16",
+      "probe": "coil",
+      "author_minus_experiment_K": -0.9499999999999957
+    },
+    {
+      "case_id": "DC16",
+      "probe": "core",
+      "author_minus_experiment_K": 0.4599999999999973
+    },
+    {
+      "case_id": "AC23",
+      "probe": "coil",
+      "author_minus_experiment_K": -1.8999999999999986
+    },
+    {
+      "case_id": "AC23",
+      "probe": "core",
+      "author_minus_experiment_K": 1.6999999999999957
+    }
+  ],
+  "our_results": [],
+  "independent_reproduction_validated": false,
+  "eligible_as_existing_project_training_labels": false
+}
