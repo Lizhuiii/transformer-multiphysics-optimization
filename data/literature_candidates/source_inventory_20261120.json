@@ -1,0 +1,33 @@
+{
+  "source_url": "https://www.protolam.com/downloads/",
+  "files": [
+    {
+      "file": "Armco_original.zip",
+      "sha256": "8eec5550e843951846711ca3eb6bea26ee2f58b43b0751433b28f9114552a360",
+      "bytes": 98764
+    },
+    {
+      "file": "ARMNOAC1.xls",
+      "sha256": "cbecd8501375f557e6810ef0b4c6b84f31389b4ea75744854d29a4da659412c2",
+      "bytes": 113711
+    },
+    {
+      "file": "ARMNODC1.xls",
+      "sha256": "7ab8edc67df506c825636e9c23f3a7d2f3611d2cfa0adb668003adb23f47f49b",
+      "bytes": 64230
+    },
+    {
+      "file": "Matlpropnew_original.zip",
+      "sha256": "eaa0eacff8f30ee8d078d10301f19a094ae1ac54c02aa29469588e3a16c29c00",
+      "bytes": 759249
+    },
+    {
+      "file": "mmc.ver.2.0-2015a.xlsm",
+      "sha256": "7ddd88dcc481e829effca30f2fe35f9da0285db41284b0cf82e5bec04f816a3b",
+      "bytes": 813827
+    }
+  ],
+  "macros_executed": false,
+  "frequency_conversion_performed": false,
+  "standalone_high_B_50Hz_table_found": false
+}
