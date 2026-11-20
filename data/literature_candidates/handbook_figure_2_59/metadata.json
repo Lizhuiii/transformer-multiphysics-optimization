@@ -1,0 +1,26 @@
+{
+  "title": "Handbook of Small Electric Motors",
+  "editors": [
+    "William H. Yeadon",
+    "Alan W. Yeadon"
+  ],
+  "edition": "2003 digital edition, McGraw-Hill",
+  "printed_page": "2.43",
+  "figure": "2.59",
+  "viewer_page": 145,
+  "source_url": "https://djvu.online/file/qiDMl6gxd1Dpm",
+  "source_image_url": "https://djvu.online/jpg2/q/i/D/qiDMl6gxd1Dpm/145.webp",
+  "source_image_sha256": "36865ba88934e7ec1bce2982f5873338b9cb8590c0299b44de1122b3495b5270",
+  "frequency_Hz": 50,
+  "gauge": 24,
+  "observed_curve_extent_T_approx": [
+    0.5,
+    1.5
+  ],
+  "extent_basis": "Visible plotted curves, NOT blank grid extent",
+  "raw_loss_unit": "W/lb",
+  "raw_induction_unit": "kilogauss",
+  "material_curve": "Transformer C; M19 association appears in preceding magnetization-curve captions, not a specimen certificate",
+  "decision": "Does not fill either requested endpoint; not digitized or spliced into current source",
+  "formal_model_approved": false
+}
