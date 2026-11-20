@@ -1,0 +1,120 @@
+{
+  "status": "DC16_ASSUMED_3D_FEM_COMPUTED_SENSOR_MAPPING_UNRESOLVED",
+  "geometry_contract_sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+  "unit_tests_passed": 90,
+  "mesh_comparisons": [
+    {
+      "coarse_mm": 3.0,
+      "fine_mm": 2.0,
+      "max_candidate_change_K": 0.06148017466579603,
+      "per_candidate_change_K": {
+        "coil_window_mid_proxy": 0.06148017466579603,
+        "coil_endturn_mid_proxy": 0.054976965273013434,
+        "core_outer_x_proxy": -0.033988778116057716,
+        "core_front_limb_proxy": -0.036358748350853176,
+        "core_front_yoke_proxy": -0.04695662979215953
+      }
+    },
+    {
+      "coarse_mm": 2.0,
+      "fine_mm": 1.25,
+      "max_candidate_change_K": 0.05939840817945452,
+      "per_candidate_change_K": {
+        "coil_window_mid_proxy": 0.05939840817945452,
+        "coil_endturn_mid_proxy": 0.043105204737535985,
+        "core_outer_x_proxy": -0.027767419969194407,
+        "core_front_limb_proxy": -0.02962517712776247,
+        "core_front_yoke_proxy": -0.037122277945407234
+      }
+    }
+  ],
+  "finest_mesh_mm": 1.25,
+  "max_energy_balance_error_percent": 9.979794768355533e-11,
+  "candidate_ranges_K": {
+    "core": [
+      26.514714232981575,
+      28.238423926072837
+    ],
+    "coil": [
+      53.09151905304109,
+      55.5256205853718
+    ]
+  },
+  "candidate_ranges_are_not_error_bounds": true,
+  "air_sensitivity": {
+    "from_k_W_mK": 0.026,
+    "to_k_W_mK": 0.03,
+    "identical_mesh": true,
+    "per_candidate_change_K": {
+      "coil_window_mid_proxy": -0.6075896944437744,
+      "coil_endturn_mid_proxy": -0.3253561551808559,
+      "core_outer_x_proxy": 0.18258481482262212,
+      "core_front_limb_proxy": 0.17582159876602788,
+      "core_front_yoke_proxy": 0.14261420791818935
+    }
+  },
+  "analytic_assumed_coil_volume_m3": 0.00017295765859568567,
+  "material_volume_review": {
+    "core": {
+      "volume_full_m3": 0.000384,
+      "cad_volume_full_m3": 0.00038399999999999996,
+      "mean_rise_K": 27.936059775786514,
+      "min_nodal_rise_K": 26.45698440095811,
+      "max_nodal_rise_K": 30.739361624668597
+    },
+    "coil": {
+      "volume_full_m3": 0.00017295774813341248,
+      "cad_volume_full_m3": 0.00017295765859568564,
+      "mean_rise_K": 53.383288577695836,
+      "min_nodal_rise_K": 50.14776877338791,
+      "max_nodal_rise_K": 55.57231124038035
+    },
+    "spool": {
+      "volume_full_m3": 2.9098653567626517e-05,
+      "cad_volume_full_m3": 2.913415136447125e-05,
+      "mean_rise_K": 43.44124677556134,
+      "min_nodal_rise_K": 27.272206482498188,
+      "max_nodal_rise_K": 54.97036534175011
+    },
+    "air_gap": {
+      "volume_full_m3": 1.9680000000000008e-05,
+      "cad_volume_full_m3": 1.9680000000000008e-05,
+      "mean_rise_K": 39.29596369588203,
+      "min_nodal_rise_K": 26.56624341506376,
+      "max_nodal_rise_K": 55.46257905664023
+    }
+  },
+  "experimental_values_used_for_fitting": false,
+  "no_point_selected_by_closeness_to_experiment": true,
+  "exact_geometry_confirmed": false,
+  "exact_sensor_coordinates_confirmed": false,
+  "physical_validation_passed": false,
+  "eligible_as_original_project_training_labels": false,
+  "limitations": [
+    "Rounded winding ends and flanges are documented geometric assumptions",
+    "Air gaps use constant conduction; outer gap end insulated, no internal flow/radiation",
+    "Five candidate points are not confirmed thermocouple coordinates",
+    "Steady state only; elapsed 2.5 h transient was not simulated"
+  ],
+  "software_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "gmsh": "4.15.2",
+    "scikit-fem": "12.0.2",
+    "pyamg": "5.4.1",
+    "matplotlib": "3.10.8"
+  },
+  "run_summary_sha256": {
+    "mesh_3p0_complete": "f42c424678204c59f18cd09b7cafbffb99542f5a068d1913a67ba04611acb5b3",
+    "mesh_2p0": "765984dfc842f20a5e9ff196bb731baa92758ed5fd874c115a2813284ae26edc",
+    "mesh_1p25_amg": "b1c6dd6070aae8d2919a9d0aa4ce2669e9c7ab98218827e0f8f6b3ba1a937114",
+    "air_k_0p030_amg": "da56ff6fa06e0f6932a8dcfcc1edf7b0c88d283758486c318c4ec80a511010aa"
+  },
+  "field_sha256": {
+    "mesh_3p0_complete": "a0baef11e434a8f5a8fcc1663ec9b5e6f23f5c88a5d5238f5ef380961374b444",
+    "mesh_2p0": "dad7ad8ec5c797cb04fb8bad1da0d7700625185ba8b2003491bacb388cc57fce",
+    "mesh_1p25_amg": "746dd874eb8978553c230b95374056edac663175779222a1e6a0619999720062",
+    "air_k_0p030_amg": "af148adbf459c3eb9b2bfad574d31fe4aa11dc65bdd7255a5c5c8433014fe5be"
+  },
+  "solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c"
+}

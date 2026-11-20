@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-20",
+  "status": "COMPUTED_ASSUMED_GEOMETRY_NOT_EXPERIMENTAL_VALIDATION",
+  "unit_tests_passed": 90,
+  "completed_reference_runs": 5,
+  "physical_cases": "Three meshes for DC16, one air-conductivity sensitivity and one same-mesh numerical solver crosscheck",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9797,
+      "sha256": "c491105dc0c36679bad3671123be175e273e569f2b24508e9924ef45879879ce",
+      "scope": "this_sync"
+    },
+    {
+      "path": "code/README.md",
+      "bytes": 12501,
+      "sha256": "deb559c883dfd5abe4b874d24e3966fa8b9f7a9b360e761f962060adc259863a",
+      "scope": "this_sync"
+    },
+    {
+      "path": "code/analyze_ei230va_dc16_3d.py",
+      "bytes": 10664,
+      "sha256": "f7d07d2034bad5aa7dc9c342f1c27fd0a4091df36c9ad77718fe68240e046bb9",
+      "scope": "this_sync"
+    },
+    {
+      "path": "code/solve_ei230va_dc16_3d.py",
+      "bytes": 13459,
+      "sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+      "scope": "this_sync"
+    },
+    {
+      "path": "code/test_ei230va_dc16_3d.py",
+      "bytes": 3077,
+      "sha256": "ca22b849f0473e89e7ad547f968d2fd33c961e7d7e8447910a710e982c6581b4",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 7585,
+      "sha256": "1e4db4832f3eb4f841ba4c3263cc1e8a994fa172ff305ae206c611faf529d761",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/README.md",
+      "bytes": 1737,
+      "sha256": "5b6166e935fbea298da4d300ac41a56481dad80c70fceea1a76f91a4f96f5167",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/author_simulation_NOT_our_results.csv",
+      "bytes": 109,
+      "sha256": "57b3e2c6a8334488a08298e492ebabf82e62f57e79ed59ef10e1f41c96b086c9",
+      "scope": "unchanged_reference_dependency"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/experimental_reference.csv",
+      "bytes": 228,
+      "sha256": "2cc56e74732031320bf78e3e368a397bdab00eabfbd8d862af13acd93826d3b0",
+      "scope": "unchanged_reference_dependency"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/metadata.json",
+      "bytes": 5895,
+      "sha256": "e427b10d6ec889206e96929c45c14e1d10e5bbec76946655de4671a553f937f9",
+      "scope": "unchanged_reference_dependency"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/README.md",
+      "bytes": 1408,
+      "sha256": "ec3d2bc821a73cf105662a2ca27d7329b271a6d6611d2315330868c2eaf8f49c",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/air_k_0p030_amg_summary.json",
+      "bytes": 3656,
+      "sha256": "da56ff6fa06e0f6932a8dcfcc1edf7b0c88d283758486c318c4ec80a511010aa",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/candidate_probe_results_NOT_SENSOR_VALIDATION.csv",
+      "bytes": 2684,
+      "sha256": "a1bfc5b94e081b37b2c040ee18187255cb5ed63971a64bde9d7f301ad894fe43",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/computed_summary_NOT_VALIDATED.csv",
+      "bytes": 839,
+      "sha256": "12debd906b91933ceba1b056a3abda2f02296f234a12eac2d417f03fe48f7f2a",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/dc16_temperature_and_numerical_review.png",
+      "bytes": 246856,
+      "sha256": "60554aba63a95033102081196f4fe3e8a7bced57a02bf7e4d997e66e2e77ba5f",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/direct_solver_source_sha256.json",
+      "bytes": 211,
+      "sha256": "cedc212fd69a2ccaa9c9ceb6aa78e17f37a21e27a4734f391c0f8081656316e5",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/geometry_and_candidate_probes.png",
+      "bytes": 95507,
+      "sha256": "38256fce8f975356feb3657daeb621225eac98f4381884dab5308201b80966ce",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/linear_solver_crosscheck.json",
+      "bytes": 250,
+      "sha256": "0e59e48384cb7f594be995da4e9688eea1cf0bab9d5270aa951b7acab153283c",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/mesh_1p25_amg_summary.json",
+      "bytes": 3658,
+      "sha256": "b1c6dd6070aae8d2919a9d0aa4ce2669e9c7ab98218827e0f8f6b3ba1a937114",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/mesh_2p0_summary.json",
+      "bytes": 3613,
+      "sha256": "765984dfc842f20a5e9ff196bb731baa92758ed5fd874c115a2813284ae26edc",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/mesh_3p0_complete_summary.json",
+      "bytes": 3600,
+      "sha256": "f42c424678204c59f18cd09b7cafbffb99542f5a068d1913a67ba04611acb5b3",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/numerical_review_NOT_EXPERIMENTAL_VALIDATION.json",
+      "bytes": 4523,
+      "sha256": "7628a55da38c638dff9d709f75e876bbc4d3c66bd7faabcd5368bc6608531c63",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/air_k_0p030_amg/field.npz",
+      "bytes": 4506367,
+      "sha256": "af148adbf459c3eb9b2bfad574d31fe4aa11dc65bdd7255a5c5c8433014fe5be",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/air_k_0p030_amg/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/air_k_0p030_amg/summary.json",
+      "bytes": 3656,
+      "sha256": "da56ff6fa06e0f6932a8dcfcc1edf7b0c88d283758486c318c4ec80a511010aa",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/field.npz",
+      "bytes": 4506804,
+      "sha256": "746dd874eb8978553c230b95374056edac663175779222a1e6a0619999720062",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/geometry_octant.brep",
+      "bytes": 26443,
+      "sha256": "9f20c27d62974a834523a4de10c6e408215a98c5ebe3fc6b9291dfe413b5634b",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/summary.json",
+      "bytes": 3658,
+      "sha256": "b1c6dd6070aae8d2919a9d0aa4ce2669e9c7ab98218827e0f8f6b3ba1a937114",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_2p0/field.npz",
+      "bytes": 1238916,
+      "sha256": "dad7ad8ec5c797cb04fb8bad1da0d7700625185ba8b2003491bacb388cc57fce",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_2p0/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_2p0/summary.json",
+      "bytes": 3613,
+      "sha256": "765984dfc842f20a5e9ff196bb731baa92758ed5fd874c115a2813284ae26edc",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_3p0_complete/field.npz",
+      "bytes": 499531,
+      "sha256": "a0baef11e434a8f5a8fcc1663ec9b5e6f23f5c88a5d5238f5ef380961374b444",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_3p0_complete/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_3p0_complete/summary.json",
+      "bytes": 3600,
+      "sha256": "f42c424678204c59f18cd09b7cafbffb99542f5a068d1913a67ba04611acb5b3",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/solver_crosscheck_3p0_amg/field.npz",
+      "bytes": 499511,
+      "sha256": "37b37058cb815109464dc82d50e381b702447ba4d2adca4100dc78238b8fe7cc",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/solver_crosscheck_3p0_amg/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+      "scope": "this_sync"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/solver_crosscheck_3p0_amg/summary.json",
+      "bytes": 3650,
+      "sha256": "2d9185960005549a0707392c90149f7cc0673899ffb664319dd56f1ee54f80e0",
+      "scope": "this_sync"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1754,
+      "sha256": "ec821594ceb722b890da1d5b42019986a18f42156a61cdbef37ace580793cb55",
+      "scope": "this_sync"
+    },
+    {
+      "path": "docs/member_a_dc16_reference_review_20261120.html",
+      "bytes": 463656,
+      "sha256": "78ab0d9a0f54ddcf797d0be0c51d69862302d12d78ad57d6e8a978c14d893eeb",
+      "scope": "this_sync"
+    },
+    {
+      "path": "docs/成员A_DC16三维几何测点核对与试算_20261120.md",
+      "bytes": 8718,
+      "sha256": "18c62672c72ca2c296d3ec2ff57903e1ba3db7845596378078d06b7bfdd1b59b",
+      "scope": "this_sync"
+    },
+    {
+      "path": "docs/成员A_DC16同步清单_20261120.md",
+      "bytes": 4441,
+      "sha256": "4e844b2ce393f41adb00df7e5ff04d7a325a696033d5ce4a01348e046f66090c",
+      "scope": "this_sync"
+    },
+    {
+      "path": "docs/成员A_实测参考算例筛选与复现安排_20261120.md",
+      "bytes": 6572,
+      "sha256": "77ba3e700cdfb75622b31f2236d017e115c1d3c45b040ecac22436fcc35595b6",
+      "scope": "this_sync"
+    },
+    {
+      "path": "docs/成员A_最新版同步索引_20261119.md",
+      "bytes": 5277,
+      "sha256": "ba2b94961fada9f082f100d3f720f32935aabbafa84cc0cb6577baadecd9a18c",
+      "scope": "this_sync"
+    },
+    {
+      "path": "requirements_reference_dc16.txt",
+      "bytes": 85,
+      "sha256": "a825143c9a99bcfe3dd2b17d16666a8361acc6065cfaa8257419eab8307ecef0",
+      "scope": "this_sync"
+    }
+  ],
+  "snapshot_generated_before_github_sync": true,
+  "physical_validation_passed": false,
+  "training_allowed": false,
+  "original_synced_files_unchanged_hash_count_at_solver_completion": 48
+}

@@ -1,0 +1,4 @@
+{
+  "executed_direct_solver_sha256": "5b011a073a9daebf8e780c5d1efc76a7150af013118d0a0f22446a19e11bbdd1",
+  "reason": "Record source before adding optional iterative acceleration; physical geometry unchanged."
+}

@@ -1,0 +1,7 @@
+{
+  "identical_mesh": true,
+  "max_nodal_temperature_difference_K": 1.6719070572435157e-11,
+  "direct_path": "mesh_3p0_complete",
+  "amg_path": "solver_crosscheck_3p0_amg",
+  "status": "NUMERICAL_SOLVER_CROSSCHECK_ONLY_NOT_EXPERIMENTAL_VALIDATION"
+}
