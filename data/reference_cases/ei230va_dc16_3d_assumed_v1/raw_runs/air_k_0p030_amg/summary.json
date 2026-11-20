@@ -1,0 +1,124 @@
+{
+  "status": "COMPUTED_ASSUMED_3D_GEOMETRY_NOT_EXPERIMENTALLY_VALIDATED",
+  "method": "Conforming 3D linear tetrahedral FEM, Gmsh + scikit-fem + SciPy",
+  "geometry_contract_sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+  "max_size_mm": 1.25,
+  "k_air_W_mK": 0.03,
+  "linear_solver": "amg",
+  "linear_iterations": 54,
+  "nodes": 56361,
+  "tetrahedra": 300521,
+  "symmetry_factor": 8,
+  "P_coil_full_W": 16.0,
+  "P_core_full_W": 0.0,
+  "P_generated_full_W": 15.999999999999998,
+  "Q_out_full_W": 16.000000000014257,
+  "energy_balance_error_percent": 8.911760218666133e-11,
+  "relative_linear_residual_inf": 2.9479760622906824e-11,
+  "q_coil_W_m3": 92508.14243752907,
+  "material_statistics": {
+    "core": {
+      "volume_full_m3": 0.000384,
+      "cad_volume_full_m3": 0.00038399999999999996,
+      "mean_rise_K": 28.099986060494423,
+      "min_nodal_rise_K": 26.631148259707786,
+      "max_nodal_rise_K": 30.858139045983005
+    },
+    "coil": {
+      "volume_full_m3": 0.00017295774813341248,
+      "cad_volume_full_m3": 0.00017295765859568564,
+      "mean_rise_K": 52.93811197400285,
+      "min_nodal_rise_K": 49.86335610749232,
+      "max_nodal_rise_K": 54.959469472204795
+    },
+    "spool": {
+      "volume_full_m3": 2.9098653567626517e-05,
+      "cad_volume_full_m3": 2.913415136447125e-05,
+      "mean_rise_K": 43.08830212520732,
+      "min_nodal_rise_K": 27.42654700923433,
+      "max_nodal_rise_K": 54.35470268826678
+    },
+    "air_gap": {
+      "volume_full_m3": 1.9680000000000008e-05,
+      "cad_volume_full_m3": 1.9680000000000008e-05,
+      "mean_rise_K": 39.082688166559024,
+      "min_nodal_rise_K": 26.746455340051572,
+      "max_nodal_rise_K": 54.8281801668155
+    }
+  },
+  "convective_heat_out_full_W": {
+    "core": 8.801413360636477,
+    "coil": 5.359524715298111,
+    "spool": 1.8390619240796666,
+    "air_gap": 0.0
+  },
+  "candidate_probes_NOT_confirmed_thermocouples": [
+    {
+      "id": "coil_window_mid_proxy",
+      "material": "coil",
+      "xyz_mm": [
+        29.45,
+        0,
+        0
+      ],
+      "rise_K": 54.91803089092802,
+      "model_absolute_C": 74.91803089092802,
+      "actual_experimental_sensor_coordinate_confirmed": false
+    },
+    {
+      "id": "coil_endturn_mid_proxy",
+      "material": "coil",
+      "xyz_mm": [
+        0,
+        28.85,
+        0
+      ],
+      "rise_K": 52.766162897860234,
+      "model_absolute_C": 72.76616289786023,
+      "actual_experimental_sensor_coordinate_confirmed": false
+    },
+    {
+      "id": "core_outer_x_proxy",
+      "material": "core",
+      "xyz_mm": [
+        60,
+        0,
+        0
+      ],
+      "rise_K": 27.547133513455346,
+      "model_absolute_C": 47.54713351345535,
+      "actual_experimental_sensor_coordinate_confirmed": false
+    },
+    {
+      "id": "core_front_limb_proxy",
+      "material": "core",
+      "xyz_mm": [
+        50,
+        20,
+        0
+      ],
+      "rise_K": 26.690535831747603,
+      "model_absolute_C": 46.6905358317476,
+      "actual_experimental_sensor_coordinate_confirmed": false
+    },
+    {
+      "id": "core_front_yoke_proxy",
+      "material": "core",
+      "xyz_mm": [
+        0,
+        20,
+        40
+      ],
+      "rise_K": 28.381038133991026,
+      "model_absolute_C": 48.38103813399103,
+      "actual_experimental_sensor_coordinate_confirmed": false
+    }
+  ],
+  "elapsed_seconds": 37.41299861499988,
+  "geometry_is_exact_paper_CAD": false,
+  "independent_reproduction_validated": false,
+  "eligible_as_existing_project_training_labels": false,
+  "experimental_temperatures_used_for_parameter_fitting": false,
+  "temperature_feedback": false,
+  "transient_2p5h_simulated": false
+}
