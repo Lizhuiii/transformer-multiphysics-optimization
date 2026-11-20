@@ -1,0 +1,106 @@
+{
+  "status": "blocked_material_loss_data_and_field_mass_conventions_not_reviewed",
+  "study_scope": "S003 six actual pilot cases; not all five designs",
+  "cases": [
+    {
+      "case": "S003/margin_2/local_0",
+      "core_elements": 37360,
+      "core_FE_volume_m3": 0.030266880000000346,
+      "material_thickness_mm": 0.635,
+      "actual_lamination_fill_factor": 0.98,
+      "fundamental_major_min_T": 7.939250146962958e-05,
+      "fundamental_major_max_T": 1.777184395261339,
+      "maximum_ellipse_minor_major_ratio": 0.025065065716197977,
+      "volume_fraction_fundamental_major_above_1p7_T": 1.4350142184949193e-05,
+      "hypothetical_major_max_divided_by_fill_T": 1.8134534645523868,
+      "hypothetical_conversion_reviewed": false
+    },
+    {
+      "case": "S003/margin_2/local_1",
+      "core_elements": 40941,
+      "core_FE_volume_m3": 0.030266880000000183,
+      "material_thickness_mm": 0.635,
+      "actual_lamination_fill_factor": 0.98,
+      "fundamental_major_min_T": 7.946100868027262e-05,
+      "fundamental_major_max_T": 1.893869895595955,
+      "maximum_ellipse_minor_major_ratio": 0.035925003883289,
+      "volume_fraction_fundamental_major_above_1p7_T": 1.312504610978527e-05,
+      "hypothetical_major_max_divided_by_fill_T": 1.9325203016285255,
+      "hypothetical_conversion_reviewed": false
+    },
+    {
+      "case": "S003/margin_2/local_2",
+      "core_elements": 54796,
+      "core_FE_volume_m3": 0.030266879999999954,
+      "material_thickness_mm": 0.635,
+      "actual_lamination_fill_factor": 0.98,
+      "fundamental_major_min_T": 7.93786734603335e-05,
+      "fundamental_major_max_T": 1.9746682474634676,
+      "maximum_ellipse_minor_major_ratio": 0.024468247989447908,
+      "volume_fraction_fundamental_major_above_1p7_T": 1.0819074316044815e-05,
+      "hypothetical_major_max_divided_by_fill_T": 2.014967599452518,
+      "hypothetical_conversion_reviewed": false
+    },
+    {
+      "case": "S003/margin_4/local_0",
+      "core_elements": 37009,
+      "core_FE_volume_m3": 0.030266879999999444,
+      "material_thickness_mm": 0.635,
+      "actual_lamination_fill_factor": 0.98,
+      "fundamental_major_min_T": 0.00017139660704937822,
+      "fundamental_major_max_T": 1.785220487627966,
+      "maximum_ellipse_minor_major_ratio": 0.038925234629618756,
+      "volume_fraction_fundamental_major_above_1p7_T": 2.4019001694727483e-05,
+      "hypothetical_major_max_divided_by_fill_T": 1.821653558804047,
+      "hypothetical_conversion_reviewed": false
+    },
+    {
+      "case": "S003/margin_4/local_1",
+      "core_elements": 41332,
+      "core_FE_volume_m3": 0.03026688000000032,
+      "material_thickness_mm": 0.635,
+      "actual_lamination_fill_factor": 0.98,
+      "fundamental_major_min_T": 0.00017133491778807198,
+      "fundamental_major_max_T": 1.8938418910564228,
+      "maximum_ellipse_minor_major_ratio": 0.03591895507160914,
+      "volume_fraction_fundamental_major_above_1p7_T": 1.312504610978521e-05,
+      "hypothetical_major_max_divided_by_fill_T": 1.9324917255677783,
+      "hypothetical_conversion_reviewed": false
+    },
+    {
+      "case": "S003/margin_4/local_2",
+      "core_elements": 54921,
+      "core_FE_volume_m3": 0.030266879999999982,
+      "material_thickness_mm": 0.635,
+      "actual_lamination_fill_factor": 0.98,
+      "fundamental_major_min_T": 0.00017143495965712472,
+      "fundamental_major_max_T": 1.9745580726094207,
+      "maximum_ellipse_minor_major_ratio": 0.024469185657167585,
+      "volume_fraction_fundamental_major_above_1p7_T": 1.0819074316044805e-05,
+      "hypothetical_major_max_divided_by_fill_T": 2.014855176132062,
+      "hypothetical_conversion_reviewed": false
+    }
+  ],
+  "source_archive_sha256": "bc6feec9b50d7448d65b9bd79c036baccaa9fb2084b2807e3fa01c61fd25815e",
+  "source_manifest_sha256": "8af620f862f3ac6922b72d2ce077d7c1fdde75e3d25e45617ba3e161d8d28349",
+  "script_sha256": "9f09c9d42494ab190b4966720f146f9f84374cf955d9516b398e3bf6d2672562",
+  "loss_labels_generated": false,
+  "core_heat_labels_generated": false,
+  "complete_temperature_labels_generated": false,
+  "required_next_inputs": [
+    "reviewed 50 Hz M19 0.635 mm total-loss table covering actual converted elemental B range",
+    "reviewed conversion from FEMM field definition to material alternating peak induction",
+    "reviewed material mass per finite-element volume and applicable field-trajectory assumptions"
+  ],
+  "conversion_template": {
+    "review_status": "blocked",
+    "source_locator": null,
+    "FE_B_definition": null,
+    "material_B_definition": "alternating_peak_T",
+    "FE_volume_definition": null,
+    "field_to_material_B_scale": null,
+    "material_mass_per_FE_volume_kg_m3": null,
+    "reviewed_max_ellipse_minor_major_ratio": null
+  },
+  "note": "The divided-by-fill values are coverage scenarios, not an approved physical correction. No automatic 0.98 multiplication or division is applied."
+}
