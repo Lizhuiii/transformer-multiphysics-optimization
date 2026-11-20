@@ -1,0 +1,879 @@
+{
+  "status": "MODEL_EXTENSION_CANDIDATE_ONLY_NOT_MEASURED_NOT_APPROVED",
+  "material": "M19",
+  "thickness_mm": 0.635,
+  "loss_unit": "W/kg",
+  "data_kind": "model_extension_candidate",
+  "review_status": "not_approved_for_formal_model",
+  "B_definition": "conditional_steel_induction_proxy_peak_T",
+  "source_table_sha256": "71bc9c7276bae7dd25dcef1e03fa5618ad4d93eed287bdbdbc1ff5682d43cea4",
+  "source": "Zhang et al. 2011, paper Fig.8, digitized 50 Hz M19 G24 curve",
+  "source_url": "https://www.researchgate.net/publication/252056806_A_Novel_Hysteresis_Core_Loss_Model_for_Magnetic_Laminations",
+  "frequency_Hz": 50,
+  "range_T": [
+    0,
+    2.1
+  ],
+  "observed_source_range_T": [
+    0.2,
+    1.5
+  ],
+  "models": {
+    "power_law": {
+      "exponents": [
+        1.8773892617838646
+      ],
+      "coefficients": [
+        1.4534319017639146
+      ]
+    },
+    "B2_B4": {
+      "exponents": [
+        2,
+        4
+      ],
+      "coefficients": [
+        1.3775289910332609,
+        0.036821737407680924
+      ]
+    },
+    "B2_B6": {
+      "exponents": [
+        2,
+        6
+      ],
+      "coefficients": [
+        1.3894958584893315,
+        0.016044161992421136
+      ]
+    }
+  },
+  "coefficient_units": "W/kg per T**exponent, fixed 50 Hz only",
+  "fitting_range_T": [
+    0.4,
+    1.5
+  ],
+  "method": "Source interpolation inside 0.2-1.5 T; three explicitly estimated endpoint-normalized extensions outside. Zero is a theoretical steady-state boundary.",
+  "holdout_method": "Fit 0.4-1.2 T; predict 1.3-1.5 T without endpoint normalization or reading test values during fitting.",
+  "holdout": {
+    "power_law": {
+      "B_T": [
+        1.3,
+        1.4,
+        1.5
+      ],
+      "raw_prediction_W_kg": [
+        2.275069807726072,
+        2.602808723907001,
+        2.95022812764053
+      ],
+      "relative_error_percent": [
+        -4.005493344891479,
+        -7.042545574749958,
+        -12.456138645681598
+      ]
+    },
+    "B2_B4": {
+      "B_T": [
+        1.3,
+        1.4,
+        1.5
+      ],
+      "raw_prediction_W_kg": [
+        2.396787599815218,
+        2.779706328779779,
+        3.1909894080380123
+      ],
+      "relative_error_percent": [
+        1.1302784732159517,
+        -0.7247739721507449,
+        -5.311887001839399
+      ]
+    },
+    "B2_B6": {
+      "B_T": [
+        1.3,
+        1.4,
+        1.5
+      ],
+      "raw_prediction_W_kg": [
+        2.396787599815218,
+        2.779706328779779,
+        3.1909894080380123
+      ],
+      "relative_error_percent": [
+        1.1302784732159517,
+        -0.7247739721507449,
+        -5.311887001839399
+      ]
+    }
+  },
+  "source_pixel_uncertainty_propagated": false,
+  "model_spread_is_not_confidence_or_physical_bound": true,
+  "limitations": [
+    "No new low-B or high-B experiment obtained",
+    "Holdout within existing range does not validate extrapolation to 2.1 T",
+    "Three models may all be wrong outside the source range",
+    "Nonnegative polynomial holdout fits can reduce to the same B**2 model; they are not independent validation",
+    "Temperature, density, non-sinusoidal and rotational applicability remain unresolved",
+    "Conditional integrals use B_major/0.98 and density 7650 kg/m3 as assumptions, and are not thermal/training labels"
+  ],
+  "separated_hysteresis_eddy_claim_allowed": false,
+  "formal_core_heat_exported": false,
+  "training_labels_generated": false,
+  "user_has_approved_use_in_formal_model": false,
+  "samples": [
+    {
+      "B_peak_T": 0.0,
+      "frequency_Hz": 50,
+      "data_origin": "theoretical_zero_boundary",
+      "power_law_W_kg": 0.0,
+      "B2_B4_W_kg": 0.0,
+      "B2_B6_W_kg": 0.0,
+      "model_spread_min_W_kg": 0.0,
+      "model_spread_max_W_kg": 0.0,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 5e-05,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 1.3823602559445284e-08,
+      "B2_B4_W_kg": 4.994659654035248e-09,
+      "B2_B6_W_kg": 4.999907627702596e-09,
+      "model_spread_min_W_kg": 4.994659654035248e-09,
+      "model_spread_max_W_kg": 1.3823602559445284e-08,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.0001,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 5.0789240716209254e-08,
+      "B2_B4_W_kg": 1.997863862014625e-08,
+      "B2_B6_W_kg": 1.9999630510810384e-08,
+      "model_spread_min_W_kg": 1.997863862014625e-08,
+      "model_spread_max_W_kg": 5.0789240716209254e-08,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.001,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 3.82966673166627e-06,
+      "B2_B4_W_kg": 1.9978639148840535e-06,
+      "B2_B6_W_kg": 1.9999630510810613e-06,
+      "model_spread_min_W_kg": 1.9978639148840535e-06,
+      "model_spread_max_W_kg": 3.82966673166627e-06,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.005,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 7.859587667766291e-05,
+      "B2_B4_W_kg": 4.994662991417913e-05,
+      "B2_B6_W_kg": 4.999907627738678e-05,
+      "model_spread_min_W_kg": 4.994662991417913e-05,
+      "model_spread_max_W_kg": 7.859587667766291e-05,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.01,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 0.0002887687838765166,
+      "B2_B4_W_kg": 0.0001997869201826889,
+      "B2_B6_W_kg": 0.0001999963051311969,
+      "model_spread_min_W_kg": 0.0001997869201826889,
+      "model_spread_max_W_kg": 0.0002887687838765166,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.02,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 0.0010609641887895785,
+      "B2_B4_W_kg": 0.0007991540891463139,
+      "B2_B6_W_kg": 0.000799985221910372,
+      "model_spread_min_W_kg": 0.0007991540891463139,
+      "model_spread_max_W_kg": 0.0010609641887895785,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.05,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 0.005926373576648655,
+      "B2_B4_W_kg": 0.004994993425345135,
+      "B2_B6_W_kg": 0.004999907988531884,
+      "model_spread_min_W_kg": 0.004994993425345135,
+      "model_spread_max_W_kg": 0.005926373576648655,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.1,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 0.021774064529432542,
+      "B2_B4_W_kg": 0.019983978961104428,
+      "B2_B6_W_kg": 0.019999653603884737,
+      "model_spread_min_W_kg": 0.019983978961104428,
+      "model_spread_max_W_kg": 0.021774064529432542,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.15,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_low_B",
+      "power_law_W_kg": 0.046615607084920546,
+      "B2_B4_W_kg": 0.04497897238644955,
+      "B2_B6_W_kg": 0.04499943169387339,
+      "model_spread_min_W_kg": 0.04497897238644955,
+      "model_spread_max_W_kg": 0.046615607084920546,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.2,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.08,
+      "B2_B4_W_kg": 0.08,
+      "B2_B6_W_kg": 0.08,
+      "model_spread_min_W_kg": 0.08,
+      "model_spread_max_W_kg": 0.08,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.25,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.125,
+      "B2_B4_W_kg": 0.125,
+      "B2_B6_W_kg": 0.125,
+      "model_spread_min_W_kg": 0.125,
+      "model_spread_max_W_kg": 0.125,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.3,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.17,
+      "B2_B4_W_kg": 0.17,
+      "B2_B6_W_kg": 0.17,
+      "model_spread_min_W_kg": 0.17,
+      "model_spread_max_W_kg": 0.17,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.35,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.22499999999999998,
+      "B2_B4_W_kg": 0.22499999999999998,
+      "B2_B6_W_kg": 0.22499999999999998,
+      "model_spread_min_W_kg": 0.22499999999999998,
+      "model_spread_max_W_kg": 0.22499999999999998,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.4,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.28,
+      "B2_B4_W_kg": 0.28,
+      "B2_B6_W_kg": 0.28,
+      "model_spread_min_W_kg": 0.28,
+      "model_spread_max_W_kg": 0.28,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.45,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.335,
+      "B2_B4_W_kg": 0.335,
+      "B2_B6_W_kg": 0.335,
+      "model_spread_min_W_kg": 0.335,
+      "model_spread_max_W_kg": 0.335,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.5,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.39,
+      "B2_B4_W_kg": 0.39,
+      "B2_B6_W_kg": 0.39,
+      "model_spread_min_W_kg": 0.39,
+      "model_spread_max_W_kg": 0.39,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.55,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.47000000000000014,
+      "B2_B4_W_kg": 0.47000000000000014,
+      "B2_B6_W_kg": 0.47000000000000014,
+      "model_spread_min_W_kg": 0.47000000000000014,
+      "model_spread_max_W_kg": 0.47000000000000014,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.6,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.55,
+      "B2_B4_W_kg": 0.55,
+      "B2_B6_W_kg": 0.55,
+      "model_spread_min_W_kg": 0.55,
+      "model_spread_max_W_kg": 0.55,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.65,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.6400000000000001,
+      "B2_B4_W_kg": 0.6400000000000001,
+      "B2_B6_W_kg": 0.6400000000000001,
+      "model_spread_min_W_kg": 0.6400000000000001,
+      "model_spread_max_W_kg": 0.6400000000000001,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.7,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.73,
+      "B2_B4_W_kg": 0.73,
+      "B2_B6_W_kg": 0.73,
+      "model_spread_min_W_kg": 0.73,
+      "model_spread_max_W_kg": 0.73,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.75,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.8300000000000001,
+      "B2_B4_W_kg": 0.8300000000000001,
+      "B2_B6_W_kg": 0.8300000000000001,
+      "model_spread_min_W_kg": 0.8300000000000001,
+      "model_spread_max_W_kg": 0.8300000000000001,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.8,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 0.93,
+      "B2_B4_W_kg": 0.93,
+      "B2_B6_W_kg": 0.93,
+      "model_spread_min_W_kg": 0.93,
+      "model_spread_max_W_kg": 0.93,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.85,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.0399999999999998,
+      "B2_B4_W_kg": 1.0399999999999998,
+      "B2_B6_W_kg": 1.0399999999999998,
+      "model_spread_min_W_kg": 1.0399999999999998,
+      "model_spread_max_W_kg": 1.0399999999999998,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.9,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.15,
+      "B2_B4_W_kg": 1.15,
+      "B2_B6_W_kg": 1.15,
+      "model_spread_min_W_kg": 1.15,
+      "model_spread_max_W_kg": 1.15,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 0.95,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.2849999999999997,
+      "B2_B4_W_kg": 1.2849999999999997,
+      "B2_B6_W_kg": 1.2849999999999997,
+      "model_spread_min_W_kg": 1.2849999999999997,
+      "model_spread_max_W_kg": 1.2849999999999997,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.0,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.42,
+      "B2_B4_W_kg": 1.42,
+      "B2_B6_W_kg": 1.42,
+      "model_spread_min_W_kg": 1.42,
+      "model_spread_max_W_kg": 1.42,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.05,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.56,
+      "B2_B4_W_kg": 1.56,
+      "B2_B6_W_kg": 1.56,
+      "model_spread_min_W_kg": 1.56,
+      "model_spread_max_W_kg": 1.56,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.1,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.7,
+      "B2_B4_W_kg": 1.7,
+      "B2_B6_W_kg": 1.7,
+      "model_spread_min_W_kg": 1.7,
+      "model_spread_max_W_kg": 1.7,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.15,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 1.8549999999999995,
+      "B2_B4_W_kg": 1.8549999999999995,
+      "B2_B6_W_kg": 1.8549999999999995,
+      "model_spread_min_W_kg": 1.8549999999999995,
+      "model_spread_max_W_kg": 1.8549999999999995,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.2,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 2.01,
+      "B2_B4_W_kg": 2.01,
+      "B2_B6_W_kg": 2.01,
+      "model_spread_min_W_kg": 2.01,
+      "model_spread_max_W_kg": 2.01,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.25,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 2.19,
+      "B2_B4_W_kg": 2.19,
+      "B2_B6_W_kg": 2.19,
+      "model_spread_min_W_kg": 2.19,
+      "model_spread_max_W_kg": 2.19,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.3,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 2.37,
+      "B2_B4_W_kg": 2.37,
+      "B2_B6_W_kg": 2.37,
+      "model_spread_min_W_kg": 2.37,
+      "model_spread_max_W_kg": 2.37,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.35,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 2.5850000000000004,
+      "B2_B4_W_kg": 2.5850000000000004,
+      "B2_B6_W_kg": 2.5850000000000004,
+      "model_spread_min_W_kg": 2.5850000000000004,
+      "model_spread_max_W_kg": 2.5850000000000004,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.4,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 2.8,
+      "B2_B4_W_kg": 2.8,
+      "B2_B6_W_kg": 2.8,
+      "model_spread_min_W_kg": 2.8,
+      "model_spread_max_W_kg": 2.8,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.45,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 3.085,
+      "B2_B4_W_kg": 3.085,
+      "B2_B6_W_kg": 3.085,
+      "model_spread_min_W_kg": 3.085,
+      "model_spread_max_W_kg": 3.085,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.5,
+      "frequency_Hz": 50,
+      "data_origin": "digitized_curve_interpolation",
+      "power_law_W_kg": 3.37,
+      "B2_B4_W_kg": 3.37,
+      "B2_B6_W_kg": 3.37,
+      "model_spread_min_W_kg": 3.37,
+      "model_spread_max_W_kg": 3.37,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.55,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 3.583973157787227,
+      "B2_B4_W_kg": 3.6122474008293435,
+      "B2_B6_W_kg": 3.626262971736768,
+      "model_spread_min_W_kg": 3.583973157787227,
+      "model_spread_max_W_kg": 3.626262971736768,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.6,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 3.8040894948552917,
+      "B2_B4_W_kg": 3.8642812024309836,
+      "B2_B6_W_kg": 3.8966819128868964,
+      "model_spread_min_W_kg": 3.8040894948552917,
+      "model_spread_max_W_kg": 3.8966819128868964,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.65,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 4.030325139446682,
+      "B2_B4_W_kg": 4.126279843163648,
+      "B2_B6_W_kg": 4.18221511060299,
+      "model_spread_min_W_kg": 4.030325139446682,
+      "model_spread_max_W_kg": 4.18221511060299,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.7,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 4.262657043229066,
+      "B2_B4_W_kg": 4.398427426095865,
+      "B2_B6_W_kg": 4.483914997289977,
+      "model_spread_min_W_kg": 4.262657043229066,
+      "model_spread_max_W_kg": 4.483914997289977,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.75,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 4.5010629291813,
+      "B2_B4_W_kg": 4.680913719005968,
+      "B2_B6_W_kg": 4.802934124677415,
+      "model_spread_min_W_kg": 4.5010629291813,
+      "model_spread_max_W_kg": 4.802934124677415,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.8,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 4.745521244192039,
+      "B2_B4_W_kg": 4.973934154382083,
+      "B2_B6_W_kg": 5.1405313217094,
+      "model_spread_min_W_kg": 4.745521244192039,
+      "model_spread_max_W_kg": 5.1405313217094,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.85,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 4.996011115824027,
+      "B2_B4_W_kg": 5.277689829422142,
+      "B2_B6_W_kg": 5.498078036252112,
+      "model_spread_min_W_kg": 4.996011115824027,
+      "model_spread_max_W_kg": 5.498078036252112,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.9,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 5.252512312773909,
+      "B2_B4_W_kg": 5.592387506033879,
+      "B2_B6_W_kg": 5.877064860618928,
+      "model_spread_min_W_kg": 5.252512312773909,
+      "model_spread_max_W_kg": 5.877064860618928,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 1.95,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 5.515005208621567,
+      "B2_B4_W_kg": 5.918239610834827,
+      "B2_B6_W_kg": 6.279108240913192,
+      "model_spread_min_W_kg": 5.515005208621567,
+      "model_spread_max_W_kg": 6.279108240913192,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 2.0,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 5.783470748517005,
+      "B2_B4_W_kg": 6.255464235152318,
+      "B2_B6_W_kg": 6.705957370188554,
+      "model_spread_min_W_kg": 5.783470748517005,
+      "model_spread_max_W_kg": 6.705957370188554,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 2.05,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 6.057890418498386,
+      "B2_B4_W_kg": 6.604285135023488,
+      "B2_B6_W_kg": 7.159501265426935,
+      "model_spread_min_W_kg": 6.057890418498386,
+      "model_spread_max_W_kg": 7.159501265426935,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    },
+    {
+      "B_peak_T": 2.1,
+      "frequency_Hz": 50,
+      "data_origin": "MODEL_ESTIMATE_high_B",
+      "power_law_W_kg": 6.33824621717362,
+      "B2_B4_W_kg": 6.964931731195276,
+      "B2_B6_W_kg": 7.641776028334114,
+      "model_spread_min_W_kg": 6.33824621717362,
+      "model_spread_max_W_kg": 7.641776028334114,
+      "is_new_measured_data": false,
+      "formal_use_approved": false
+    }
+  ],
+  "conditional_sensitivity": [
+    {
+      "case": "S003/margin_2/local_0",
+      "model": "power_law",
+      "conditional_low_B_estimated_W": 0.8555601753693636,
+      "conditional_in_range_curve_W": 75.9115035693003,
+      "conditional_high_B_estimated_W": 0.09645415898404978,
+      "conditional_total_estimated_W": 76.8635179036537,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_0",
+      "model": "B2_B4",
+      "conditional_low_B_estimated_W": 0.8238391371871951,
+      "conditional_in_range_curve_W": 75.9115035693003,
+      "conditional_high_B_estimated_W": 0.09873541315369845,
+      "conditional_total_estimated_W": 76.83407811964119,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_0",
+      "model": "B2_B6",
+      "conditional_low_B_estimated_W": 0.8241616598201879,
+      "conditional_in_range_curve_W": 75.9115035693003,
+      "conditional_high_B_estimated_W": 0.10017485972005613,
+      "conditional_total_estimated_W": 76.83584008884054,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_1",
+      "model": "power_law",
+      "conditional_low_B_estimated_W": 0.847885477634229,
+      "conditional_in_range_curve_W": 75.92847865442467,
+      "conditional_high_B_estimated_W": 0.09233124245709222,
+      "conditional_total_estimated_W": 76.86869537451598,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_1",
+      "model": "B2_B4",
+      "conditional_low_B_estimated_W": 0.8161674106252133,
+      "conditional_in_range_curve_W": 75.92847865442467,
+      "conditional_high_B_estimated_W": 0.09405645795695228,
+      "conditional_total_estimated_W": 76.83870252300683,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_1",
+      "model": "B2_B6",
+      "conditional_low_B_estimated_W": 0.8164898990938636,
+      "conditional_in_range_curve_W": 75.92847865442467,
+      "conditional_high_B_estimated_W": 0.09517581861277928,
+      "conditional_total_estimated_W": 76.8401443721313,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_2",
+      "model": "power_law",
+      "conditional_low_B_estimated_W": 0.857213768962438,
+      "conditional_in_range_curve_W": 75.9278591125846,
+      "conditional_high_B_estimated_W": 0.09688118911548275,
+      "conditional_total_estimated_W": 76.88195407066252,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_2",
+      "model": "B2_B4",
+      "conditional_low_B_estimated_W": 0.8254943365790527,
+      "conditional_in_range_curve_W": 75.9278591125846,
+      "conditional_high_B_estimated_W": 0.09860763982246593,
+      "conditional_total_estimated_W": 76.85196108898612,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_2/local_2",
+      "model": "B2_B6",
+      "conditional_low_B_estimated_W": 0.8258168355601945,
+      "conditional_in_range_curve_W": 75.9278591125846,
+      "conditional_high_B_estimated_W": 0.09970118653158179,
+      "conditional_total_estimated_W": 76.85337713467638,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_0",
+      "model": "power_law",
+      "conditional_low_B_estimated_W": 0.8656994349023288,
+      "conditional_in_range_curve_W": 75.90243466662508,
+      "conditional_high_B_estimated_W": 0.08669266890613739,
+      "conditional_total_estimated_W": 76.85482677043355,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_0",
+      "model": "B2_B4",
+      "conditional_low_B_estimated_W": 0.8340360454661702,
+      "conditional_in_range_curve_W": 75.90243466662508,
+      "conditional_high_B_estimated_W": 0.08882698731038091,
+      "conditional_total_estimated_W": 76.82529769940163,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_0",
+      "model": "B2_B6",
+      "conditional_low_B_estimated_W": 0.8343576675851401,
+      "conditional_in_range_curve_W": 75.90243466662508,
+      "conditional_high_B_estimated_W": 0.09021171324130675,
+      "conditional_total_estimated_W": 76.82700404745152,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_1",
+      "model": "power_law",
+      "conditional_low_B_estimated_W": 0.8570793578080843,
+      "conditional_in_range_curve_W": 75.91896927404177,
+      "conditional_high_B_estimated_W": 0.09229316141937285,
+      "conditional_total_estimated_W": 76.86834179326922,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_1",
+      "model": "B2_B4",
+      "conditional_low_B_estimated_W": 0.8253812331968674,
+      "conditional_in_range_curve_W": 75.91896927404177,
+      "conditional_high_B_estimated_W": 0.09401828963903533,
+      "conditional_total_estimated_W": 76.83836879687767,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_1",
+      "model": "B2_B6",
+      "conditional_low_B_estimated_W": 0.8257033601842079,
+      "conditional_in_range_curve_W": 75.91896927404177,
+      "conditional_high_B_estimated_W": 0.09513759967564937,
+      "conditional_total_estimated_W": 76.83981023390163,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_2",
+      "model": "power_law",
+      "conditional_low_B_estimated_W": 0.8545382857641902,
+      "conditional_in_range_curve_W": 75.93056484701904,
+      "conditional_high_B_estimated_W": 0.09675456015370851,
+      "conditional_total_estimated_W": 76.88185769293695,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_2",
+      "model": "B2_B4",
+      "conditional_low_B_estimated_W": 0.8228088202496702,
+      "conditional_in_range_curve_W": 75.93056484701904,
+      "conditional_high_B_estimated_W": 0.09848185641045026,
+      "conditional_total_estimated_W": 76.85185552367916,
+      "formal_use_approved": false
+    },
+    {
+      "case": "S003/margin_4/local_2",
+      "model": "B2_B6",
+      "conditional_low_B_estimated_W": 0.8231314005040357,
+      "conditional_in_range_curve_W": 75.93056484701904,
+      "conditional_high_B_estimated_W": 0.09957593882534536,
+      "conditional_total_estimated_W": 76.85327218634842,
+      "formal_use_approved": false
+    }
+  ]
+}
