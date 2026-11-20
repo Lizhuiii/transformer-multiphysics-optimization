@@ -1,0 +1,256 @@
+{
+  "repository": "Lizhuiii/transformer-multiphysics-optimization",
+  "branch": "main",
+  "date": "2026-11-20",
+  "previous_verified_commit": "8f95040",
+  "file_count_including_this_manifest": 49,
+  "scope": "ALL_NEW_MEMBER_A_LITERATURE_EXTENSION_SELECTION_AND_MEASURED_REFERENCE_WORK",
+  "checks": {
+    "unit_tests_passed": 85,
+    "thermal_solve_completed": false,
+    "formal_training_labels_generated": false
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9260,
+      "sha256": "d198186e7a9a9fd7fd2d66ebb0997754ce01a369a236fdd1e20b18fa54993c4a"
+    },
+    {
+      "path": "code/README.md",
+      "bytes": 12041,
+      "sha256": "3e4bfa8fea992d4e374aefbd97cd527643fda857f34eea26b18cc3aaf04c5a12"
+    },
+    {
+      "path": "code/audit_core_conversion_coverage.py",
+      "bytes": 6777,
+      "sha256": "cf7f1107e9cf798b8679253fa926b1d778e7dd3e1d2aaff7d58b0560eddceca8"
+    },
+    {
+      "path": "code/audit_zhang2011_digitization.py",
+      "bytes": 5437,
+      "sha256": "c0d9d44df0944b4e20530c842703fb8b6a21e1a82366d1e2b3958b3bbc315dc4"
+    },
+    {
+      "path": "code/build_core_loss_extension_candidate.py",
+      "bytes": 9659,
+      "sha256": "f22ca05087b62836d1d48b1f64362c13ad80b1efa1050b93f7e385bda70826ea"
+    },
+    {
+      "path": "code/check_ei230va_reference.py",
+      "bytes": 7560,
+      "sha256": "6b2a3afb76f6b6259321bbaa6387deb08298c37a7b3d8dd2a084dfdb9225b385"
+    },
+    {
+      "path": "code/digitize_zhang2011_candidate.py",
+      "bytes": 4660,
+      "sha256": "f1dd05de546f3fa582735c056795a7f0f3fc09e3bdf9fd5f1e6e1c514035a879"
+    },
+    {
+      "path": "code/extract_protolam_reference.py",
+      "bytes": 3339,
+      "sha256": "6a21ed132b89f16fc5a977f85e1513442fb36ac39290af906e3827f360dae1ca"
+    },
+    {
+      "path": "code/test_ei230va_reference.py",
+      "bytes": 2927,
+      "sha256": "03b53397e78af0dda77d1ab8275691ec589a292d9f822ff738857faa173ee9d5"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 7233,
+      "sha256": "29cac745d4410690437952d9f8c67e9165266492110fda0ab3ab8ef056d76c6e"
+    },
+    {
+      "path": "data/core_heat_conversion_coverage_20261120.csv",
+      "bytes": 2272,
+      "sha256": "391e42d25a792d441635ce68a4eb48c5a00b22aba9a4ecda6b8ee0c207e0bbbb"
+    },
+    {
+      "path": "data/core_heat_conversion_review_20261120.json",
+      "bytes": 7588,
+      "sha256": "12fea7c85c0abdd71b9dd438d7d932ba5c7c1f5126a9fb8a837fd53bed928320"
+    },
+    {
+      "path": "data/core_heat_scheme_selection_MODEL_ESTIMATE_20261120.json",
+      "bytes": 6185,
+      "sha256": "2b2e1b1c1ebce72689c2fcb8614bce8cf0195ef1076d57d26656eda3218782cd"
+    },
+    {
+      "path": "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/S003_conditional_model_sensitivity_NOT_LABELS.csv",
+      "bytes": 2146,
+      "sha256": "a04efabf6ece7a76d930692b1122f090873ffed1750d70b8eaef339dd5a8e61b"
+    },
+    {
+      "path": "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/extension_MODEL_ESTIMATE.png",
+      "bytes": 109802,
+      "sha256": "dbc719e333b0c119c64c18da15877968a04baf672c7e59f496bbacd1593e3c42"
+    },
+    {
+      "path": "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/extension_MODEL_ESTIMATE_NOT_MEASURED.csv",
+      "bytes": 5779,
+      "sha256": "893990ad7e7e57c58eded223e0906ed0798f9e9a9904072ae48426d88e1d46c3"
+    },
+    {
+      "path": "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/metadata.json",
+      "bytes": 28536,
+      "sha256": "9b99bac3b66274c9333370a5c4541fc672bfac846b70c9f10fa6c10107c73abf"
+    },
+    {
+      "path": "data/literature_candidates/handbook_figure_2_59/metadata.json",
+      "bytes": 962,
+      "sha256": "54edf2a74e984e0ac8dfcaef56737e75b67cefe720139efb0c21142c8c8eb184"
+    },
+    {
+      "path": "data/literature_candidates/handbook_figure_2_59/original_page_2_43.webp",
+      "bytes": 147200,
+      "sha256": "36865ba88934e7ec1bce2982f5873338b9cb8590c0299b44de1122b3495b5270"
+    },
+    {
+      "path": "data/literature_candidates/protolam_m19g24_60hz/metadata.json",
+      "bytes": 1197,
+      "sha256": "d3508a70b01b92778fcda2e7467c88c4128b138c79dc5407d48fbc708749ed1a"
+    },
+    {
+      "path": "data/literature_candidates/protolam_m19g24_60hz/reference_60hz.csv",
+      "bytes": 784,
+      "sha256": "f52dc239a683284d2796b5048123fa0cbf1b1b254746d69c8fe9110ee5609e0d"
+    },
+    {
+      "path": "data/literature_candidates/source_inventory_20261120.json",
+      "bytes": 964,
+      "sha256": "4c8d282574f387765b3828023074cf91091020fe8a7a2660d161603566bb9086"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/digitization_check.png",
+      "bytes": 468073,
+      "sha256": "b34ac95a0a5696832660bec809dc777559d53bcc84813a1a06075227f993e809"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/digitization_sensitivity.csv",
+      "bytes": 992,
+      "sha256": "d770e4a7f7674fb0ebe9e035e784d146209a6110c6dd5f17871faf775cec7e44"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/digitization_sensitivity.json",
+      "bytes": 6045,
+      "sha256": "94fee5ee52e50639ff1fc9891f6c67eee6fecf243b9b519fc8102e702182fb9a"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/digitization_sensitivity.png",
+      "bytes": 107654,
+      "sha256": "924fcde871c1695af4713a3643ad804df169ff9510ddbaa6e025d99986109fbe"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/digitized_candidate.csv",
+      "bytes": 521,
+      "sha256": "71bc9c7276bae7dd25dcef1e03fa5618ad4d93eed287bdbdbc1ff5682d43cea4"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/figure8_original.jpeg",
+      "bytes": 30788,
+      "sha256": "87febc3f2dbea9e3e53c66789b0e11e8f92458dda19bede754a2a634879a03e4"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/metadata.json",
+      "bytes": 2078,
+      "sha256": "6360bad09e74949ad2403266faa320ff1aedf0e26da49807f51c33009a405f57"
+    },
+    {
+      "path": "data/literature_candidates/zhang2011_m19g24_50hz/verification.json",
+      "bytes": 440,
+      "sha256": "2ff1fc83a48ce646f15a56867d78a9ee153e76f50e865002f61b3e03e6a92eb9"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/README.md",
+      "bytes": 1448,
+      "sha256": "e8efc418a4f4ec07fc13cb0faf542b9adfeb77fb9482523c6729e6fe8974f40f"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/author_simulation_NOT_our_results.csv",
+      "bytes": 109,
+      "sha256": "57b3e2c6a8334488a08298e492ebabf82e62f57e79ed59ef10e1f41c96b086c9"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/experimental_reference.csv",
+      "bytes": 228,
+      "sha256": "2cc56e74732031320bf78e3e368a397bdab00eabfbd8d862af13acd93826d3b0"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/member_b_results_TEMPLATE.csv",
+      "bytes": 352,
+      "sha256": "8dffa22dd15049cbbc4e66272f1bd1fc4545c991f453eba0673c92e640c3222a"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/metadata.json",
+      "bytes": 5895,
+      "sha256": "e427b10d6ec889206e96929c45c14e1d10e5bbec76946655de4671a553f937f9"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/package_manifest.json",
+      "bytes": 2015,
+      "sha256": "b3e45f8971863c8c8ac2d958143c8b350dc0165a847b4ba1bedd049d98d13ab7"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/published_no_load_UP_NOT_material_Bp.csv",
+      "bytes": 251,
+      "sha256": "cb52aa5f1213cab4e6dd677d33a8a10a263befe805061b7ceec167d18daa866c"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/reference_audit_NOT_our_solve.json",
+      "bytes": 1481,
+      "sha256": "1567c6aceaeefacb332791035720d31caa9b066510fcc5215c068935b1e43315"
+    },
+    {
+      "path": "data/reference_cases/search_inventory_20261120.json",
+      "bytes": 2230,
+      "sha256": "648a6d2312301138084614fccaa540e2e2136123f172dbad4e2b522ffe25f35f"
+    },
+    {
+      "path": "docs/M19_24G_50Hz_新曲线检索与初步提取_20261120.md",
+      "bytes": 3197,
+      "sha256": "df58c96170e88a6c8b070b212d5401c2078173b78b21ab7d79551cbf98bcaec2"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1380,
+      "sha256": "1cef784a0bf127eef2c5c9fed7bd33944abaecb7208b5c24c6268163897918db"
+    },
+    {
+      "path": "docs/成员A_50Hz两端模型估计候选_20261120.md",
+      "bytes": 4661,
+      "sha256": "45482243c8da375cdf2d23833bcbe93fc4b0bb912c58546d6e4ba202df86df9f"
+    },
+    {
+      "path": "docs/成员A_实测参考算例筛选与复现安排_20261120.md",
+      "bytes": 6245,
+      "sha256": "f9565c9e448587738174ac2364ec38f00edd87d4a04368274c0f43908baaa427"
+    },
+    {
+      "path": "docs/成员A_最新版同步索引_20261119.md",
+      "bytes": 4814,
+      "sha256": "fd13ca420f41c6dc26d43c95f62918d51276a7934039a5ac8ce8d90aeed4f157"
+    },
+    {
+      "path": "docs/成员A_本轮完整同步清单_20261120.md",
+      "bytes": 8093,
+      "sha256": "84cf0e7435ff86e7db3d19a9529220fb5362979546cb96ad3bbd77f91eac687e"
+    },
+    {
+      "path": "docs/成员A_热源方案比较与选型_20261120.md",
+      "bytes": 5086,
+      "sha256": "fba2bba1dbbe451e85cf1f458c16ea93e739dc6e814cd3e7c43e5974b060eba2"
+    },
+    {
+      "path": "docs/成员A_铁损两端数据与转换复核_20261120.md",
+      "bytes": 6771,
+      "sha256": "1e187d6c1c907d1a09af0aaa94b3bcd6625bdf0974780f94f74817d956e53e4e"
+    },
+    {
+      "path": "run_member_a_reference_check.bat",
+      "bytes": 399,
+      "sha256": "76650baf899c6d76e43b8da12f48a62d146d0c48e9d50c47e1bd479237278abf"
+    }
+  ],
+  "manifest_self_hash_omitted": true
+}

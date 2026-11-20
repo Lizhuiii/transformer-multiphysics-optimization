@@ -1,0 +1,160 @@
+{
+  "selection_date": "2026-11-20",
+  "selected_model": "B2_B4",
+  "status": "SELECTED_FOR_ESTIMATED_COUPLING_TESTS_ONLY",
+  "selection_basis": [
+    "Smaller maximum holdout deviation than power_law on the existing digitized curve",
+    "Same holdout predictions as B2_B6, which collapsed to the same B**2 fit in this split",
+    "Lower highest polynomial degree than B2_B6; preference is simplicity, not proven physical superiority"
+  ],
+  "scope": {
+    "material": "M19 G24",
+    "thickness_mm": 0.635,
+    "frequency_Hz": 50,
+    "B_proxy_range_T": [
+      0,
+      2.1
+    ]
+  },
+  "constitutive_rule": {
+    "source_interpolation_range_T": [
+      0.2,
+      1.5
+    ],
+    "outside_source_range": "endpoint-normalized B2_B4 model estimates; reject values outside 0-2.1 T",
+    "raw_polynomial_coefficients": {
+      "exponents": [
+        2,
+        4
+      ],
+      "coefficients": [
+        1.3775289910332609,
+        0.036821737407680924
+      ]
+    },
+    "warning": "Raw polynomial is NOT substituted for the source curve inside its range and is NOT used without endpoint normalization outside it."
+  },
+  "conversion_assumptions": {
+    "stacking_factor": 0.98,
+    "steel_density_kg_m3": 7650,
+    "B_steel_proxy": "B_bulk_major/0.98",
+    "q_bulk_W_m3": "7650*0.98*p50(B_bulk_major/0.98)",
+    "volume_basis": "bulk FE element volume",
+    "FEMM_B_is_peak_phasor_no_extra_sqrt2": true
+  },
+  "comparison": [
+    {
+      "model": "power_law",
+      "holdout_max_absolute_relative_error_percent": 12.456138645681598,
+      "holdout_mean_absolute_relative_error_percent": 7.834725855107679,
+      "estimated_loss_at_2p1_T_W_kg": 6.33824621717362,
+      "conditional_S003_core_loss_W": 76.88195407066252
+    },
+    {
+      "model": "B2_B4",
+      "holdout_max_absolute_relative_error_percent": 5.311887001839399,
+      "holdout_mean_absolute_relative_error_percent": 2.388979815735365,
+      "estimated_loss_at_2p1_T_W_kg": 6.964931731195276,
+      "conditional_S003_core_loss_W": 76.85196108898612
+    },
+    {
+      "model": "B2_B6",
+      "holdout_max_absolute_relative_error_percent": 5.311887001839399,
+      "holdout_mean_absolute_relative_error_percent": 2.388979815735365,
+      "estimated_loss_at_2p1_T_W_kg": 7.641776028334114,
+      "conditional_S003_core_loss_W": 76.85337713467638
+    }
+  ],
+  "S003_case": "S003/margin_2/local_2",
+  "S003_selected_conditional_integrals": {
+    "case": "S003/margin_2/local_2",
+    "model": "B2_B4",
+    "conditional_low_B_estimated_W": 0.8254943365790527,
+    "conditional_in_range_curve_W": 75.9278591125846,
+    "conditional_high_B_estimated_W": 0.09860763982246593,
+    "conditional_total_estimated_W": 76.85196108898612,
+    "formal_use_approved": false
+  },
+  "S003_estimated_end_ranges_fraction_of_selected_estimated_core_loss": 0.012024442360442958,
+  "S003_existing_copper_source": {
+    "full_winding_copper_W": 0.016394373849070484,
+    "mapped_active_copper_W": 0.004562441701967668,
+    "endturn_copper_not_mapped_W": 0.01183193214710282,
+    "core_heat_W": null,
+    "total_transformer_heat_W": null,
+    "volume_basis": "homogenized_allocated_winding_blocks_not_bare_copper",
+    "regions": [
+      {
+        "region": "primary_left",
+        "x_min_m": -0.1456,
+        "y_min_m": -0.16499999999999998,
+        "x_max_m": -0.09,
+        "y_max_m": 0.16499999999999998,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.00220176,
+        "allocated_power_W": 0.002281220850983834,
+        "q_W_m3": 1.036089696871518
+      },
+      {
+        "region": "primary_right",
+        "x_min_m": 0.09,
+        "y_min_m": -0.16499999999999998,
+        "x_max_m": 0.1456,
+        "y_max_m": 0.16499999999999998,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.00220176,
+        "allocated_power_W": 0.002281220850983834,
+        "q_W_m3": 1.036089696871518
+      },
+      {
+        "region": "secondary_left",
+        "x_min_m": -0.2052,
+        "y_min_m": -0.16499999999999998,
+        "x_max_m": -0.1496,
+        "y_max_m": 0.16499999999999998,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0022017599999999992,
+        "allocated_power_W": 0.0,
+        "q_W_m3": 0.0
+      },
+      {
+        "region": "secondary_right",
+        "x_min_m": 0.1496,
+        "y_min_m": -0.16499999999999998,
+        "x_max_m": 0.2052,
+        "y_max_m": 0.16499999999999998,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0022017599999999992,
+        "allocated_power_W": 0.0,
+        "q_W_m3": 0.0
+      }
+    ]
+  },
+  "B_handoff": {
+    "spatial_source": "Preserve per-element core heat; a uniform source may only be a separately marked debugging case",
+    "endturns": "0.01183193214710282 W outside the 2D domain remains unmapped; requires justified end-region/equivalent thermal treatment",
+    "boundary_conditions": "Resolve ambient temperature, conductivity and convection surfaces before a thermal solve; h_conv=25 is only a scenario",
+    "loss_accounting": "Do not add FEMM eddy loss on top of this total-core-loss curve",
+    "design_comparison": "Use identical excitation, heat-source conventions and boundary conditions for all designs; no design ranking yet"
+  },
+  "validation": {
+    "formal_source_files_modified": false,
+    "formal_core_heat_exported": false,
+    "thermal_solved": false,
+    "physical_loss_validated": false,
+    "training_label_eligible": false,
+    "holdout_is_external_validation": false,
+    "model_spread_is_error_bound": false
+  },
+  "remaining_limits": [
+    "Source digitization uncertainty is not propagated",
+    "Material temperature, density correspondence, waveform and rotational-field applicability unresolved",
+    "S003 local peak field has not converged; do not claim hotspot validation",
+    "No new measured data below 0.2 T or above 1.5 T",
+    "Only S003 field sensitivity integrated; not a comparison of all five designs"
+  ],
+  "input_sha256": {
+    "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/metadata.json": "9b99bac3b66274c9333370a5c4541fc672bfac846b70c9f10fa6c10107c73abf",
+    "data/literature_candidates/zhang2011_m19g24_50hz/digitized_candidate.csv": "71bc9c7276bae7dd25dcef1e03fa5618ad4d93eed287bdbdbc1ff5682d43cea4"
+  }
+}
