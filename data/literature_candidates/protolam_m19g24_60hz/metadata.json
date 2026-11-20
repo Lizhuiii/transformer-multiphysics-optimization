@@ -1,0 +1,29 @@
+{
+  "material": "M19",
+  "processing": "Fully Processed",
+  "gauge": 24,
+  "thickness_mm": 0.635,
+  "frequency_Hz": 60,
+  "data_kind": "vendor_compiled_reference_table",
+  "source_url": "https://www.protolam.com/downloads/",
+  "archive_link": "https://www.protolam.com/wp-content/uploads/Matlpropnew.zip",
+  "source_file": "mmc.ver.2.0-2015a.xlsm",
+  "source_locator": "si-fe cl!A12:A28 and BA12:BA28; header BA1",
+  "source_workbook_sha256": "7ddd88dcc481e829effca30f2fe35f9da0285db41284b0cf82e5bec04f816a3b",
+  "raw_induction_unit": "gauss",
+  "raw_loss_unit": "W/lb",
+  "unit_conversion": "T = gauss/10000; W/kg = W/lb/0.45359237",
+  "points": 17,
+  "B_min_T": 0.2,
+  "B_max_T": 1.8,
+  "original_Armco_crosscheck": "ARMNOAC1.xls Sheet 1 A26:B30; 24 gauge, typical 60 Hz. Matches compiled values within 0.0005 W/lb rounding.",
+  "exclusions": [
+    "Wrong frequency for current 50 Hz model",
+    "Does not cover below 0.2 T or above 1.8 T",
+    "Vendor compilation, not a new independent measurement of Zhang specimen",
+    "No frequency scaling, sample splicing or extrapolation performed"
+  ],
+  "formal_model_approved": false,
+  "converted_to_50Hz": false,
+  "loss_labels_generated": false
+}
