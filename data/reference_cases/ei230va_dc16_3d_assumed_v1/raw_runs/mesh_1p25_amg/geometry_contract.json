@@ -1,0 +1,188 @@
+{
+  "revision": "EI230VA_DC16_3D_ASSUMED_V1",
+  "status": "GEOMETRY_ASSUMPTIONS_FROZEN_BEFORE_FIRST_SOLVE_NOT_EXACT_REPRODUCTION",
+  "units": "geometry mm; solver SI; temperature rise K",
+  "source": {
+    "doi": "10.3390/en16124581",
+    "url": "https://www.mdpi.com/1996-1073/16/12/4581",
+    "pdf_sha256": "3cf4c0e73ea65cdb33c4f7525bf0e400f47c459b23f5abaff0342183df0bf06e",
+    "geometry_locator": "Fig.5 and Fig.6, PDF page 4",
+    "DC_locator": "Section 3, PDF page 6"
+  },
+  "confirmed": {
+    "core_full_outer_xyz_mm": [
+      120,
+      40,
+      100
+    ],
+    "central_limb_x_mm": 40,
+    "outer_limb_x_mm": 20,
+    "yoke_z_mm": 20,
+    "each_window_xz_mm": [
+      20,
+      60
+    ],
+    "dc_delta1_x_mm": 0.6,
+    "dc_delta2_x_mm": 3.5,
+    "spool_wall_mm": 1.8,
+    "coil_power_full_W": 16,
+    "core_power_full_W": 0,
+    "h_external_W_m2K": 10,
+    "ambient_C": 20,
+    "k_core_xyz_W_mK": [
+      44.5,
+      2.5,
+      44.5
+    ],
+    "k_coil_W_mK": 4,
+    "k_spool_W_mK": 0.06
+  },
+  "coordinate_system": {
+    "origin": "core geometric center",
+    "X": "horizontal core width",
+    "Y": "lamination stacking depth, low conductivity axis",
+    "Z": "vertical core/window height",
+    "modeled_octant": "X>=0,Y>=0,Z>=0; natural insulation on all three symmetry planes"
+  },
+  "geometry_assumptions": {
+    "winding_contour": "Quarter-elliptic rounded rectangular ring about the 40x40 mm central-limb cross-section, extruded vertically",
+    "central_limb_half_xy_mm": [
+      20,
+      20
+    ],
+    "inner_spool_clearance_xy_mm": [
+      0.6,
+      0.0
+    ],
+    "y_clearance_basis": "Set to zero because page 5 describes SA6 as spool-only contact; not a measured clearance",
+    "spool_outer_offset_xy_mm": [
+      2.4,
+      1.8
+    ],
+    "coil_outer_offset_xy_mm": [
+      16.5,
+      15.9
+    ],
+    "winding_radial_thickness_mm": 14.1,
+    "coil_full_height_mm": 56.4,
+    "spool_flange_outer_offset_xy_mm": [
+      16.5,
+      15.9
+    ],
+    "spool_flange_z_ranges_mm": [
+      [
+        28.2,
+        30
+      ],
+      [
+        -30,
+        -28.2
+      ]
+    ],
+    "flange_contact": "Perfect thermal contact where flange meets yoke; no fitted contact resistance",
+    "coil_heat_distribution": "Uniform over assumed winding volume, renormalized to full-device 16 W on every mesh"
+  },
+  "air_gap_assumptions": {
+    "k_W_mK": 0.026,
+    "material_status": "Project-selected constant approximation, not specified by reference paper",
+    "rationale_url": "https://doc.comsol.com/6.3/doc/com.comsol.help.models.heat.buoyancy_air/buoyancy_air.html",
+    "rationale_note": "COMSOL example gives 0.02537 at 288.15 K. 0.026 here is a separately declared approximation, not an exact property at every solution temperature.",
+    "represented_domains": "Inner X gap and outer X gap inside core window",
+    "gap_model": "Conduction only; no internal airflow or radiation; open end of outer gap adiabatic",
+    "external_boundary": "h=10 only on exposed solid surfaces; not on gap air or symmetry planes"
+  },
+  "probes_are_hypotheses_not_confirmed_sensor_coordinates": [
+    {
+      "id": "coil_window_mid_proxy",
+      "material": "coil",
+      "xyz_mm": [
+        29.45,
+        0,
+        0
+      ],
+      "basis": "Assumed radial mid-winding location at symmetry planes"
+    },
+    {
+      "id": "coil_endturn_mid_proxy",
+      "material": "coil",
+      "xyz_mm": [
+        0,
+        28.85,
+        0
+      ],
+      "basis": "Alternative buried endturn mid-winding point"
+    },
+    {
+      "id": "core_outer_x_proxy",
+      "material": "core",
+      "xyz_mm": [
+        60,
+        0,
+        0
+      ],
+      "basis": "Exposed outside limb face center"
+    },
+    {
+      "id": "core_front_limb_proxy",
+      "material": "core",
+      "xyz_mm": [
+        50,
+        20,
+        0
+      ],
+      "basis": "Exposed front face of outer limb"
+    },
+    {
+      "id": "core_front_yoke_proxy",
+      "material": "core",
+      "xyz_mm": [
+        0,
+        20,
+        40
+      ],
+      "basis": "Exposed front face of upper yoke"
+    }
+  ],
+  "predeclared_runs": [
+    {
+      "id": "mesh_3p0",
+      "max_size_mm": 3.0,
+      "k_air_W_mK": 0.026
+    },
+    {
+      "id": "mesh_2p0",
+      "max_size_mm": 2.0,
+      "k_air_W_mK": 0.026
+    },
+    {
+      "id": "mesh_1p25",
+      "max_size_mm": 1.25,
+      "k_air_W_mK": 0.026
+    },
+    {
+      "id": "air_k_0p030",
+      "max_size_mm": 1.25,
+      "k_air_W_mK": 0.03
+    }
+  ],
+  "comparison_rules": {
+    "experiment_is_not_input_to_solver": true,
+    "do_not_select_a_proxy_by_smallest_error": true,
+    "temperature_rise_reference_K": {
+      "coil": 53.3,
+      "core": 25.6
+    },
+    "reference_coordinate_status": "Exact 3D sensor coordinates not published in inspected source; cannot uniquely map experiment to a mesh point",
+    "screen_mesh_change_K": 0.5,
+    "mesh_threshold_is_project_screen_only": true
+  },
+  "scope": {
+    "steady_state_only": true,
+    "transient_2p5h_not_simulated": true,
+    "new_measured_data": false,
+    "geometry_is_exact_paper_CAD": false,
+    "physical_validation_claim_allowed": false,
+    "eligible_for_original_design_training": false,
+    "AC_solved": false
+  }
+}
