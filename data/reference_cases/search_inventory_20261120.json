@@ -1,0 +1,42 @@
+[
+  {
+    "id": "darzhanova2023",
+    "title": "EI iron-cored coil, 230 VA",
+    "url": "https://www.mdpi.com/1996-1073/16/12/4581",
+    "pdf_sha256": "3cf4c0e73ea65cdb33c4f7525bf0e400f47c459b23f5abaff0342183df0bf06e",
+    "decision": "SELECTED_THERMAL_FIRST",
+    "reason": "Separate controlled DC/AC powers and measured probe rises; manageable scale. Geometry gaps remain."
+  },
+  {
+    "id": "torin2019",
+    "title": "FEMM 2D dry-type transformer, 500 kVA",
+    "url": "https://ijaers.com/uploads/issue_files/19-IJAERS-MAR-2019-14-Dry-Type.pdf",
+    "pdf_sha256": "805fbcf62e5d89404f9edcbd9d217b1d3d56cc1e573a10cc119201295a7ee0d4",
+    "decision": "METHOD_REFERENCE_ONLY",
+    "reason": "Uses FEMM 2D but necessary manufacturer geometry, conductivity curves and boundary coefficients are not fully tabulated."
+  },
+  {
+    "id": "mafra2019",
+    "title": "Winding hottest-spot study, 5 kVA",
+    "url": "https://www.mdpi.com/1996-1073/12/1/68",
+    "pdf_sha256": "3be2d6b8a7689f6dd74a9f35f7738aee9f933e319b0df9f5ad9c563d08d269e5",
+    "decision": "SECONDARY_THERMAL_REFERENCE",
+    "reason": "3D transient problem; winding construction is complex and core heat is omitted in this thermal model; not preferred for checking both sources."
+  },
+  {
+    "id": "chen2025",
+    "title": "Single-phase two-limb core temperature",
+    "url": "https://www.mdpi.com/1996-1073/18/24/6537",
+    "pdf_sha256": "b31c11282b6a8584eda82b8700c87011487058a0a4d8e91055cd7913df45b3c9",
+    "decision": "SECONDARY_CORE_REFERENCE",
+    "reason": "3D core-only study with experimental temperatures; sufficient geometric dimensions and complete component source inputs were not verified for direct reconstruction."
+  },
+  {
+    "id": "upc_thesis",
+    "title": "Badri Barberan 2025 transformer optimization thesis",
+    "url": "https://upcommons.upc.edu/server/api/core/bitstreams/af7981cb-d7b5-4fef-96fe-f8e6a049a80d/content",
+    "pdf_sha256": "bf0bebfb785ad3d99f5ea133768d99479e6e9b08edb277ae0289286fb6324c97",
+    "decision": "LONGER_TERM_EM_THERMAL_CANDIDATE",
+    "reason": "Single-phase UI design and measured losses/temperatures, but detailed winding build/insulation and thermal implementation still need reconstruction; larger scope."
+  }
+]
