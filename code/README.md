@@ -1,5 +1,7 @@
 # 代码目录
 
+> **DC16三维试算：** `solve_ei230va_dc16_3d.py`求解冻结v1假设几何，`analyze_ei230va_dc16_3d.py`从原始场值复算图表，`test_ei230va_dc16_3d.py`核对解析导热和功率/边界。三维依赖单列于`requirements_reference_dc16.txt`。见[运行方法](../docs/成员A_DC16三维几何测点核对与试算_20261120.md)；已完成结果归档于`data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/`。尚非实验验证通过。
+
 > **2026-11-20 新增工具：** `digitize_zhang2011_candidate.py`提取原曲线，`audit_zhang2011_digitization.py`复核像素敏感性，`extract_protolam_reference.py`只提取60 Hz对照表，`audit_core_conversion_coverage.py`复核实际磁场范围，`build_core_loss_extension_candidate.py`生成明确标记的两端估计。
 > 实测参考核验入口为`python code/check_ei230va_reference.py`（仅Python标准库），Windows可双击`run_member_a_reference_check.bat`；它不求解热场。文献读表复算另需`xlrd`、`openpyxl`且不运行宏；导入原始数据的脚本需要文献文件或实际求解原始包。详见[完整同步清单](../docs/成员A_本轮完整同步清单_20261120.md)。
 
