@@ -1,0 +1,156 @@
+{
+  "snapshot_date": "2026-11-20",
+  "audit_scope": "A formal inputs and current baseline labels; not a new physical solve",
+  "interfaces_verified": 5,
+  "ready_for_B_active_source_software_test": true,
+  "ready_for_complete_temperature_prediction": false,
+  "complete_training_eligible_baseline_count": 0,
+  "baseline_design_count": 5,
+  "lhs_candidates": 120,
+  "lhs_candidates_are_labelled_results": false,
+  "core_loss_review_status": "blocked_no_reviewed_numeric_table",
+  "formal_inputs": [
+    {
+      "sample_id": "S001",
+      "path": "data/thermal_active_copper_v2_50/S001.json",
+      "sha256": "f2453e19840cd62d8ec225417a10303676a6cbcfd1b98d4adfa14105594385bd",
+      "interface_version": "thermal-active-copper-v2",
+      "full_winding_copper_W": 0.03306857745586164,
+      "mapped_active_copper_W": 0.0109498600847224,
+      "endturn_copper_not_mapped_W": 0.022118717371139244,
+      "ready_for_B_active_source_software_test": true,
+      "usable_as_complete_transformer_heat_source": false,
+      "complete_result_blockers": [
+        "missing_reviewed_core_heat",
+        "endturn_thermal_path_not_in_2d_interface",
+        "no_complete_temperature_label_in_A_input",
+        "resistivity_reference_temperature_not_frozen"
+      ]
+    },
+    {
+      "sample_id": "S002",
+      "path": "data/thermal_active_copper_v2_50/S002.json",
+      "sha256": "3d159c62565807428f95d81ab64598cabc1c2cf614cdd5cdbccd2991d9c6fac1",
+      "interface_version": "thermal-active-copper-v2",
+      "full_winding_copper_W": 0.17957770538944734,
+      "mapped_active_copper_W": 0.0656991605083344,
+      "endturn_copper_not_mapped_W": 0.11387854488111293,
+      "ready_for_B_active_source_software_test": true,
+      "usable_as_complete_transformer_heat_source": false,
+      "complete_result_blockers": [
+        "missing_reviewed_core_heat",
+        "endturn_thermal_path_not_in_2d_interface",
+        "no_complete_temperature_label_in_A_input",
+        "resistivity_reference_temperature_not_frozen"
+      ]
+    },
+    {
+      "sample_id": "S003",
+      "path": "data/thermal_active_copper_v2_50/S003.json",
+      "sha256": "e9a4f7907bd2402581be6d7e358d899db31b69fd992cf03066dc20c66680e6ee",
+      "interface_version": "thermal-active-copper-v2",
+      "full_winding_copper_W": 0.016394373849070484,
+      "mapped_active_copper_W": 0.004562441701967668,
+      "endturn_copper_not_mapped_W": 0.01183193214710282,
+      "ready_for_B_active_source_software_test": true,
+      "usable_as_complete_transformer_heat_source": false,
+      "complete_result_blockers": [
+        "missing_reviewed_core_heat",
+        "endturn_thermal_path_not_in_2d_interface",
+        "no_complete_temperature_label_in_A_input",
+        "resistivity_reference_temperature_not_frozen"
+      ]
+    },
+    {
+      "sample_id": "S004",
+      "path": "data/thermal_active_copper_v2_50/S004.json",
+      "sha256": "8df51c87341680c75d0f243a6e2c6885c93f7442cd141a79cc4bb7d1656f3a55",
+      "interface_version": "thermal-active-copper-v2",
+      "full_winding_copper_W": 0.08098427132047749,
+      "mapped_active_copper_W": 0.026815983880952816,
+      "endturn_copper_not_mapped_W": 0.05416828743952468,
+      "ready_for_B_active_source_software_test": true,
+      "usable_as_complete_transformer_heat_source": false,
+      "complete_result_blockers": [
+        "missing_reviewed_core_heat",
+        "endturn_thermal_path_not_in_2d_interface",
+        "no_complete_temperature_label_in_A_input",
+        "resistivity_reference_temperature_not_frozen"
+      ]
+    },
+    {
+      "sample_id": "S005",
+      "path": "data/thermal_active_copper_v2_50/S005.json",
+      "sha256": "1ba44b99324b7bfa4aa3c658036c34808b54d1bbcfbd9f20a3549f383cc59170",
+      "interface_version": "thermal-active-copper-v2",
+      "full_winding_copper_W": 0.02980044226075342,
+      "mapped_active_copper_W": 0.009012230522405266,
+      "endturn_copper_not_mapped_W": 0.02078821173834815,
+      "ready_for_B_active_source_software_test": true,
+      "usable_as_complete_transformer_heat_source": false,
+      "complete_result_blockers": [
+        "missing_reviewed_core_heat",
+        "endturn_thermal_path_not_in_2d_interface",
+        "no_complete_temperature_label_in_A_input",
+        "resistivity_reference_temperature_not_frozen"
+      ]
+    }
+  ],
+  "eligible_baseline_ids": [],
+  "priority_order": [
+    {
+      "priority": 0,
+      "owner": "A",
+      "task": "review_matching_core_loss_model_and_export_spatial_heat",
+      "blocks": [
+        "B_complete_heat_source",
+        "C_formal_total_loss_labels"
+      ]
+    },
+    {
+      "priority": 0,
+      "owner": "A+B",
+      "task": "freeze_endturn_heat_treatment_and_thermal_conditions",
+      "A_part": "supply_full_active_endturn_powers_and_resistivity_assumptions",
+      "B_part": "define_thermal_paths_materials_boundaries_and_balance",
+      "blocks": [
+        "complete_temperature_labels"
+      ]
+    },
+    {
+      "priority": 1,
+      "owner": "A+B",
+      "task": "deliver_first_complete_five_designs_before_scaling_sampling",
+      "blocks": [
+        "C_training_with_real_labels"
+      ]
+    }
+  ],
+  "can_start_without_waiting_for_complete_A_results": {
+    "B": [
+      "read_five_original_JSONs_and_record_hashes",
+      "active_source_heat_balance_and_grid_tests",
+      "thermal_parameter_boundary_end_region_models",
+      "coupling_driver_with_explicit_test_stubs"
+    ],
+    "C": [
+      "data_validation_and_provenance_checks",
+      "MLP_training_evaluation_and_NSGA_II_code",
+      "synthetic_pipeline_tests_labelled_as_synthetic"
+    ]
+  },
+  "publication_gate": "Neither finite copper-only temperature nor a valid flag alone establishes full training eligibility.",
+  "source_sha256": {
+    "data/benchmark_conditions.json": "84ffceb1193a2bc540a371bee56a2a9e0cf6ab2f72d69fc3d5158d62614a42bf",
+    "data/copper_v2_sources.json": "283d604ae37130262bdbc6add00360cd57bff36fea24966d410ddde0a595728e",
+    "data/copper_v2_50.csv": "5106a3656f4743cb2c3aae7a0d66857083947992476ebe1e6ee47eb445e79468",
+    "data/fem_results_v2_benchmark50.csv": "de9082687536652db6e890fd774a0df1207b140268b0497b921ebe6ead165958",
+    "data/core_loss_requirements.json": "f1f5367747705478e215a110d7787b103e4c85c0527fef8816a0ce88a2399945",
+    "data/design_samples_lhs.csv": "8754df934f25822a3560d7fdc67ec692dd17d31dd2377f662276306c7391f9c9",
+    "data/thermal_active_copper_v2_50/S001.json": "f2453e19840cd62d8ec225417a10303676a6cbcfd1b98d4adfa14105594385bd",
+    "data/thermal_active_copper_v2_50/S002.json": "3d159c62565807428f95d81ab64598cabc1c2cf614cdd5cdbccd2991d9c6fac1",
+    "data/thermal_active_copper_v2_50/S003.json": "e9a4f7907bd2402581be6d7e358d899db31b69fd992cf03066dc20c66680e6ee",
+    "data/thermal_active_copper_v2_50/S004.json": "8df51c87341680c75d0f243a6e2c6885c93f7442cd141a79cc4bb7d1656f3a55",
+    "data/thermal_active_copper_v2_50/S005.json": "1ba44b99324b7bfa4aa3c658036c34808b54d1bbcfbd9f20a3549f383cc59170"
+  }
+}
