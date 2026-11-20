@@ -1,5 +1,8 @@
 # 代码目录
 
+> **2026-11-20 新增工具：** `digitize_zhang2011_candidate.py`提取原曲线，`audit_zhang2011_digitization.py`复核像素敏感性，`extract_protolam_reference.py`只提取60 Hz对照表，`audit_core_conversion_coverage.py`复核实际磁场范围，`build_core_loss_extension_candidate.py`生成明确标记的两端估计。
+> 实测参考核验入口为`python code/check_ei230va_reference.py`（仅Python标准库），Windows可双击`run_member_a_reference_check.bat`；它不求解热场。文献读表复算另需`xlrd`、`openpyxl`且不运行宏；导入原始数据的脚本需要文献文件或实际求解原始包。详见[完整同步清单](../docs/成员A_本轮完整同步清单_20261120.md)。
+
 > 2026-11-19 成员A最新版：15组空气域实算及局部网格诊断已完成，联合1%判据未通过；最新数据、论文补充和成员B热源入口见[最新版同步索引](../docs/成员A_最新版同步索引_20261119.md)。
 
 > 2026-11-17 新结果：v2八档励磁扫描及25、50、100 RMS A·turn三组网格验证已完成；三组磁密偏差满足当前3%判据。S001～S005设计批量表仍为旧版本，额定点及铁损未定。以[本轮实算核验](../docs/成员A_v2实算结果核验.md)和新版第3章为当前状态，下文旧数值仅供追溯。
