@@ -1,5 +1,7 @@
 # 代码目录
 
+> **2026-11-26 成员A电磁/损耗交付代码：** `complete_member_a_em.py`复核31个原场并导出逐单元铁损；`check_member_a_em_release.py`检查5组空间源和功率；`test_member_a_em_completion.py`含6项数值测试；`build_member_a_em_dataset.py`合并设计与损耗；`plot_member_a_em_release.py`生成第三章两图。[运行与依赖](../data/member_a_em_release_20261126/README.md)。现成数据检查不需要FEMM；重新导出需要原归档。以下为较早记录。
+
 > **2026-11-26 新增核查工具：** `check_dc16_handoff.py`只需标准库核对DC16交接；`review_member_b_active_release.py`用当前原输入复核B旧包；`run_ei230va_followup.py`与`analyze_ei230va_followup.py`计算/汇总预定DC与AC假设工况，另有针对性测试。见[总入口](../docs/成员A_进度核查交接与参考计算总入口_20261126.md)。原v1求解器与正式磁场/热源保持原状。
 
 > **DC16三维试算：** `solve_ei230va_dc16_3d.py`求解冻结v1假设几何，`analyze_ei230va_dc16_3d.py`从原始场值复算图表，`test_ei230va_dc16_3d.py`核对解析导热和功率/边界。三维依赖单列于`requirements_reference_dc16.txt`。见[运行方法](../docs/成员A_DC16三维几何测点核对与试算_20261120.md)；已完成结果归档于`data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/`。尚非实验验证通过。
