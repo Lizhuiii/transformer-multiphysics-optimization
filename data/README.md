@@ -1,5 +1,7 @@
 # 数据目录
 
+> **2026-11-26 新增归档：** [member_a_handoff_review_20261126](member_a_handoff_review_20261126/)保存远端/B结果核查、机器交接及五组当前输入新场值；[EI参考后续计算](reference_cases/ei230va_followup_assumed_v2/)保存8个预定DC/AC假设工况及原始场值。物理验证未通过，正式原设计标签仍0/5。
+
 > **DC16三维计算归档：** [ei230va_dc16_3d_assumed_v1](reference_cases/ei230va_dc16_3d_assumed_v1/)包含冻结几何、两张结果图、CSV/JSON核验及五次完成运行的原始NPZ场值。候选点不是已定位传感器；`NOT_VALIDATED`结果不能加入正式训练。原文实验与作者仿真仍在相邻参考目录分别保存。
 
 > **2026-11-20 数据状态：** `literature_candidates/`分别保存50 Hz读图候选、60 Hz材料对照、读图敏感性和`MODEL_ESTIMATE`两端估计；这些不覆盖正式热源。`core_heat_scheme_selection_MODEL_ESTIMATE_20261120.json`记录B²+B⁴联调选型。`reference_cases/ei230va_darzhanova2023/`保存独立230 VA参考案例的文献实验温升、作者计算和空白待算模板，不能混入S001–S005训练数据。旧分项损耗字段继续用于追溯，新的总铁损曲线不能解释为已分离的磁滞/涡流损耗。详见[完整同步清单](../docs/成员A_本轮完整同步清单_20261120.md)。
