@@ -1,0 +1,179 @@
+{
+  "interface_version": "course-em-core-copper-v1",
+  "model_revision": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "sample_id": "S003",
+  "scope": "core_plus_active_copper_with_explicit_unmapped_end_turns",
+  "geometry": {
+    "air": [
+      -0.464,
+      -0.399,
+      0.464,
+      0.399
+    ],
+    "core": [
+      -0.336,
+      -0.271,
+      0.336,
+      0.271
+    ],
+    "left_window": [
+      -0.24000000000000002,
+      -0.17500000000000002,
+      -0.08,
+      0.17500000000000002
+    ],
+    "right_window": [
+      0.08,
+      -0.17500000000000002,
+      0.24000000000000002,
+      0.17500000000000002
+    ],
+    "winding_regions": {
+      "primary_left": [
+        -0.1456,
+        -0.16499999999999998,
+        -0.09,
+        0.16499999999999998
+      ],
+      "secondary_left": [
+        -0.2052,
+        -0.16499999999999998,
+        -0.1496,
+        0.16499999999999998
+      ],
+      "primary_right": [
+        0.09,
+        -0.16499999999999998,
+        0.1456,
+        0.16499999999999998
+      ],
+      "secondary_right": [
+        0.1496,
+        -0.16499999999999998,
+        0.2052,
+        0.16499999999999998
+      ]
+    },
+    "labels": {
+      "air_outside": [
+        0.0,
+        0.335
+      ],
+      "core": [
+        0.0,
+        0.22300000000000003
+      ],
+      "window_air_left": [
+        -0.085,
+        0.0
+      ],
+      "window_air_right": [
+        0.085,
+        0.0
+      ],
+      "primary_left": [
+        -0.1178,
+        0.0
+      ],
+      "secondary_left": [
+        -0.1774,
+        0.0
+      ],
+      "primary_right": [
+        0.1178,
+        0.0
+      ],
+      "secondary_right": [
+        0.1774,
+        0.0
+      ]
+    },
+    "air_margin_m": 0.128
+  },
+  "units": {
+    "length": "m",
+    "power": "W",
+    "volume_heat_source": "W/m^3",
+    "volume": "m^3"
+  },
+  "core_field_file": "fields/S003_core_MODEL_ESTIMATE.npz",
+  "core_source_distribution": "piecewise_constant_on_original_triangles",
+  "source_accounting": {
+    "sample_id": "S003",
+    "source_case": "S003/mesh_fine",
+    "P_core_MODEL_ESTIMATE_W": 76.83771378435047,
+    "P_cu_full_W": 0.016394373849070484,
+    "P_cu_active_W": 0.004562441701967668,
+    "P_cu_end_unmapped_W": 0.01183193214710282,
+    "P_total_MODEL_ESTIMATE_W": 76.85410815819954,
+    "P_mapped_2D_MODEL_ESTIMATE_W": 76.84227622605243,
+    "data_origin": "DECLARED_COURSE_MODEL_ESTIMATE",
+    "complete_thermal_source_available": false,
+    "thermal_solved": false
+  },
+  "copper_regions": [
+    {
+      "region": "primary_left",
+      "x_min_m": -0.1456,
+      "y_min_m": -0.16499999999999998,
+      "x_max_m": -0.09,
+      "y_max_m": 0.16499999999999998,
+      "depth_m": 0.12,
+      "region_volume_m3": 0.00220176,
+      "allocated_power_W": 0.002281220850983834,
+      "q_W_m3": 1.036089696871518
+    },
+    {
+      "region": "primary_right",
+      "x_min_m": 0.09,
+      "y_min_m": -0.16499999999999998,
+      "x_max_m": 0.1456,
+      "y_max_m": 0.16499999999999998,
+      "depth_m": 0.12,
+      "region_volume_m3": 0.00220176,
+      "allocated_power_W": 0.002281220850983834,
+      "q_W_m3": 1.036089696871518
+    },
+    {
+      "region": "secondary_left",
+      "x_min_m": -0.2052,
+      "y_min_m": -0.16499999999999998,
+      "x_max_m": -0.1496,
+      "y_max_m": 0.16499999999999998,
+      "depth_m": 0.12,
+      "region_volume_m3": 0.0022017599999999992,
+      "allocated_power_W": 0.0,
+      "q_W_m3": 0.0
+    },
+    {
+      "region": "secondary_right",
+      "x_min_m": 0.1496,
+      "y_min_m": -0.16499999999999998,
+      "x_max_m": 0.2052,
+      "y_max_m": 0.16499999999999998,
+      "depth_m": 0.12,
+      "region_volume_m3": 0.0022017599999999992,
+      "allocated_power_W": 0.0,
+      "q_W_m3": 0.0
+    }
+  ],
+  "copper_original_sha256": "e9a4f7907bd2402581be6d7e358d899db31b69fd992cf03066dc20c66680e6ee",
+  "core_loss_components": {
+    "total_core_W": 76.83771378435047,
+    "hysteresis_W": null,
+    "eddy_W": null,
+    "do_not_add_femm_eddy_again": true
+  },
+  "temperature_reference_assumed_C": 20,
+  "temperature_feedback_enabled": false,
+  "numerical_and_material_scope": "50 Hz, 50 RMS Aturn, open secondary; density/stacking/alternating proxy and endpoint extrapolation are declared assumptions",
+  "eligibility": {
+    "electromagnetic_loss_bookkeeping_complete_for_declared_model": true,
+    "course_model_loss_data_only": true,
+    "physical_validation_passed": false,
+    "hotspot_convergence_passed": false,
+    "complete_thermal_source_available": false,
+    "complete_training_label_available": false
+  },
+  "end_turn_action": "Power kept outside 2D active domain; thermal geometry/path belongs to B; do not redistribute without an explicit thermal model"
+}

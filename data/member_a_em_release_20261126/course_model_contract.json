@@ -1,0 +1,64 @@
+{
+  "revision": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "frozen_on": "2026-11-26",
+  "scope": "Member A only: electromagnetic fields and modeled losses; no thermal solve or optimizer",
+  "use_status": "DECLARED_COURSE_NUMERICAL_ASSUMPTION_NOT_MATERIAL_CALIBRATION",
+  "basis": "User authorized finishing member A tasks after explanation of a declared course assumption model; teacher does not require experimental validation. This is not approval to call data measured or validated.",
+  "frequency_Hz": 50,
+  "mmf_rms_Aturn": 50,
+  "secondary_current_ratio": 0,
+  "stack_depth_m": 0.12,
+  "loss_model": {
+    "source_interpolation_range_T": [
+      0.2,
+      1.5
+    ],
+    "outside_source_range": "endpoint-normalized B2_B4 model estimates; reject values outside 0-2.1 T",
+    "raw_polynomial_coefficients": {
+      "exponents": [
+        2,
+        4
+      ],
+      "coefficients": [
+        1.3775289910332609,
+        0.036821737407680924
+      ]
+    },
+    "warning": "Raw polynomial is NOT substituted for the source curve inside its range and is NOT used without endpoint normalization outside it."
+  },
+  "selected_model": "B2_B4",
+  "bulk_to_steel_B_scale": 1.0204081632653061,
+  "stacking_factor": 0.98,
+  "steel_density_assumed_kg_m3": 7650,
+  "bulk_effective_mass_density_kg_m3": 7497.0,
+  "B_convention": "Major axis of fundamental peak phasor ellipse, divided by fill; approximate alternating-lamination proxy; no extra sqrt(2)",
+  "material": "M19 G24 0.635 mm analog, numerical correspondence only",
+  "copper_model": "cu-rect-v1-constant-rho",
+  "copper_resistivity_ohm_m": 1.72e-08,
+  "copper_reference_temperature_C_assumed": 20,
+  "temperature_feedback": false,
+  "main_release_mesh": "fine original-air-domain cases for all S001-S005",
+  "spatial_source": "piecewise constant q per original core triangle; preserve original triangles and original element IDs",
+  "total_loss_accounting": "modeled total core loss + full-winding DC copper loss; includes active and unmapped end-turn copper separately",
+  "excluded_mechanisms": [
+    "no separate hysteresis/eddy split",
+    "no additional FEMM eddy loss added to total-core curve",
+    "no new AC copper proximity/skin correction",
+    "no stray structural loss or measured input-power calibration"
+  ],
+  "numerical_screening_predeclared_before_this_export": {
+    "integrated_loss_medium_fine_max_relative_difference_percent": 1.0,
+    "integrated_loss_margin2_margin4_max_relative_difference_percent": 1.0,
+    "note": "New loss-integral screening only, not replacement or retroactive passing of old 1% peak-and-RMS boundary test; not proof of asymptotic convergence."
+  },
+  "sensitivity_plan": [
+    "power_law and B2_B6 endpoint models",
+    "pointwise pixel scenario low/high curves with refitted endpoint models, not statistical bounds",
+    "bulk B instead of B/fill diagnostic conversion comparison",
+    "S003 local mesh/air six-case loss integrals"
+  ],
+  "physical_validation_passed": false,
+  "experimental_material_calibration_passed": false,
+  "hotspot_convergence_passed": false,
+  "complete_thermal_labels_generated": false
+}

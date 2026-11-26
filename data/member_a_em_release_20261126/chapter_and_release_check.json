@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-26",
+  "scope": "Member A electromagnetic losses only",
+  "raw_cases": 31,
+  "core_triangles_checked": 433305,
+  "six_numerical_tests_passed": true,
+  "five_geometry_SVD_curve_copper_and_power_checks_passed": true,
+  "original_five_copper_inputs_sha256_unchanged": true,
+  "chapter_word_sha256": "3ca3f486e6fb840a32ba632f205e7a767c79bfa05fcb2f0aa10e2aa0d1cdd25e",
+  "chapter_markdown_sha256": "1aa1bdc036bfdf826cc5ac82a36a1db802412d3ce6b657e607b79d759abeb184",
+  "native_OMML_count": 66,
+  "chapter_tables": 5,
+  "chapter_images": 2,
+  "rendered_pages": 11,
+  "all_pages_visually_reviewed": true,
+  "figures_and_critical_equations_reviewed_at_full_resolution": true,
+  "physical_validation_passed": false,
+  "thermal_solves_performed": 0,
+  "coupling_or_optimization_performed": false,
+  "complete_temperature_labels_generated": 0,
+  "remote_sync": "Verify in GitHub commit history; this file records local checks, not a remote byte comparison"
+}

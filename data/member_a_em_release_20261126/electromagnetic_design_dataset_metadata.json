@@ -1,0 +1,13 @@
+{
+  "rows": 5,
+  "design_source": "data/design_samples.csv",
+  "design_source_sha256": "09df2b1867baf0e2907b78f2845d0ada95479eb44bb889268325c5134b2008ea",
+  "dataset_sha256": "cf7f36b6c12cdb6ca51ee82bac4262bf18d459391028d5c5d55759a17ce68ffa",
+  "length_unit": "m",
+  "power_unit": "W",
+  "current_unit": "RMS A",
+  "field_unit": "peak T",
+  "h_conv": "Copied design metadata only; not used by the electromagnetic postprocessor",
+  "B_peak_phasor_norm": "sqrt(abs(Bx)^2+abs(By)^2), not necessarily maximum instantaneous vector magnitude",
+  "training_scope": "Five electromagnetic model estimates; no temperature labels or adequate training-sample claim"
+}

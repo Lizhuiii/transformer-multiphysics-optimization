@@ -1,0 +1,53 @@
+{
+  "status": "PASS_DECLARED_COURSE_EM_MODEL_BOOKKEEPING_ONLY",
+  "checked_designs": 5,
+  "cases": [
+    {
+      "sample_id": "S001",
+      "core_elements": 74239,
+      "P_core_MODEL_ESTIMATE_W": 92.09857639373341,
+      "geometry_and_power_check_passed": true,
+      "ellipse_SVD_crosscheck_passed": true,
+      "declared_curve_and_copper_qV_check_passed": true,
+      "complete_thermal_label_available": false
+    },
+    {
+      "sample_id": "S002",
+      "core_elements": 48785,
+      "P_core_MODEL_ESTIMATE_W": 93.85267842020048,
+      "geometry_and_power_check_passed": true,
+      "ellipse_SVD_crosscheck_passed": true,
+      "declared_curve_and_copper_qV_check_passed": true,
+      "complete_thermal_label_available": false
+    },
+    {
+      "sample_id": "S003",
+      "core_elements": 137019,
+      "P_core_MODEL_ESTIMATE_W": 76.83771378435047,
+      "geometry_and_power_check_passed": true,
+      "ellipse_SVD_crosscheck_passed": true,
+      "declared_curve_and_copper_qV_check_passed": true,
+      "complete_thermal_label_available": false
+    },
+    {
+      "sample_id": "S004",
+      "core_elements": 82228,
+      "P_core_MODEL_ESTIMATE_W": 79.25793680530738,
+      "geometry_and_power_check_passed": true,
+      "ellipse_SVD_crosscheck_passed": true,
+      "declared_curve_and_copper_qV_check_passed": true,
+      "complete_thermal_label_available": false
+    },
+    {
+      "sample_id": "S005",
+      "core_elements": 91034,
+      "P_core_MODEL_ESTIMATE_W": 103.86512579183382,
+      "geometry_and_power_check_passed": true,
+      "ellipse_SVD_crosscheck_passed": true,
+      "declared_curve_and_copper_qV_check_passed": true,
+      "complete_thermal_label_available": false
+    }
+  ],
+  "physical_validation_passed": false,
+  "thermal_solves_performed": 0
+}

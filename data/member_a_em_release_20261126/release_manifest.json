@@ -1,0 +1,198 @@
+{
+  "release": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "date": "2026-11-26",
+  "scope": "Explicit member A files only; no B/C implementation changes",
+  "hash_scope": "Local outbound bytes; excludes this manifest itself",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 10738,
+      "sha256": "0ed5c95ca9ad267f8ea3cc3a6f38e56ec4fd4f4c4bd9bef9e897da655c1c2a3d"
+    },
+    {
+      "path": "code/README.md",
+      "bytes": 13432,
+      "sha256": "2abec48ae5f03cb3befbe5053ecd42ab638d64a667ea779d22ebeb3607b29d69"
+    },
+    {
+      "path": "code/complete_member_a_em.py",
+      "bytes": 18126,
+      "sha256": "8275240eb406fe7e45aeadb5e480f41d276b6a290176edf5fb2b53de96aab3d0"
+    },
+    {
+      "path": "code/check_member_a_em_release.py",
+      "bytes": 5644,
+      "sha256": "cb7e8f194d1670058c33253a666a0dba5c7421af4820ae49f093792e479f2d2a"
+    },
+    {
+      "path": "code/test_member_a_em_completion.py",
+      "bytes": 2184,
+      "sha256": "6327f9c3a07c5fe15111f7f9be5d229139170cf82622a7b4e25f50f2cec63bd9"
+    },
+    {
+      "path": "code/plot_member_a_em_release.py",
+      "bytes": 3753,
+      "sha256": "28cfe07dbeef9d321a6f885657f66017bd04c1251b3765cd9357a53b2a36485e"
+    },
+    {
+      "path": "code/build_member_a_em_dataset.py",
+      "bytes": 2844,
+      "sha256": "ef973b001e827b0752b09ca0638ad8fa29b211ddc65a8b86bdc836e1981581fa"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 8338,
+      "sha256": "9d7aeae8fbaa81abaaab56632d494cd1d87a848e083174035076c13124233c02"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 2378,
+      "sha256": "af46c1cd5b7e9107156f4f71a0faa1a07a6c01370b9c6ee9ddd3610be15cf090"
+    },
+    {
+      "path": "docs/成员A_电磁场任务清单.md",
+      "bytes": 2246,
+      "sha256": "c812132bf98fc0bc8770b36975e5ad913797578ddc0165be191918f41ed7d469"
+    },
+    {
+      "path": "docs/成员A_电磁与损耗任务完成说明_20261126.md",
+      "bytes": 4752,
+      "sha256": "4e2c4257c7a6783ddf76890c66a9a63afb5a2f63c2f5435f223430ad9756a94d"
+    },
+    {
+      "path": "figures/README.md",
+      "bytes": 3284,
+      "sha256": "ce6da6add8b5f97a65117f28c925286f095bb1957efffaee7a117fbc1f5a7de3"
+    },
+    {
+      "path": "figures/fig_03_14_core_heat_MODEL_ESTIMATE.png",
+      "bytes": 431418,
+      "sha256": "248a4dbd4e415b4adfe780f9dbbb8ec98e633ffc69188dce207e7140666fc43c"
+    },
+    {
+      "path": "figures/fig_03_15_loss_numerics_MODEL_ESTIMATE.png",
+      "bytes": 102088,
+      "sha256": "00aa87249e4ac570e9bb47d609241e3ef8e076742028cd307dec81cd196a3e8d"
+    },
+    {
+      "path": "paper/README.md",
+      "bytes": 1975,
+      "sha256": "da5d00a143a51ad5c54d4e89fabfd739d353d1fee24a48d00be1491d1980bda1"
+    },
+    {
+      "path": "paper/sections/第3章_电磁场模型_江玉婷.md",
+      "bytes": 19831,
+      "sha256": "1aa1bdc036bfdf826cc5ac82a36a1db802412d3ce6b657e607b79d759abeb184"
+    },
+    {
+      "path": "paper/sections/第3章_电磁场模型_江玉婷.docx",
+      "bytes": 520891,
+      "sha256": "3ca3f486e6fb840a32ba632f205e7a767c79bfa05fcb2f0aa10e2aa0d1cdd25e"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/README.md",
+      "bytes": 5262,
+      "sha256": "84b1311491e96cfb5ec2946858411368c826e8611ce324a914ae22046a9e9a1a"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/S001_MODEL_ESTIMATE.json",
+      "bytes": 4602,
+      "sha256": "d03ac2ce38557684ca5050d0d0952edd432fea6b0ae9968709b54a8b80a4389c"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/S002_MODEL_ESTIMATE.json",
+      "bytes": 4439,
+      "sha256": "208e9e353447dff24d78dae49d1a1574bae83677c92847892b39128de2273d62"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/S003_MODEL_ESTIMATE.json",
+      "bytes": 4666,
+      "sha256": "30bf97017d2420f7915852a7de343cd9fc5bddde12c85303b33b456af46ca2b1"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/S004_MODEL_ESTIMATE.json",
+      "bytes": 4889,
+      "sha256": "7703a295b30c3675ce3893227f1b7f18a2f16a9b42040f3f0f652f96f13d2c72"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/S005_MODEL_ESTIMATE.json",
+      "bytes": 4657,
+      "sha256": "aceece4280ab5a0e19204f8039f240806b3bd9261f267f2df41a45709f389a91"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/case_loss_integrals_MODEL_ESTIMATE.csv",
+      "bytes": 8366,
+      "sha256": "bbac314f4832922b267a37bd65f9175598b85da0e82ebe1098c9f8c7c6d61f61"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/chapter_and_release_check.json",
+      "bytes": 968,
+      "sha256": "f02913cd2f2710e2adf5744bebc04775123e9cb2ada4f1af5540db66e7919e1d"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/course_model_contract.json",
+      "bytes": 3109,
+      "sha256": "1d666bc7a321193c4d84f79c273fc09f505ba26c5927b302f5ecb9b5ee8b58fa"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/electromagnetic_design_dataset_MODEL_ESTIMATE.csv",
+      "bytes": 2561,
+      "sha256": "cf7f36b6c12cdb6ca51ee82bac4262bf18d459391028d5c5d55759a17ce68ffa"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/electromagnetic_design_dataset_metadata.json",
+      "bytes": 656,
+      "sha256": "5b3e244b0d526fd1b853cecd844050c14c18bb68aae0b5e12394dcb7389c9054"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/fields/S001_core_MODEL_ESTIMATE.npz",
+      "bytes": 8385821,
+      "sha256": "3b5ee2e1658e6ea6bd1fd8a31fd5606397729ee8a32e868b55744d9207d3ebae"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/fields/S002_core_MODEL_ESTIMATE.npz",
+      "bytes": 5498565,
+      "sha256": "0131dc22a9ad3590a15c645a7cac2fbdb195ab856b9c56adbf643e74ae21b61e"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/fields/S003_core_MODEL_ESTIMATE.npz",
+      "bytes": 15501071,
+      "sha256": "b611ac2a8c3cab3e7c27f11d1e150b9d861a4fd3f601efd32be609c13b4f7b12"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/fields/S004_core_MODEL_ESTIMATE.npz",
+      "bytes": 9274930,
+      "sha256": "adda1079fb171b7a7efe6b2923a01e7266da96a5c5b9d5c5e738cd0d6be99dea"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/fields/S005_core_MODEL_ESTIMATE.npz",
+      "bytes": 10302338,
+      "sha256": "d16c0714d47d824e6a6016b985bd4795f273dca594306ebc507fbabca5a5a7fd"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/five_design_loss_accounting_MODEL_ESTIMATE.csv",
+      "bytes": 1103,
+      "sha256": "e3f1a4ef6f57b5a5eeec13bbdc241580b22ad09eb3f35870dac81b41e7eeb94a"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/loss_assumption_sensitivity.csv",
+      "bytes": 1362,
+      "sha256": "f2eba786e9be2fbd82d7e5d10e36103acac3d970e860d20ca0fcf050f8313fe8"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/numerical_and_source_review.json",
+      "bytes": 40533,
+      "sha256": "1ca9533cb8e577ea4f691419fcb1181187b8e2d5dcd98c7ae0258c951cb2f01c"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/numerical_loss_screens.csv",
+      "bytes": 1976,
+      "sha256": "ad1a9c0666ab5dfdd50fdf21c588033a578974628cadafe727204477bca63e4e"
+    },
+    {
+      "path": "data/member_a_em_release_20261126/source_geometry_power_check.json",
+      "bytes": 1775,
+      "sha256": "4a0460f219039acea3f5916b389b03629b38e2cc80a671b58215f4b457b1b864"
+    }
+  ]
+}

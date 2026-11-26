@@ -1,0 +1,14 @@
+sample_id,comparison,case_a,case_b,P_a_W,P_b_W,relative_difference_percent,loss_integral_1percent_screen_passed,physical_boundary_or_hotspot_validation_passed
+S001,medium_vs_fine_same_original_domain,S001/mesh_medium,S001/mesh_fine,91.95143957605436,92.09857639373341,0.15976014335989927,True,False
+S001,margin2_vs_margin4_global_medium,S001/margin_2,S001/margin_4,91.87216901680604,91.85783025710879,0.01560973044662505,True,False
+S002,medium_vs_fine_same_original_domain,S002/mesh_medium,S002/mesh_fine,93.74808609909148,93.85267842020048,0.11144308598281155,True,False
+S002,margin2_vs_margin4_global_medium,S002/margin_2,S002/margin_4,93.6702404706901,93.6141174972424,0.05995139937024219,True,False
+S003,medium_vs_fine_same_original_domain,S003/mesh_medium,S003/mesh_fine,76.74147292801786,76.83771378435047,0.12525210810243415,True,False
+S003,margin2_vs_margin4_global_medium,S003/margin_2,S003/margin_4,76.72594477011964,76.73749019490633,0.015045351049877908,True,False
+S004,medium_vs_fine_same_original_domain,S004/mesh_medium,S004/mesh_fine,79.07201362854333,79.25793680530738,0.2345798846880902,True,False
+S004,margin2_vs_margin4_global_medium,S004/margin_2,S004/margin_4,79.06680567108792,79.12085343669779,0.06831039259846697,True,False
+S005,medium_vs_fine_same_original_domain,S005/mesh_medium,S005/mesh_fine,103.70130453247431,103.86512579183382,0.15772499008747037,True,False
+S005,margin2_vs_margin4_global_medium,S005/margin_2,S005/margin_4,103.6975110931759,103.69180076566285,0.005507019331221969,True,False
+S003,local_0p50_vs_0p25_margin2,S003/margin_2/local_1,S003/margin_2/local_2,76.83870252300655,76.85196108898576,0.01725208542676257,True,False
+S003,local_0p50_vs_0p25_margin4,S003/margin_4/local_1,S003/margin_4/local_2,76.83836879687759,76.85185552368081,0.017548993074170655,True,False
+S003,margin2_vs_margin4_local_0p25,S003/margin_2/local_2,S003/margin_4/local_2,76.85196108898576,76.85185552368081,0.00013736207698533342,True,False
