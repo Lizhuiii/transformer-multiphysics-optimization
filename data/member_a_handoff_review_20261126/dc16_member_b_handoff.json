@@ -1,0 +1,162 @@
+{
+  "revision": "DC16_MEMBER_B_REVIEW_20261126",
+  "purpose": "Independent numerical reproduction and assumption review by B",
+  "source_repository_head_reviewed": "a3b2900496ac9fef714e4931e66853c09bcac5a5",
+  "status": "READY_FOR_NUMERICAL_REVIEW_NOT_EXPERIMENTALLY_VALIDATED",
+  "geometry_contract": "data/reference_cases/ei230va_dc16_3d_assumed_v1/geometry_contract.json",
+  "units": {
+    "geometry_contract": "mm",
+    "field_coordinates": "m",
+    "power": "W",
+    "rise": "K",
+    "model_absolute_temperature": "degC"
+  },
+  "source": {
+    "full_device_coil_W": 16,
+    "full_device_core_W": 0,
+    "symmetry_factor": 8,
+    "octant_coil_W": 2,
+    "octant_core_W": 0,
+    "normalization": "q=P_full/V_FE_full on each mesh",
+    "temperature_feedback_enabled": false
+  },
+  "boundary": {
+    "ambient_C": 20,
+    "solid_external_h_W_m2K": 10,
+    "symmetry": "three coordinate planes insulated",
+    "air": "constant k=0.026 W/(m K), conduction only; exterior air cap insulated in v1",
+    "interfaces": "perfect temperature and flux continuity"
+  },
+  "expected_fine_model_results": {
+    "mesh_mm": 1.25,
+    "nodes": 56361,
+    "tetrahedra": 300521,
+    "coil_mean_rise_K": 53.383288577695836,
+    "coil_max_nodal_rise_K": 55.57231124038035,
+    "Q_out_full_W": 16.000000000015966,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 55.5256205853718,
+        "model_absolute_C": 75.5256205853718,
+        "actual_experimental_sensor_coordinate_confirmed": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 53.09151905304109,
+        "model_absolute_C": 73.09151905304108,
+        "actual_experimental_sensor_coordinate_confirmed": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 27.364548698632724,
+        "model_absolute_C": 47.364548698632724,
+        "actual_experimental_sensor_coordinate_confirmed": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 26.514714232981575,
+        "model_absolute_C": 46.514714232981575,
+        "actual_experimental_sensor_coordinate_confirmed": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 28.238423926072837,
+        "model_absolute_C": 48.23842392607284,
+        "actual_experimental_sensor_coordinate_confirmed": false
+      }
+    ]
+  },
+  "acceptance_numerical_only": {
+    "relative_linear_residual_inf_max": 1e-06,
+    "full_device_energy_error_percent_max": 0.001,
+    "max_candidate_mesh_change_K_screen": 0.5,
+    "screen_is_project_chosen_not_paper_certification": true
+  },
+  "forbidden_interpretations": [
+    "Do not treat candidate probes as identified experimental sensors",
+    "Do not substitute coil mean or global maximum for a measured point",
+    "Do not add temperature-dependent copper power on top of prescribed 16 W",
+    "Do not interpret core boundary heat rejected as core-generated loss",
+    "Do not fill S001-S005 labels with DC16 reference temperatures"
+  ],
+  "files": [
+    {
+      "path": "code/solve_ei230va_dc16_3d.py",
+      "bytes": 13459,
+      "sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c"
+    },
+    {
+      "path": "requirements_reference_dc16.txt",
+      "bytes": 85,
+      "sha256": "a825143c9a99bcfe3dd2b17d16666a8361acc6065cfaa8257419eab8307ecef0"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/geometry_contract.json",
+      "bytes": 5190,
+      "sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/field.npz",
+      "bytes": 4506804,
+      "sha256": "746dd874eb8978553c230b95374056edac663175779222a1e6a0619999720062"
+    },
+    {
+      "path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/summary.json",
+      "bytes": 3658,
+      "sha256": "b1c6dd6070aae8d2919a9d0aa4ce2669e9c7ab98218827e0f8f6b3ba1a937114"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/experimental_reference.csv",
+      "bytes": 228,
+      "sha256": "2cc56e74732031320bf78e3e368a397bdab00eabfbd8d862af13acd93826d3b0"
+    },
+    {
+      "path": "data/reference_cases/ei230va_darzhanova2023/author_simulation_NOT_our_results.csv",
+      "bytes": 109,
+      "sha256": "57b3e2c6a8334488a08298e492ebabf82e62f57e79ed59ef10e1f41c96b086c9"
+    }
+  ],
+  "physical_validation_passed": false,
+  "exact_sensor_coordinates_confirmed": false,
+  "exact_end_geometry_confirmed": false,
+  "finite_contact_resistance_identified": false,
+  "eligible_for_original_project_training": false,
+  "B_next_actions": [
+    "Run code/check_dc16_handoff.py; retain numerical-only status",
+    "Read the frozen assumptions and archive; no need to repeat expensive solves just to inspect",
+    "If independently reproducing, use a new results directory and record code, inputs and environment",
+    "Review unresolved sensor/end/contact/gap evidence and report all predeclared variants",
+    "For S001-S005, use the current original JSON files directly and retain separate active/end/core power accounting"
+  ]
+}

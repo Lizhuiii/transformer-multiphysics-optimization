@@ -1,0 +1,18 @@
+{
+  "status": "PASS_NUMERICAL_REVIEW_INPUTS_ONLY",
+  "checks": {
+    "full_coil_power_16W": true,
+    "full_core_power_0W": true,
+    "symmetry_factor_8": true,
+    "source_integral_16W": true,
+    "coil_qV_16W": true,
+    "full_device_heat_balance": true,
+    "linear_residual": true,
+    "sensor_points_remain_unconfirmed": true,
+    "no_physical_validation_claim": true,
+    "no_original_training_eligibility": true,
+    "prescribed_power_no_feedback": true
+  },
+  "physical_validation_passed": false,
+  "eligible_for_original_project_training": false
+}
