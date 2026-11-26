@@ -1,0 +1,3 @@
+k_window_W_mK,max_step_mm,cells,max_rise_K,solid_mean_rise_K,conditional_T_max_C,Q_loaded_W,Q_out_W,energy_relative_error,linear_relative_residual,thermal_solved,usable_for_physical_temperature_prediction,complete_heat_available,feedback_enabled
+0.026,2.0,32400,0.38565359196613286,0.12795328422676125,20.385653591966133,0.06569916050833441,0.06569916050814531,2.8782519473029074e-12,1.4918087649930053e-11,True,False,False,False
+0.1,2.0,32400,0.17013989504096907,0.09234050848966883,20.17013989504097,0.06569916050833441,0.06569916050817623,2.4076262802993203e-12,1.4580371009175133e-11,True,False,False,False

@@ -1,0 +1,44 @@
+{
+  "case_id": "S005",
+  "model_revision": "em-v2-peak-full-turns",
+  "conditions": {
+    "scenario": "assumed_conditions_software_test",
+    "ambient_C": 20.0,
+    "k_core_W_mK": 20.0,
+    "k_winding_W_mK": 2.0,
+    "k_window_W_mK": 0.026,
+    "h_outer_W_m2K": 20.0,
+    "convection_surfaces": "four_outer_sides_of_core_rectangle",
+    "front_back": "adiabatic",
+    "window_model": "stationary_conduction",
+    "thermal_contact": "perfect_temperature_and_flux_continuity",
+    "radiation_enabled": false,
+    "temperature_feedback_enabled": false,
+    "conditions_physically_validated": false
+  },
+  "input_validity": {
+    "mapping_conservative": true,
+    "complete_copper_heat_mapped": false,
+    "core_loss_available": false,
+    "thermal_solved": false,
+    "experimentally_validated": false,
+    "usable_as_complete_transformer_heat_source": false
+  },
+  "thermal_solved": true,
+  "usable_for_physical_temperature_prediction": false,
+  "core_heat_W": null,
+  "total_transformer_heat_W": null,
+  "endturn_copper_not_mapped_W": 0.02078821173834815,
+  "interface_version": "thermal-active-copper-v2",
+  "copper_revision": "cu-rect-v1-constant-rho",
+  "input_sha256": {
+    "S005.json": "1ba44b99324b7bfa4aa3c658036c34808b54d1bbcfbd9f20a3549f383cc59170",
+    "thermal_test_conditions.json": "12d577bd0ea02df0ca740a9bd6bcfe8413d13c3fed93295c8b107da6ac523a4f"
+  },
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  }
+}
