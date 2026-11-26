@@ -1,5 +1,7 @@
 # 数据目录
 
+> **2026-11-26 成员A当前损耗数据：** [member_a_em_release_20261126](member_a_em_release_20261126/README.md)提供五组设计—电磁—估计损耗、JSON接口及原三角网格NPZ。新字段`P_core_MODEL_ESTIMATE_W`为总铁损，不能套用下文旧CSV的“磁滞项＋涡流项”定义。旧正式铜源和`valid=0`未覆盖，无温度训练标签。以下为历史数据说明。
+
 > **2026-11-26 新增归档：** [member_a_handoff_review_20261126](member_a_handoff_review_20261126/)保存远端/B结果核查、机器交接及五组当前输入新场值；[EI参考后续计算](reference_cases/ei230va_followup_assumed_v2/)保存8个预定DC/AC假设工况及原始场值。物理验证未通过，正式原设计标签仍0/5。
 
 > **DC16三维计算归档：** [ei230va_dc16_3d_assumed_v1](reference_cases/ei230va_dc16_3d_assumed_v1/)包含冻结几何、两张结果图、CSV/JSON核验及五次完成运行的原始NPZ场值。候选点不是已定位传感器；`NOT_VALIDATED`结果不能加入正式训练。原文实验与作者仿真仍在相邻参考目录分别保存。
