@@ -1,0 +1,109 @@
+{
+  "revision": "EI230VA_FOLLOWUP_ASSUMED_V2",
+  "frozen_before_solving": "2026-11-26",
+  "status": "PREDECLARED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+  "source_doi": "10.3390/en16124581",
+  "base_geometry_contract_sha256": "0d961ffdc75154ef6f9994f258560aea4dde05b9a476833e18e15a69525fea1d",
+  "shared": {
+    "ambient_C": 20,
+    "h_solid_W_m2K": 10,
+    "k_air_W_mK": 0.026,
+    "k_core_xyz_W_mK": [
+      44.5,
+      2.5,
+      44.5
+    ],
+    "k_coil_W_mK": 4,
+    "k_spool_W_mK": 0.06,
+    "interface_model": "perfect_thermal_contact",
+    "fixed_candidate_coordinates": "same five candidate coordinates as v1; none is a confirmed sensor",
+    "external_delta2_mm": 3.5,
+    "temperature_feedback": false,
+    "source_normalization": "prescribed full-device coil/core power divided by actual corresponding FE volume, each mesh",
+    "AC_core_source_distribution": "uniform over core; project assumption, not measured local loss",
+    "end_shape_parameter": "scale only outer Y coil/flange offset 15.9 mm; X gap geometry and inner spool contour unchanged",
+    "gap_end_variant": "Robin h=10 to ambient on exposed gap-air cap; sensitivity only, not an internal-flow solution"
+  },
+  "not_claimed": [
+    "exact_thermocouple_mapping",
+    "finite_contact_resistance_identified",
+    "experimental_reproduction_passed",
+    "formal_S001_S005_training_labels",
+    "AC_electromagnetic_loss_solution"
+  ],
+  "runs": [
+    {
+      "id": "dc16_baseline_check",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    {
+      "id": "dc16_gap_cap_h10",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 10.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    {
+      "id": "dc16_end_y_0p8",
+      "delta1_mm": 0.6,
+      "end_y_scale": 0.8,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    {
+      "id": "dc16_end_y_1p2",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.2,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    {
+      "id": "ac23_d1_0p6_medium",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 2.0
+    },
+    {
+      "id": "ac23_d1_0p6_fine",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 1.25
+    },
+    {
+      "id": "ac23_d1_0p2_medium",
+      "delta1_mm": 0.2,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 2.0
+    },
+    {
+      "id": "ac23_d1_0p2_fine",
+      "delta1_mm": 0.2,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 1.25
+    }
+  ],
+  "comparison_policy": "Report all declared variants; never choose geometry/probe by closest experimental value. End +/-20% and gap-cap Robin are project-selected stress tests, not measured uncertainty bounds. Changing delta1 keeps outer X coil edge fixed, hence changes inferred radial coil thickness and source volume; comparison is a rebuilt geometry variant, not an isolated gap resistance perturbation."
+}

@@ -1,0 +1,914 @@
+[
+  {
+    "case": {
+      "id": "dc16_baseline_check",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 56361,
+    "tetrahedra": 300521,
+    "P_generated_full_W": 15.999999999999998,
+    "P_coil_integrated_full_W": 15.999999999999998,
+    "P_core_integrated_full_W": 0.0,
+    "Q_out_solid_full_W": 16.000000000016296,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 16.000000000016296,
+    "energy_balance_error_percent": 1.0186296250935813e-10,
+    "relative_linear_residual_inf": 2.364522466628985e-11,
+    "q_coil_W_m3": 92508.14243752907,
+    "q_core_W_m3": 0.0,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 55.525620585372344,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 53.09151905304167,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 27.364548698633673,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 26.514714232982243,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 28.238423926073608,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 27.936059775787385,
+        "max_nodal_rise_K": 30.739361624669435
+      },
+      "coil": {
+        "volume_full_m3": 0.00017295774813341248,
+        "mean_rise_K": 53.3832885776964,
+        "max_nodal_rise_K": 55.572311240380834
+      },
+      "spool": {
+        "volume_full_m3": 2.9098653567626517e-05,
+        "mean_rise_K": 43.44124677556197,
+        "max_nodal_rise_K": 54.97036534175065
+      },
+      "air_gap": {
+        "volume_full_m3": 1.9680000000000008e-05,
+        "mean_rise_K": 39.2959636958828,
+        "max_nodal_rise_K": 55.46257905664077
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 3.878268442000035,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false,
+    "reused_mesh_path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/field.npz",
+    "reused_mesh_file_sha256": "746dd874eb8978553c230b95374056edac663175779222a1e6a0619999720062"
+  },
+  {
+    "case": {
+      "id": "dc16_gap_cap_h10",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 10.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 56361,
+    "tetrahedra": 300521,
+    "P_generated_full_W": 15.999999999999998,
+    "P_coil_integrated_full_W": 15.999999999999998,
+    "P_core_integrated_full_W": 0.0,
+    "Q_out_solid_full_W": 15.740455462199051,
+    "Q_out_gap_cap_full_W": 0.25954453781576353,
+    "Q_out_full_W": 16.000000000014815,
+    "energy_balance_error_percent": 9.260370248398432e-11,
+    "relative_linear_residual_inf": 2.2570441726913038e-11,
+    "q_coil_W_m3": 92508.14243752907,
+    "q_core_W_m3": 0.0,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 54.80628907771468,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 52.4794193077112,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 26.84294975700243,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 25.958165256307822,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 27.72082672459603,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 27.40947784120409,
+        "max_nodal_rise_K": 30.204573720854153
+      },
+      "coil": {
+        "volume_full_m3": 0.00017295774813341248,
+        "mean_rise_K": 52.71029140168716,
+        "max_nodal_rise_K": 54.85171554164439
+      },
+      "spool": {
+        "volume_full_m3": 2.9098653567626517e-05,
+        "mean_rise_K": 42.84228841520616,
+        "max_nodal_rise_K": 54.256540522108125
+      },
+      "air_gap": {
+        "volume_full_m3": 1.9680000000000008e-05,
+        "mean_rise_K": 38.2814659514031,
+        "max_nodal_rise_K": 54.7420887481539
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 3.6420682570000054,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false,
+    "reused_mesh_path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/field.npz",
+    "reused_mesh_file_sha256": "746dd874eb8978553c230b95374056edac663175779222a1e6a0619999720062"
+  },
+  {
+    "case": {
+      "id": "dc16_end_y_0p8",
+      "delta1_mm": 0.6,
+      "end_y_scale": 0.8,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 55086,
+    "tetrahedra": 293676,
+    "P_generated_full_W": 16.0,
+    "P_coil_integrated_full_W": 16.0,
+    "P_core_integrated_full_W": 0.0,
+    "Q_out_solid_full_W": 16.00000000001843,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 16.00000000001843,
+    "energy_balance_error_percent": 1.1519674103510624e-10,
+    "relative_linear_residual_inf": 3.949138840133845e-11,
+    "q_coil_W_m3": 107157.31107680377,
+    "q_core_W_m3": 0.0,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 58.680439908791435,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 54.336047430043855,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 28.577212295668105,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 27.685484820473757,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 29.460822980443563,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 29.163868199273573,
+        "max_nodal_rise_K": 32.0422312876155
+      },
+      "coil": {
+        "volume_full_m3": 0.00014931319047873628,
+        "mean_rise_K": 55.78503512133912,
+        "max_nodal_rise_K": 58.73096780389393
+      },
+      "spool": {
+        "volume_full_m3": 2.7589397225994403e-05,
+        "mean_rise_K": 45.1712767808736,
+        "max_nodal_rise_K": 58.08424606083528
+      },
+      "air_gap": {
+        "volume_full_m3": 1.9680000000000015e-05,
+        "mean_rise_K": 41.26762535331081,
+        "max_nodal_rise_K": 58.616087326423894
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 30.369039388000033,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false
+  },
+  {
+    "case": {
+      "id": "dc16_end_y_1p2",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.2,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 16.0,
+      "P_core_full_W": 0.0,
+      "mesh_mm": 1.25
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 57607,
+    "tetrahedra": 307030,
+    "P_generated_full_W": 15.999999999999996,
+    "P_coil_integrated_full_W": 15.999999999999996,
+    "P_core_integrated_full_W": 0.0,
+    "Q_out_solid_full_W": 16.00000000001317,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 16.00000000001317,
+    "energy_balance_error_percent": 8.233413950620162e-11,
+    "relative_linear_residual_inf": 3.9682923278206644e-11,
+    "q_coil_W_m3": 81382.56737528756,
+    "q_core_W_m3": 0.0,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 52.79123396912834,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 51.54776930497859,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 26.231027616247612,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 25.41967650672358,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 27.08706241984073,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 26.784902192770765,
+        "max_nodal_rise_K": 29.505791365972403
+      },
+      "coil": {
+        "volume_full_m3": 0.0001966023009106803,
+        "mean_rise_K": 51.251369163359364,
+        "max_nodal_rise_K": 52.836890658263364
+      },
+      "spool": {
+        "volume_full_m3": 3.060789652640261e-05,
+        "mean_rise_K": 41.831467016390064,
+        "max_nodal_rise_K": 52.27138352036286
+      },
+      "air_gap": {
+        "volume_full_m3": 1.968000000000001e-05,
+        "mean_rise_K": 37.52616867552233,
+        "max_nodal_rise_K": 52.732634956032726
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 30.692469619000008,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false
+  },
+  {
+    "case": {
+      "id": "ac23_d1_0p6_medium",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 2.0
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 17516,
+    "tetrahedra": 89193,
+    "P_generated_full_W": 23.000000000000004,
+    "P_coil_integrated_full_W": 8.7,
+    "P_core_integrated_full_W": 14.300000000000002,
+    "Q_out_solid_full_W": 23.000000000005873,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 23.000000000005873,
+    "energy_balance_error_percent": 2.55177521625149e-11,
+    "relative_linear_residual_inf": 2.7739793345103347e-11,
+    "q_coil_W_m3": 50304.30634413766,
+    "q_core_W_m3": 37239.58333333334,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 56.360526883421365,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 53.254501239988215,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 49.73033095644167,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 47.98082133570637,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 49.17138494084743,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.00038399999999999996,
+        "mean_rise_K": 49.77222462531984,
+        "max_nodal_rise_K": 50.93646878204206
+      },
+      "coil": {
+        "volume_full_m3": 0.00017294742005748533,
+        "mean_rise_K": 53.98081762106351,
+        "max_nodal_rise_K": 56.3678961733372
+      },
+      "spool": {
+        "volume_full_m3": 2.905563978031698e-05,
+        "mean_rise_K": 50.99390261615998,
+        "max_nodal_rise_K": 56.25287067429915
+      },
+      "air_gap": {
+        "volume_full_m3": 1.968000000000001e-05,
+        "mean_rise_K": 52.16862615036238,
+        "max_nodal_rise_K": 56.33968737914231
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 0.9540386630000057,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false,
+    "reused_mesh_path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_2p0/field.npz",
+    "reused_mesh_file_sha256": "dad7ad8ec5c797cb04fb8bad1da0d7700625185ba8b2003491bacb388cc57fce"
+  },
+  {
+    "case": {
+      "id": "ac23_d1_0p6_fine",
+      "delta1_mm": 0.6,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 1.25
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 56361,
+    "tetrahedra": 300521,
+    "P_generated_full_W": 22.999999999999996,
+    "P_coil_integrated_full_W": 8.7,
+    "P_core_integrated_full_W": 14.299999999999999,
+    "Q_out_solid_full_W": 23.000000000016577,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 23.000000000016577,
+    "energy_balance_error_percent": 7.208919451722583e-11,
+    "relative_linear_residual_inf": 4.7259937034693295e-11,
+    "q_coil_W_m3": 50301.30245040643,
+    "q_core_W_m3": 37239.583333333336,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 56.3815512270146,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 53.26180421224692,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 49.72864702697974,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 47.978685776684635,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 49.16794400036548,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 49.78721812401831,
+        "max_nodal_rise_K": 50.94890254608458
+      },
+      "coil": {
+        "volume_full_m3": 0.00017295774813341248,
+        "mean_rise_K": 53.995016588713156,
+        "max_nodal_rise_K": 56.38811814933623
+      },
+      "spool": {
+        "volume_full_m3": 2.9098653567626517e-05,
+        "mean_rise_K": 51.00067162635527,
+        "max_nodal_rise_K": 56.27258779220352
+      },
+      "air_gap": {
+        "volume_full_m3": 1.9680000000000008e-05,
+        "mean_rise_K": 52.171260150269,
+        "max_nodal_rise_K": 56.35898933295741
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 3.7840301379999346,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false,
+    "reused_mesh_path": "data/reference_cases/ei230va_dc16_3d_assumed_v1/raw_runs/mesh_1p25_amg/field.npz",
+    "reused_mesh_file_sha256": "746dd874eb8978553c230b95374056edac663175779222a1e6a0619999720062"
+  },
+  {
+    "case": {
+      "id": "ac23_d1_0p2_medium",
+      "delta1_mm": 0.2,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 2.0
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 17368,
+    "tetrahedra": 88480,
+    "P_generated_full_W": 23.0,
+    "P_coil_integrated_full_W": 8.7,
+    "P_core_integrated_full_W": 14.299999999999999,
+    "Q_out_solid_full_W": 23.000000000007006,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 23.000000000007006,
+    "energy_balance_error_percent": 3.046065815041125e-11,
+    "relative_linear_residual_inf": 2.906032828513207e-11,
+    "q_coil_W_m3": 49751.54938466247,
+    "q_core_W_m3": 37239.583333333336,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 56.014798771007364,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 53.04946359038221,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 49.822453166990506,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 48.067289347954414,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 49.264567548490085,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 49.874073187029445,
+        "max_nodal_rise_K": 51.065152858745215
+      },
+      "coil": {
+        "volume_full_m3": 0.00017486892584459002,
+        "mean_rise_K": 53.741961594582854,
+        "max_nodal_rise_K": 56.02834408759985
+      },
+      "spool": {
+        "volume_full_m3": 2.9054133993212288e-05,
+        "mean_rise_K": 50.718868319660295,
+        "max_nodal_rise_K": 55.86532509912189
+      },
+      "air_gap": {
+        "volume_full_m3": 1.7760000000000006e-05,
+        "mean_rise_K": 52.12077365284146,
+        "max_nodal_rise_K": 56.00732007008428
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 8.036294775999977,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false
+  },
+  {
+    "case": {
+      "id": "ac23_d1_0p2_fine",
+      "delta1_mm": 0.2,
+      "end_y_scale": 1.0,
+      "gap_end_h_W_m2K": 0.0,
+      "P_coil_full_W": 8.7,
+      "P_core_full_W": 14.3,
+      "mesh_mm": 1.25
+    },
+    "status": "COMPUTED_ASSUMPTION_SENSITIVITY_NOT_EXPERIMENTAL_VALIDATION",
+    "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+    "solver_sha256": "9f3c1b29da66d3013ee21d86ee9785d30343e3d1522fe4bdb574ea7437d694f2",
+    "base_solver_sha256": "7eda0146fd56c4fd5fa27cb4e56e0ef152622d7b65339d579800a09076b40b3c",
+    "nodes": 52062,
+    "tetrahedra": 274760,
+    "P_generated_full_W": 23.0,
+    "P_coil_integrated_full_W": 8.7,
+    "P_core_integrated_full_W": 14.3,
+    "Q_out_solid_full_W": 23.000000000017252,
+    "Q_out_gap_cap_full_W": 0.0,
+    "Q_out_full_W": 23.000000000017252,
+    "energy_balance_error_percent": 7.500859836632709e-11,
+    "relative_linear_residual_inf": 5.0080377132018996e-11,
+    "q_coil_W_m3": 49747.336732652046,
+    "q_core_W_m3": 37239.583333333336,
+    "candidate_probes": [
+      {
+        "id": "coil_window_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          29.45,
+          0,
+          0
+        ],
+        "rise_K": 56.03858277374473,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "coil_endturn_mid_proxy",
+        "material": "coil",
+        "xyz_mm": [
+          0,
+          28.85,
+          0
+        ],
+        "rise_K": 53.06191683981505,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_outer_x_proxy",
+        "material": "core",
+        "xyz_mm": [
+          60,
+          0,
+          0
+        ],
+        "rise_K": 49.81981011730706,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_limb_proxy",
+        "material": "core",
+        "xyz_mm": [
+          50,
+          20,
+          0
+        ],
+        "rise_K": 48.065280856095846,
+        "confirmed_thermocouple": false
+      },
+      {
+        "id": "core_front_yoke_proxy",
+        "material": "core",
+        "xyz_mm": [
+          0,
+          20,
+          40
+        ],
+        "rise_K": 49.262326623137255,
+        "confirmed_thermocouple": false
+      }
+    ],
+    "material_statistics": {
+      "core": {
+        "volume_full_m3": 0.000384,
+        "mean_rise_K": 49.88594051310775,
+        "max_nodal_rise_K": 51.07548643932847
+      },
+      "coil": {
+        "volume_full_m3": 0.00017488373391232596,
+        "mean_rise_K": 53.760252522252046,
+        "max_nodal_rise_K": 56.05232773078758
+      },
+      "spool": {
+        "volume_full_m3": 2.9092667788713024e-05,
+        "mean_rise_K": 50.72587824004767,
+        "max_nodal_rise_K": 55.88774989119464
+      },
+      "air_gap": {
+        "volume_full_m3": 1.7760000000000006e-05,
+        "mean_rise_K": 52.11961077884354,
+        "max_nodal_rise_K": 56.029553723264335
+      }
+    },
+    "gap_cap_area_full_m2": 0.0008400000000000007,
+    "elapsed_seconds": 27.043265015999964,
+    "exact_sensor_coordinates_confirmed": false,
+    "independent_reproduction_validated": false,
+    "eligible_as_existing_project_training_labels": false,
+    "temperature_feedback": false,
+    "source_power_derived_from_EM": false
+  }
+]

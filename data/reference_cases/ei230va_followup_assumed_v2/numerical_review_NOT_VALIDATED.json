@@ -1,0 +1,73 @@
+{
+  "status": "ALL_PREDECLARED_VARIANTS_COMPUTED_NOT_EXPERIMENTAL_VALIDATION",
+  "plan_sha256": "dd66343de6bb1422d963f45892347319ad40fc7f843f92938b91dd737ca18c71",
+  "completed_runs": 8,
+  "max_energy_balance_error_percent": 1.1519674103510624e-10,
+  "DC_candidate_sensitivity": [
+    {
+      "case_id": "dc16_gap_cap_h10",
+      "candidate_change_K": {
+        "coil_window_mid_proxy": -0.7193315076576638,
+        "coil_endturn_mid_proxy": -0.6120997453304753,
+        "core_outer_x_proxy": -0.5215989416312432,
+        "core_front_limb_proxy": -0.5565489766744207,
+        "core_front_yoke_proxy": -0.517597201477578
+      },
+      "max_candidate_absolute_change_K": 0.7193315076576638
+    },
+    {
+      "case_id": "dc16_end_y_0p8",
+      "candidate_change_K": {
+        "coil_window_mid_proxy": 3.1548193234190904,
+        "coil_endturn_mid_proxy": 1.244528377002183,
+        "core_outer_x_proxy": 1.2126635970344317,
+        "core_front_limb_proxy": 1.1707705874915142,
+        "core_front_yoke_proxy": 1.222399054369955
+      },
+      "max_candidate_absolute_change_K": 3.1548193234190904
+    },
+    {
+      "case_id": "dc16_end_y_1p2",
+      "candidate_change_K": {
+        "coil_window_mid_proxy": -2.7343866162440023,
+        "coil_endturn_mid_proxy": -1.5437497480630853,
+        "core_outer_x_proxy": -1.1335210823860606,
+        "core_front_limb_proxy": -1.0950377262586635,
+        "core_front_yoke_proxy": -1.1513615062328775
+      },
+      "max_candidate_absolute_change_K": 2.7343866162440023
+    }
+  ],
+  "AC_mesh_comparisons": [
+    {
+      "delta1_mm": 0.6,
+      "per_candidate_change_K": {
+        "coil_window_mid_proxy": 0.021024343593232686,
+        "coil_endturn_mid_proxy": 0.007302972258706575,
+        "core_outer_x_proxy": -0.0016839294619259704,
+        "core_front_limb_proxy": -0.0021355590217382314,
+        "core_front_yoke_proxy": -0.0034409404819513156
+      },
+      "max_candidate_absolute_change_K": 0.021024343593232686
+    },
+    {
+      "delta1_mm": 0.2,
+      "per_candidate_change_K": {
+        "coil_window_mid_proxy": 0.02378400273736503,
+        "coil_endturn_mid_proxy": 0.012453249432837765,
+        "core_outer_x_proxy": -0.0026430496834493056,
+        "core_front_limb_proxy": -0.0020084918585681066,
+        "core_front_yoke_proxy": -0.0022409253528294926
+      },
+      "max_candidate_absolute_change_K": 0.02378400273736503
+    }
+  ],
+  "physical_validation_passed": false,
+  "exact_sensor_coordinates_confirmed": false,
+  "contact_resistance_identified": false,
+  "uncertainty_bounds_established": false,
+  "original_project_training_eligible_count": 0,
+  "note": "DC endpoint/air-cap and AC gap variants are assumptions. Fixed candidate points remain hypotheses. Mesh checks are not experimental validation.",
+  "v1_baseline_identical_mesh": true,
+  "v1_baseline_max_nodal_difference_K": 1.1688428003253648e-12
+}
