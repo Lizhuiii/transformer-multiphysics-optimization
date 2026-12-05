@@ -1,0 +1,55 @@
+{
+  "case_id": "S005",
+  "model_revision": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "course_model_version": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "data_origin": "DECLARED_COURSE_MODEL_ESTIMATE",
+  "conditions": {
+    "scenario": "assumed_conditions_software_test",
+    "ambient_C": 20.0,
+    "k_core_W_mK": 20.0,
+    "k_winding_W_mK": 2.0,
+    "k_window_W_mK": 0.026,
+    "h_outer_W_m2K": 20.0,
+    "convection_surfaces": "four_outer_sides_of_core_rectangle",
+    "front_back": "adiabatic",
+    "window_model": "stationary_conduction",
+    "thermal_contact": "perfect_temperature_and_flux_continuity",
+    "radiation_enabled": false,
+    "temperature_feedback_enabled": false,
+    "conditions_physically_validated": false
+  },
+  "source_accounting": {
+    "sample_id": "S005",
+    "source_case": "S005/mesh_fine",
+    "P_core_MODEL_ESTIMATE_W": 103.86512579183382,
+    "P_cu_full_W": 0.02980044226075342,
+    "P_cu_active_W": 0.009012230522405266,
+    "P_cu_end_unmapped_W": 0.02078821173834815,
+    "P_total_MODEL_ESTIMATE_W": 103.89492623409457,
+    "P_mapped_2D_MODEL_ESTIMATE_W": 103.87413802235622,
+    "data_origin": "DECLARED_COURSE_MODEL_ESTIMATE",
+    "complete_thermal_source_available": false,
+    "thermal_solved": false
+  },
+  "endturn_treatment": {
+    "scheme": "excluded_from_2d_cross_section_tracked_separately",
+    "P_cu_end_unmapped_W": 0.02078821173834815,
+    "note": "End-turn copper loss is outside the 2D planar active cross-section and excluded from the nominal 2D solve; upper-bound sensitivity recorded in endturn_sensitivity.csv."
+  },
+  "thermal_solved": true,
+  "usable_for_physical_temperature_prediction": false,
+  "physical_validation_passed": false,
+  "complete_training_label_available": false,
+  "input_sha256": {
+    "S005_MODEL_ESTIMATE.json": "aceece4280ab5a0e19204f8039f240806b3bd9261f267f2df41a45709f389a91",
+    "S005_core_MODEL_ESTIMATE.npz": "d16c0714d47d824e6a6016b985bd4795f273dca594306ebc507fbabca5a5a7fd",
+    "S005.json": "1ba44b99324b7bfa4aa3c658036c34808b54d1bbcfbd9f20a3549f383cc59170",
+    "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff"
+  },
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}
