@@ -35,7 +35,7 @@ def inside(x, y, box):
 def aligned_axis(edges, max_step):
     edges = np.unique(edges)
     segments = [
-        np.linspace(a, b, max(1, int(np.ceil((b - a) / max_step))) + 1)[:-1]
+        np.linspace(a, b, max(1, int(np.ceil((b - a) / max_step - 1e-12))) + 1)[:-1]
         for a, b in zip(edges, edges[1:])
     ]
     return np.concatenate([*segments, edges[-1:]])
@@ -205,7 +205,7 @@ def load_active(path):
         "heat_source": {
             "P_cu_formula_W": source["mapped_active_copper_W"],
             "core_volume_m3": depth * (area(geometry["core"]) - area(geometry["left_window"])
-                                      - area(geometry["right_window"])),
+- area(geometry["right_window"])),
             "complete_transformer_heat_available": False,
         },
     }
@@ -279,7 +279,7 @@ def run_case(input_file, conditions_file, output_dir):
     return dict(sample=original["sample_id"], h=conditions["h_outer_W_m2K"],
                 endturn_W=original["source"]["endturn_copper_not_mapped_W"],
                 medium_fine_max_rise_delta_pct=100 * abs(summaries[1]["max_rise_K"]
-                    - summaries[2]["max_rise_K"]) / summaries[2]["max_rise_K"],
+- summaries[2]["max_rise_K"]) / summaries[2]["max_rise_K"],
                 **summaries[-1])
 
 
