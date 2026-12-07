@@ -1,5 +1,7 @@
 # 数据目录
 
+> **2026-12-07 当前课程标签入口：** [course_model_oneway_v1](course_model_oneway_v1/README.md)保存冻结条件、5组基准标签、120候选预检及6组开发试跑。目标为模型总损耗/二维截面温升；课程准入与训练池、物理验证分开。旧输入和valid=0不覆盖，新CSV不得直接套用下面历史字段筛选。
+
 > **2026-11-26 成员A当前损耗数据：** [member_a_em_release_20261126](member_a_em_release_20261126/README.md)提供五组设计—电磁—估计损耗、JSON接口及原三角网格NPZ。新字段`P_core_MODEL_ESTIMATE_W`为总铁损，不能套用下文旧CSV的“磁滞项＋涡流项”定义。旧正式铜源和`valid=0`未覆盖，无温度训练标签。以下为历史数据说明。
 
 > **2026-11-26 新增归档：** [member_a_handoff_review_20261126](member_a_handoff_review_20261126/)保存远端/B结果核查、机器交接及五组当前输入新场值；[EI参考后续计算](reference_cases/ei230va_followup_assumed_v2/)保存8个预定DC/AC假设工况及原始场值。物理验证未通过，正式原设计标签仍0/5。
