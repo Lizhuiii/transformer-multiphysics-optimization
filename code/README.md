@@ -1,5 +1,7 @@
 # 代码目录
 
+> **2026-12-07 单向模型数据准备：** `prepare_course_model_oneway.py`重建5组课程基准与候选预检；`check_course_model_oneway.py`核对版本、目标、标记、原场和边界散热；`test_course_model_oneway.py`检查8种关键准入行为。见[运行说明](../data/course_model_oneway_v1/README.md)。只整理核验，无新增场求解。C须另行适配新版字段和fine元数据，不能把旧valid改true绕过准入。
+
 > **2026-11-26 成员A电磁/损耗交付代码：** `complete_member_a_em.py`复核31个原场并导出逐单元铁损；`check_member_a_em_release.py`检查5组空间源和功率；`test_member_a_em_completion.py`含6项数值测试；`build_member_a_em_dataset.py`合并设计与损耗；`plot_member_a_em_release.py`生成第三章两图。[运行与依赖](../data/member_a_em_release_20261126/README.md)。现成数据检查不需要FEMM；重新导出需要原归档。以下为较早记录。
 
 > **2026-11-26 新增核查工具：** `check_dc16_handoff.py`只需标准库核对DC16交接；`review_member_b_active_release.py`用当前原输入复核B旧包；`run_ei230va_followup.py`与`analyze_ei230va_followup.py`计算/汇总预定DC与AC假设工况，另有针对性测试。见[总入口](../docs/成员A_进度核查交接与参考计算总入口_20261126.md)。原v1求解器与正式磁场/热源保持原状。
