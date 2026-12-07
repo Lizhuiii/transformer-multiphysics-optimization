@@ -1,0 +1,29 @@
+{
+  "review_date": "2026-12-07",
+  "prepared_designs": 6,
+  "prepared_mesh_jobs": 12,
+  "analytic_copper_designs": 6,
+  "new_EM_solves_performed": 0,
+  "new_thermal_solves_performed": 0,
+  "EM_sources_exported": 0,
+  "course_training_labels_generated": 0,
+  "actual_run_attempt_status": "BLOCKED_SOLVER_ENVIRONMENT",
+  "environment": {
+    "platform": "Linux",
+    "python": "3.12.16",
+    "windows_com_module_available": false,
+    "solver_connection_tested": false,
+    "run_prerequisites_available": false,
+    "limitation": "A successful COM dispatch and fresh output checks are still required; dependency detection is not a solved case"
+  },
+  "limitation": "Linux environment has no Windows FEMM COM; actual --run was blocked before any solve. Mocked constant-field unit tests are not physical result data.",
+  "next_action": "Run run_member_a_course_pilot.bat on the existing Windows FEMM computer; B receives sources only after recorded fields and medium/fine checks pass.",
+  "test_summary": {
+    "new_batch_tests": 14,
+    "copper_regression": 6,
+    "core_loss_regression": 6,
+    "course_admission": 8,
+    "total": 34,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "reviewed_main_commit": "77e7806c0177c87c39fca0cc6b9d3ef11d3d7a25",
+  "status": "B_THERMAL_NUMERICAL_PROTOCOL_REVIEW_REQUIRED",
+  "frozen_solver_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d",
+  "observed_current_solver_sha256": "4d4af28fd266190d307e114115e3a62593531cc27fbe475bb0b456df95b8b43d",
+  "change": "aligned_axis now subtracts 1e-12 before ceil; frozen V1 used no epsilon",
+  "existing_baselines_changed": false,
+  "current_solver_equivalence_demonstrated": false,
+  "A_EM_batch_depends_on_B_solver": false,
+  "baseline_checker_rejects_current_source_as_expected": true,
+  "required_B_action": "Keep an explicit frozen implementation or publish a new numerical-protocol identifier with comparisons; do not mix new runs into frozen V1 without review",
+  "other_observed_updates": [
+    "C surrogate/optimization code and chapter 6/7 sources now exist; no trained real-data result was verified here",
+    "B_chapters_4_5_v3.docx now exists; content not reviewed in this A-only work"
+  ]
+}

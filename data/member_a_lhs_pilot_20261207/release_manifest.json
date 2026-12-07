@@ -1,0 +1,137 @@
+{
+  "release_date": "2026-12-07",
+  "owner": "江玉婷 / A",
+  "batch_revision": "member-a-lhs-em-batch-v1",
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "reviewed_base_main_commit": "77e7806c0177c87c39fca0cc6b9d3ef11d3d7a25",
+  "new_EM_solves_performed": 0,
+  "new_thermal_solves_performed": 0,
+  "new_training_labels": 0,
+  "analytic_copper_designs": 6,
+  "prepared_mesh_jobs": 12,
+  "tests_passed": 34,
+  "current_B_numerical_version_review_required": true,
+  "hash_scope": "All payload files except this manifest itself",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 11952,
+      "sha256": "9f11bf1c80442c7a074b8c878f58719be62ff623681dcd6e6af07461ccf3ac8b"
+    },
+    {
+      "path": "run_member_a_course_pilot.bat",
+      "bytes": 1356,
+      "sha256": "fe620e3dbbc9b4790e2cad887ad7518aa48455796d816b34c0a74695b0fad1cc"
+    },
+    {
+      "path": "code/README.md",
+      "bytes": 15577,
+      "sha256": "a7a54e57535b1944467503c3bf4ac2d72211796e6e5be276b36c194f26c0cad4"
+    },
+    {
+      "path": "code/run_member_a_course_batch.py",
+      "bytes": 24443,
+      "sha256": "ae35987b790510f5561441e6b8eaf283b9daf54a8d66167db124889b86eb74c4"
+    },
+    {
+      "path": "code/test_member_a_course_batch.py",
+      "bytes": 10482,
+      "sha256": "2a229f5494e7102b870fc19136039f66678f8ef2a3a1d06bbcee3efcefdd7b75"
+    },
+    {
+      "path": "code/postprocess_copper_v2.py",
+      "bytes": 9119,
+      "sha256": "172d08054fd6b75cb67479d1778ede8d6a4a922660cccbbd493472b5d75dcc49"
+    },
+    {
+      "path": "code/build_core_loss_extension_candidate.py",
+      "bytes": 9667,
+      "sha256": "059028ade909bb558bb33f938541f62feed46bce12e58c6f3afd580b11d6d39c"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 3053,
+      "sha256": "9f8d932b5726750601276b672f8ecede4baa644dab7818483f5e862f635ceda9"
+    },
+    {
+      "path": "docs/课程模型_分工执行清单_20261207.md",
+      "bytes": 3938,
+      "sha256": "6e0c3b6ec51ac31ba197e1781a96be7458d1d98d853b1b2252883ecf02682798"
+    },
+    {
+      "path": "docs/成员A_六组电磁试跑准备与运行_20261207.md",
+      "bytes": 4822,
+      "sha256": "2cf2f00993b27e0158f86e4fa120560b6ee876a41517916c455c4c82cbd3074e"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 8911,
+      "sha256": "24c73860d005284b12697e885ffca86dd4a7673b9d99795f8d4d6120f1854ef1"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/README.md",
+      "bytes": 4443,
+      "sha256": "64474057c157489ff7d7e0d282a112a297f17dcc65b9de6ab32b2fc44860ebdb"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper/LHS009.json",
+      "bytes": 4719,
+      "sha256": "156f00de852ad1b13f651d7b5c610757543574d2236c8394381dd66585204eaa"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper/LHS082.json",
+      "bytes": 4707,
+      "sha256": "09228326bd12fb1491bbcd0aa3f57b09717b0f9347ef6cadd12a60cdd3f1d130"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper/LHS083.json",
+      "bytes": 4720,
+      "sha256": "e90331069b39796197c29279397013b83cd4b08a037226bf669595ebf18ee062"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper/LHS086.json",
+      "bytes": 4713,
+      "sha256": "ef50e597d37d11900480694deb98aec33da96b49cec3972caa19738436ae29ed"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper/LHS095.json",
+      "bytes": 4709,
+      "sha256": "61cd2c035f36dd5c2f412ee2121cadb77f8a79896600f52cb94fdd4d5ed593c0"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper/LHS114.json",
+      "bytes": 4703,
+      "sha256": "2fb5bdfcaddd4a196e9ae418ee2bb75b00188b1533d0c58129f0b54a5e327dbb"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/copper_analytic.csv",
+      "bytes": 886,
+      "sha256": "7b83b2e47c14604e24efbe69a8981db9707e2ab0804624444fb86e03996e4188"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/environment_review.json",
+      "bytes": 1160,
+      "sha256": "00b409b072de23a3b806d4843a821526138ee9cebefe559f6d7397a4cc6f38a7"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/preparation_manifest.json",
+      "bytes": 7915,
+      "sha256": "d1b2311f3b6c54300064828d67c6b87db7da78793933bd5a5a0b61c17efc95de"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/prepared_jobs.csv",
+      "bytes": 2164,
+      "sha256": "ee0f8bd74b56db5f5500918140c090e8324016ca6a734b807dba48f67e10bdcb"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/selected_inputs.csv",
+      "bytes": 1215,
+      "sha256": "94594956d9938339af29c180fdb6642081967380e0ff42f44c87a35350cec43e"
+    },
+    {
+      "path": "data/member_a_lhs_pilot_20261207/solver_version_review.json",
+      "bytes": 1030,
+      "sha256": "b3e9f1910c162da7ad615812d37f43b26fe5824d5130ac4290f08c8838456fae"
+    }
+  ]
+}
