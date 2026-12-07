@@ -14,8 +14,6 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from run_member_a_air_check import all_case_hashes, ellipse_axes
-from analyze_designs_50 import parse_phasor
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT/'data/literature_candidates/zhang2011_m19g24_50hz/digitized_candidate.csv'
@@ -61,6 +59,8 @@ def extend(name, models, B, source_B, source_p):
 
 
 def main():
+    from run_member_a_air_check import all_case_hashes, ellipse_axes
+    from analyze_designs_50 import parse_phasor
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir',type=Path)
     args = parser.parse_args()

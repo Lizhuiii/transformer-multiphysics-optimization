@@ -1,3 +1,5 @@
+> **A的LHS试跑入口（2026-12-07）：** `run_member_a_course_batch.py --prepare-only`准备任务，`--run`在Windows FEMM实际运行，`--collect-only --run-dir ...`核验已有记录。根目录`run_member_a_course_pilot.bat`是一键入口。14项新批处理测试及20项相关回归测试通过；尚未产生新电磁场。见[操作说明](../docs/成员A_六组电磁试跑准备与运行_20261207.md)。
+
 # 代码目录
 
 > **2026-12-07 单向模型数据准备：** `prepare_course_model_oneway.py`重建5组课程基准与候选预检；`check_course_model_oneway.py`核对版本、目标、标记、原场和边界散热；`test_course_model_oneway.py`检查8种关键准入行为。见[运行说明](../data/course_model_oneway_v1/README.md)。只整理核验，无新增场求解。C须另行适配新版字段和fine元数据，不能把旧valid改true绕过准入。

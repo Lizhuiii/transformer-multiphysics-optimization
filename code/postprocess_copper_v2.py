@@ -1,12 +1,12 @@
 """Versioned rectangular winding loss model, leaving historical FEMM files intact."""
 from pathlib import Path
 import csv, hashlib, json, math
-from run_member_a_mesh_designs import ROOT, load_baseline
 from run_batch import read_csv
 from build_femm_model import build_geometry
 from em_model import TransformerDesign
 
 REVISION='cu-rect-v1-constant-rho'
+ROOT=Path(__file__).resolve().parents[1]
 
 
 def validate_model(model):
@@ -99,6 +99,7 @@ def process(sample,config,model,medium):
 
 
 def main():
+    from run_member_a_mesh_designs import load_baseline
     config,samples,medium,_=load_baseline()
     model_path=ROOT/'data/winding_model_rect_v1.json';model=json.loads(model_path.read_text())
     validate_model(model)
