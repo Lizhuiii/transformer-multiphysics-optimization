@@ -1,0 +1,176 @@
+{
+  "interface_version": "thermal-active-copper-v2",
+  "sample_id": "LHS086",
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "copper_revision": "cu-rect-v1-constant-rho",
+  "geometry": {
+    "air": [
+      -0.45802945545895407,
+      -0.3569608274222334,
+      0.45802945545895407,
+      0.3569608274222334
+    ],
+    "core": [
+      -0.3316765022288978,
+      -0.2306078741921771,
+      0.3316765022288978,
+      0.2306078741921771
+    ],
+    "left_window": [
+      -0.23691178730635556,
+      -0.1358431592696349,
+      -0.07897059576878518,
+      0.1358431592696349
+    ],
+    "right_window": [
+      0.07897059576878518,
+      -0.1358431592696349,
+      0.23691178730635556,
+      0.1358431592696349
+    ],
+    "winding_regions": {
+      "primary_left": [
+        -0.1438294247223105,
+        -0.12584315926963488,
+        -0.08897059576878517,
+        0.12584315926963488
+      ],
+      "secondary_left": [
+        -0.20268825367583582,
+        -0.12584315926963488,
+        -0.1478294247223105,
+        0.12584315926963488
+      ],
+      "primary_right": [
+        0.08897059576878517,
+        -0.12584315926963488,
+        0.1438294247223105,
+        0.12584315926963488
+      ],
+      "secondary_right": [
+        0.1478294247223105,
+        -0.12584315926963488,
+        0.20268825367583582,
+        0.12584315926963488
+      ]
+    },
+    "labels": {
+      "air_outside": [
+        0.0,
+        0.2937843508072052
+      ],
+      "core": [
+        0.0,
+        0.18322551673090598
+      ],
+      "window_air_left": [
+        -0.08397059576878518,
+        0.0
+      ],
+      "window_air_right": [
+        0.08397059576878518,
+        0.0
+      ],
+      "primary_left": [
+        -0.11640001024554783,
+        0.0
+      ],
+      "secondary_left": [
+        -0.17525883919907315,
+        0.0
+      ],
+      "primary_right": [
+        0.11640001024554783,
+        0.0
+      ],
+      "secondary_right": [
+        0.17525883919907315,
+        0.0
+      ]
+    },
+    "air_margin_m": 0.1263529532300563
+  },
+  "design": {
+    "sample_id": "LHS086",
+    "core_w": 0.15794119153757036,
+    "core_h": 0.4612157483843542,
+    "window_h": 0.2716863185392698,
+    "turns": 238,
+    "wire_r": 0.000576240558797703,
+    "h_conv": 21.590744310247022
+  },
+  "excitation": {
+    "frequency_Hz": 50,
+    "mmf_rms_Aturn": 50,
+    "primary_current_rms_A": 0.21008403361344538,
+    "secondary_current_rms_A": 0
+  },
+  "source": {
+    "full_winding_copper_W": 0.14813628150986294,
+    "mapped_active_copper_W": 0.041566668862970585,
+    "endturn_copper_not_mapped_W": 0.10656961264689235,
+    "core_heat_W": null,
+    "total_transformer_heat_W": null,
+    "regions": [
+      {
+        "region": "primary_left",
+        "x_min_m": -0.1438294247223105,
+        "y_min_m": -0.12584315926963488,
+        "x_max_m": -0.08897059576878517,
+        "y_max_m": 0.12584315926963488,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0016568660038425948,
+        "allocated_power_W": 0.020783334431485292,
+        "q_W_m3": 12.543762973761725
+      },
+      {
+        "region": "primary_right",
+        "x_min_m": 0.08897059576878517,
+        "y_min_m": -0.12584315926963488,
+        "x_max_m": 0.1438294247223105,
+        "y_max_m": 0.12584315926963488,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0016568660038425948,
+        "allocated_power_W": 0.020783334431485292,
+        "q_W_m3": 12.543762973761725
+      },
+      {
+        "region": "secondary_left",
+        "x_min_m": -0.20268825367583582,
+        "y_min_m": -0.12584315926963488,
+        "x_max_m": -0.1478294247223105,
+        "y_max_m": 0.12584315926963488,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0016568660038425943,
+        "allocated_power_W": 0.0,
+        "q_W_m3": 0.0
+      },
+      {
+        "region": "secondary_right",
+        "x_min_m": 0.1478294247223105,
+        "y_min_m": -0.12584315926963488,
+        "x_max_m": 0.20268825367583582,
+        "y_max_m": 0.12584315926963488,
+        "depth_m": 0.12,
+        "region_volume_m3": 0.0016568660038425943,
+        "allocated_power_W": 0.0,
+        "q_W_m3": 0.0
+      }
+    ],
+    "volume_basis": "homogenized_allocated_winding_blocks_not_bare_copper"
+  },
+  "primary_mean_turn_length_m": 0.8553176988892419,
+  "primary_resistance_ohm": 3.3564126119378703,
+  "validity": {
+    "analytic_copper_model_complete": true,
+    "em_solved": false,
+    "thermal_solved": false,
+    "physical_validation_passed": false,
+    "course_label_eligible": false,
+    "complete_training_label_available": false
+  },
+  "limitations": [
+    "Analytic copper estimate only; core loss is absent until FEMM fields are checked.",
+    "End-turn copper stays outside the nominal 2D heat load."
+  ]
+}
