@@ -1,0 +1,76 @@
+{
+  "source_head": "326bc5f7bb4bcc22008b30e86387ad96f51e0e15",
+  "scope": "Post-hoc source snapshot and output hashes; original run records and validation flags unchanged",
+  "cases": [
+    {
+      "sample_id": "S001",
+      "recorded_input_sha256": {
+        "S001_MODEL_ESTIMATE.json": "d03ac2ce38557684ca5050d0d0952edd432fea6b0ae9968709b54a8b80a4389c",
+        "S001_core_MODEL_ESTIMATE.npz": "3b5ee2e1658e6ea6bd1fd8a31fd5606397729ee8a32e868b55744d9207d3ebae",
+        "S001.json": "f2453e19840cd62d8ec225417a10303676a6cbcfd1b98d4adfa14105594385bd",
+        "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff"
+      },
+      "thermal_field_sha256": "cf08feb327590f8bc1bddef26eb47e2a9c68a530482d61bb553f375455774fa1",
+      "thermal_solver_snapshot_commit": "273be7735f9595b6eeadae1c865c66a1656f6c4b",
+      "thermal_solver_snapshot_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d",
+      "run_time_solver_hash_recorded": false,
+      "run_time_command_recorded": false
+    },
+    {
+      "sample_id": "S002",
+      "recorded_input_sha256": {
+        "S002_MODEL_ESTIMATE.json": "208e9e353447dff24d78dae49d1a1574bae83677c92847892b39128de2273d62",
+        "S002_core_MODEL_ESTIMATE.npz": "0131dc22a9ad3590a15c645a7cac2fbdb195ab856b9c56adbf643e74ae21b61e",
+        "S002.json": "3d159c62565807428f95d81ab64598cabc1c2cf614cdd5cdbccd2991d9c6fac1",
+        "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff"
+      },
+      "thermal_field_sha256": "d4bc7ab2720c9ea19cb056506798a2253f6f27a7b659ff04b59414f300a11364",
+      "thermal_solver_snapshot_commit": "273be7735f9595b6eeadae1c865c66a1656f6c4b",
+      "thermal_solver_snapshot_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d",
+      "run_time_solver_hash_recorded": false,
+      "run_time_command_recorded": false
+    },
+    {
+      "sample_id": "S003",
+      "recorded_input_sha256": {
+        "S003_MODEL_ESTIMATE.json": "30bf97017d2420f7915852a7de343cd9fc5bddde12c85303b33b456af46ca2b1",
+        "S003_core_MODEL_ESTIMATE.npz": "b611ac2a8c3cab3e7c27f11d1e150b9d861a4fd3f601efd32be609c13b4f7b12",
+        "S003.json": "e9a4f7907bd2402581be6d7e358d899db31b69fd992cf03066dc20c66680e6ee",
+        "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff"
+      },
+      "thermal_field_sha256": "eef7734faabdf7470b375621a30dc0a3c9202cbf1bade0e5985aa412c4f950a2",
+      "thermal_solver_snapshot_commit": "273be7735f9595b6eeadae1c865c66a1656f6c4b",
+      "thermal_solver_snapshot_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d",
+      "run_time_solver_hash_recorded": false,
+      "run_time_command_recorded": false
+    },
+    {
+      "sample_id": "S004",
+      "recorded_input_sha256": {
+        "S004_MODEL_ESTIMATE.json": "7703a295b30c3675ce3893227f1b7f18a2f16a9b42040f3f0f652f96f13d2c72",
+        "S004_core_MODEL_ESTIMATE.npz": "adda1079fb171b7a7efe6b2923a01e7266da96a5c5b9d5c5e738cd0d6be99dea",
+        "S004.json": "8df51c87341680c75d0f243a6e2c6885c93f7442cd141a79cc4bb7d1656f3a55",
+        "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff"
+      },
+      "thermal_field_sha256": "6622457494e1355326c838c8ddd94925a5fcea5bb50212a29cf191c13dc790b2",
+      "thermal_solver_snapshot_commit": "273be7735f9595b6eeadae1c865c66a1656f6c4b",
+      "thermal_solver_snapshot_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d",
+      "run_time_solver_hash_recorded": false,
+      "run_time_command_recorded": false
+    },
+    {
+      "sample_id": "S005",
+      "recorded_input_sha256": {
+        "S005_MODEL_ESTIMATE.json": "aceece4280ab5a0e19204f8039f240806b3bd9261f267f2df41a45709f389a91",
+        "S005_core_MODEL_ESTIMATE.npz": "d16c0714d47d824e6a6016b985bd4795f273dca594306ebc507fbabca5a5a7fd",
+        "S005.json": "1ba44b99324b7bfa4aa3c658036c34808b54d1bbcfbd9f20a3549f383cc59170",
+        "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff"
+      },
+      "thermal_field_sha256": "ddb7ef1ab856181feae50f513718da1c70a2343f3ba016556f459bf02419d009",
+      "thermal_solver_snapshot_commit": "273be7735f9595b6eeadae1c865c66a1656f6c4b",
+      "thermal_solver_snapshot_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d",
+      "run_time_solver_hash_recorded": false,
+      "run_time_command_recorded": false
+    }
+  ]
+}

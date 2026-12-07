@@ -1,0 +1,26 @@
+{
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "numerical_protocol": "EM_FINE_THERMAL2MM_CENTROID_CEIL_V1",
+  "source_candidates": "data/design_samples_lhs.csv",
+  "candidate_rows_semantic_sha256": "02320ca6ad71325141f26e116233b01abd46c20880bb4718e2e6b955d7f2b6d1",
+  "candidates": 120,
+  "geometry_preflight_passed": 120,
+  "new_EM_solves_performed": 0,
+  "new_thermal_solves_performed": 0,
+  "available_LHS_label_count": 0,
+  "pilot_ids": [
+    "LHS082",
+    "LHS009",
+    "LHS086",
+    "LHS095",
+    "LHS114",
+    "LHS083"
+  ],
+  "pilot_selection": "Closest to normalized 5D center, then maximin coverage; development pilot, not train/test split",
+  "pilot_split_restriction": "Development/train only; exclude final validation/test",
+  "pilot_gate": "A/B publish paired fields under this contract; C verifies schema before scaling. Record failed cases.",
+  "next_owner": "A",
+  "A_blocker": "Generalize hard-coded S001-S005 EM/loss registry to LHS IDs; explicitly set 50 RMS Aturn and fine mesh; old default is 1500",
+  "B_blocker": "Generalize thermal CLI to LHS IDs, add provenance/mapping counters and keep frozen protocol",
+  "C_blocker": "Adapt new targets/course admission and grouped split; retain physical validation=false; do not train on five baselines"
+}

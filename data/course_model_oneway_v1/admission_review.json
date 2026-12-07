@@ -1,0 +1,48 @@
+{
+  "status": "PASS_ONEWAY_COURSE_BASELINES_ONLY",
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "checked_course_baselines": 5,
+  "training_pool_size": 0,
+  "formal_holdout_size": 0,
+  "candidate_preflight_count": 120,
+  "candidate_pilot_count": 6,
+  "new_field_solves_performed": 0,
+  "physical_validation_passed": false,
+  "cases": [
+    {
+      "sample_id": "S001",
+      "course_label_eligible": true,
+      "training_pool_eligible": false,
+      "field_and_boundary_check_passed": true,
+      "physical_validation_passed": false
+    },
+    {
+      "sample_id": "S002",
+      "course_label_eligible": true,
+      "training_pool_eligible": false,
+      "field_and_boundary_check_passed": true,
+      "physical_validation_passed": false
+    },
+    {
+      "sample_id": "S003",
+      "course_label_eligible": true,
+      "training_pool_eligible": false,
+      "field_and_boundary_check_passed": true,
+      "physical_validation_passed": false
+    },
+    {
+      "sample_id": "S004",
+      "course_label_eligible": true,
+      "training_pool_eligible": false,
+      "field_and_boundary_check_passed": true,
+      "physical_validation_passed": false
+    },
+    {
+      "sample_id": "S005",
+      "course_label_eligible": true,
+      "training_pool_eligible": false,
+      "field_and_boundary_check_passed": true,
+      "physical_validation_passed": false
+    }
+  ]
+}
