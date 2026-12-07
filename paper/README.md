@@ -7,6 +7,8 @@
 | [第2章Word](sections/第2章_问题描述与总体方案_江玉婷.docx) | 总体方案与标签条件 | 既有稿，本轮未修改 |
 | [第3章Word](sections/第3章_电磁场模型_江玉婷.docx) | 控制方程、弱形式、励磁、损耗、数值检查和交付 | 11页、5表2图；原生可编辑公式；逐页检查 |
 | [第3章Markdown](sections/第3章_电磁场模型_江玉婷.md) | 同步正文及LaTeX公式源 | 当前稿 |
+| [第6章Markdown](sections/第6章_数据与代理模型_成员C.md) | 采样、物理特征、纯数据/物理约束MLP框架与合成管线核验 | 初稿（待120组真实标签替换） |
+| [第7章Markdown](sections/第7章_多目标优化_成员C.md) | 约束NSGA-II、代表解抽取、回代接口与合成管线核验 | 初稿（待120组真实标签及回代替换） |
 
 新稿图3-1、3-2分别使用`fig_03_14_core_heat_MODEL_ESTIMATE.png`、`fig_03_15_loss_numerics_MODEL_ESTIMATE.png`。文件保留归档序号，文中图号按当前章节编号；不要从旧图表README机械套用编号。
 

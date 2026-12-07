@@ -44,7 +44,7 @@ def inside(x, y, box):
 def aligned_axis(edges, max_step):
     edges = np.unique(edges)
     segments = [
-        np.linspace(a, b, max(1, int(np.ceil((b - a) / max_step))) + 1)[:-1]
+        np.linspace(a, b, max(1, int(np.ceil((b - a) / max_step - 1e-12))) + 1)[:-1]
         for a, b in zip(edges, edges[1:])
     ]
     return np.concatenate([*segments, edges[-1:]])

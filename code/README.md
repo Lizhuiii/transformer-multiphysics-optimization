@@ -53,7 +53,25 @@ app.mlab2femm("dofile('绝对路径/model.lua')")
 | `check_design_space.py` | 检查设计空间四个角的可行性 | A（江玉婷） |
 | `thermal_demo.py` | 热场边界条件演示，供 B 扩展 | B |
 | `prepare_samples.py` | 拉丁超立方采样、标签核查与固定数据集划分 | C |
-| `surrogate.py`、`optimize.py` | 代理模型、NSGA-II 和 Pareto 分析（待实现） | C |
+| `member_c_physics.py` | 12 维几何/电磁/对流物理特征、数据来源门控与明确标记的合成管线测试器 | C |
+| `surrogate.py` | 纯数据 MLP 与物理约束 MLP（铜损/对流下界 + 解析单调性正则）训练与评估 | C |
+| `optimize.py` | 约束 NSGA-II 多目标优化、10–20 个代表 Pareto 点抽取及回代误差/效率核验 | C |
+| `plot_member_c.py` | 生成第 6、7 章 LHS 分布、代理模型误差对比、Pareto 前沿与回代误差图 | C |
+| `run_all.py` | 仓库离线核查（`--mode check`）、合成管线演练（`--mode synthetic-demo`）与真实运行入口（`--mode real`） | C |
+| `test_member_c.py` | 成员 C 采样划分、防泄漏、物理约束训练、NSGA-II 与回代验证单元测试 | C |
+
+### 成员 C 一键运行与复现入口
+
+```bash
+# 1. 离线核对（校验 120 组 LHS 可行性、A 11-26 电磁交付、B 12-05 条件热汇总及 C 单元测试）
+python code/run_all.py --mode check
+
+# 2. 合成管线全流程演练（输出明确标记 SYNTHETIC_PIPELINE_TEST_NOT_FEM，保存至 results/member_c_synthetic_demo/）
+python code/run_all.py --mode synthetic-demo
+
+# 3. 正式数据运行（待 A+B 交付 120 组完整耦合标签 CSV 后执行）
+python code/run_all.py --mode real --samples data/design_samples_lhs.csv --results <FEM_THERMAL_RESULTS_CSV> --ambient-c 20
+```
 
 ## C 的采样与训练数据准备
 
