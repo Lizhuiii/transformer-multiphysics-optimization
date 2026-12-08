@@ -1,0 +1,71 @@
+{
+  "case_id": "LHS114",
+  "model_revision": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "course_model_version": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "data_origin": "DECLARED_COURSE_MODEL_ESTIMATE",
+  "grid_rounding_mode": "frozen_no_epsilon",
+  "command": "code\\run_pilot6_thermal.py --pilot-dir C:\\Users\\20142\\Documents\\xwechat_files\\wxid_trxcn3oclure22_d40f\\msg\\file\\2026-12",
+  "solver_sha256": "ed0504fd49a0c8fe120ebb3cda91a7be08a753208ee6f385081eeb4a0bc71b31",
+  "conditions": {
+    "scenario": "assumed_conditions_software_test",
+    "ambient_C": 20.0,
+    "k_core_W_mK": 20.0,
+    "k_winding_W_mK": 2.0,
+    "k_window_W_mK": 0.026,
+    "h_outer_W_m2K": 24.541775699454686,
+    "convection_surfaces": "four_outer_sides_of_core_rectangle",
+    "front_back": "adiabatic",
+    "window_model": "stationary_conduction",
+    "thermal_contact": "perfect_temperature_and_flux_continuity",
+    "radiation_enabled": false,
+    "temperature_feedback_enabled": false,
+    "conditions_physically_validated": false
+  },
+  "source_accounting": {
+    "sample_id": "LHS114",
+    "P_core_MODEL_ESTIMATE_W": 102.21027099247553,
+    "P_cu_full_W": 0.029148600528189256,
+    "P_cu_active_W": 0.00992166390027434,
+    "P_cu_end_unmapped_W": 0.019226936627914918,
+    "P_total_MODEL_ESTIMATE_W": 102.23941959300372,
+    "P_mapped_2D_MODEL_ESTIMATE_W": 102.2201926563758,
+    "data_origin": "DECLARED_COURSE_MODEL_ESTIMATE",
+    "thermal_solved": false
+  },
+  "endturn_treatment": {
+    "scheme": "excluded_from_2d_cross_section_tracked_separately",
+    "P_cu_end_unmapped_W": 0.019226936627914918,
+    "note": "End-turn copper loss is outside the 2D planar active cross-section and excluded from the nominal 2D solve; 2D sensitivity scenario recorded in endturn_sensitivity.csv."
+  },
+  "checks": {
+    "medium_fine_max_rise_delta_pct": 0.04742967887484394,
+    "mesh_1pct_criterion_passed": true,
+    "energy_balance_passed": true,
+    "linear_residual_passed": true,
+    "acceptance_status": "PASS"
+  },
+  "thermal_solved": true,
+  "usable_for_physical_temperature_prediction": false,
+  "physical_validation_passed": false,
+  "complete_training_label_available": false,
+  "input_sha256": {
+    "em_sources/LHS114_MODEL_ESTIMATE.json": "fde0c2adbdb148c04c227176170049a3007b82e775f56fde61dcd57501fc56aa",
+    "em_sources/fields/LHS114_core_MODEL_ESTIMATE.npz": "0ae2f49c02d6648ccb464c2c619fd98db44e8f892c595de2c3a6302e8607c5df",
+    "thermal_test_conditions.json": "844d4bd1c5d05e791d8857937ab0784f94e36deb829fed8293c064d94cfb6cff",
+    "copper/LHS114.json": "2fb5bdfcaddd4a196e9ae418ee2bb75b00188b1533d0c58129f0b54a5e327dbb"
+  },
+  "output_sha256": {
+    "field.npz": "ecd43b164124ef7c7c1d19d783c55a50e8b82dac0e48942bfcd4c8e4e4eb345f",
+    "mesh_and_energy.csv": "c5fda640a95eb3767f1291b043a138799983a90db9fb881e95fe7abb4ffcdc04",
+    "core_distribution_sensitivity.csv": "da09a96b22b38e82431ac8c983188b841c23cda9834eb1233ea59a22e33c7f3b",
+    "endturn_sensitivity.csv": "76e753e472da274ab3774ebd6a0cbf078b4855eea410a3ad617a6ed9ed28615c",
+    "geometry_and_rise.png": "3d989b3186327dbd9c8c256333bc27f936f05cb8b722bb7f728891dc3b7a5fe9",
+    "mesh_refinement.png": "f62dad4503030591f049ee852ae54be7af2de12fa194319da0e7ac8400258dca"
+  },
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}
