@@ -1,0 +1,25 @@
+{
+  "status": "EM_SOURCE_EXPORT_COMPLETE",
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "checked_solved_mesh_cases": 12,
+  "EM_sources_exported": 6,
+  "expected_designs": 6,
+  "course_training_labels_generated": 0,
+  "new_thermal_solves_performed": 0,
+  "physical_validation_passed": false,
+  "output_sha256": {
+    "em_sources/LHS009_MODEL_ESTIMATE.json": "e0c32043bef17db83ceafd0449590ba1b463e08ce22d2924c9311a9bb5314fe4",
+    "em_sources/LHS082_MODEL_ESTIMATE.json": "bcd01d6720bb3cde82ca7129276f459230b40480984f7e8eb9fa1d3a57232cf9",
+    "em_sources/LHS083_MODEL_ESTIMATE.json": "537f941092c7a918ea37d3bd3d2ea6ac4fe07aee025523183b80dcef05f6d93b",
+    "em_sources/LHS086_MODEL_ESTIMATE.json": "4199db82e530b1d9e3a7dc7372c6fffa16c19733dea8ebed6cac941d77a3e60a",
+    "em_sources/LHS095_MODEL_ESTIMATE.json": "b2f7c84af05307a872f44e8b64d1489788453526920d2f96349dda6849e76d24",
+    "em_sources/LHS114_MODEL_ESTIMATE.json": "fde0c2adbdb148c04c227176170049a3007b82e775f56fde61dcd57501fc56aa",
+    "em_sources/fields/LHS009_core_MODEL_ESTIMATE.npz": "4c57db4150ce1ba36fd3a617e603eacd048e3f4eb13387697a7586f061c73978",
+    "em_sources/fields/LHS082_core_MODEL_ESTIMATE.npz": "f6b79a6a631341afdb5521089eeed2d826a895bf2b295cea2c16522922de0ea9",
+    "em_sources/fields/LHS083_core_MODEL_ESTIMATE.npz": "5ec146e7960c22588f7c8d18ffaa1fafa4c695d7ab552eca01861e3a04087b74",
+    "em_sources/fields/LHS086_core_MODEL_ESTIMATE.npz": "d65437fe851ae699955c4211ebce46cf90db0c9a857d9ddacb93e8da7416bffc",
+    "em_sources/fields/LHS095_core_MODEL_ESTIMATE.npz": "3e7ec123b16b730f0ff3d5de02390ee82e0588982ccc112551429c5bef20a2b3",
+    "em_sources/fields/LHS114_core_MODEL_ESTIMATE.npz": "0ae2f49c02d6648ccb464c2c619fd98db44e8f892c595de2c3a6302e8607c5df"
+  },
+  "failures": []
+}

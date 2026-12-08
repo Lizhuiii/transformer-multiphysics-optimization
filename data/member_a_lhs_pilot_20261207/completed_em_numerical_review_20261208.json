@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "sample_id": "LHS082",
+      "P_core_medium_W": 85.3404093231913,
+      "P_core_fine_W": 85.45401166228115,
+      "relative_difference_percent": 0.13293973785433746,
+      "integrated_loss_1percent_screen_passed": true,
+      "material_consistent": true,
+      "material_block_sha256": "28c3e29f8d882f1d18cd5a81a666ea79e6c931824518b5c8a8835a17e0cd4682",
+      "medium_run_record_sha256": "58780bfe75cf29683b207e67d69ca432cbd44bea960f1ce1e2b7542b7d9d6868",
+      "fine_run_record_sha256": "e2b5b3c48c94c2fc5cb6c0800d6f3fa29beb06e0b4d5661fef37d5ae4f143d7c",
+      "physical_validation_passed": false,
+      "hotspot_convergence_passed": false
+    },
+    {
+      "sample_id": "LHS009",
+      "P_core_medium_W": 112.01266235740725,
+      "P_core_fine_W": 112.21169041369204,
+      "relative_difference_percent": 0.17736837895501772,
+      "integrated_loss_1percent_screen_passed": true,
+      "material_consistent": true,
+      "material_block_sha256": "28c3e29f8d882f1d18cd5a81a666ea79e6c931824518b5c8a8835a17e0cd4682",
+      "medium_run_record_sha256": "725e79a2b3c7c7c0dc09e9ecff66c5394504b1cb2306a20356a16efd5d803680",
+      "fine_run_record_sha256": "e06ac073eba2f51f379a9e7be20eac56f8bebf42a9202a2e6412707ed92c15c1",
+      "physical_validation_passed": false,
+      "hotspot_convergence_passed": false
+    },
+    {
+      "sample_id": "LHS086",
+      "P_core_medium_W": 94.70803447260535,
+      "P_core_fine_W": 94.87253988935832,
+      "relative_difference_percent": 0.1733962397811022,
+      "integrated_loss_1percent_screen_passed": true,
+      "material_consistent": true,
+      "material_block_sha256": "28c3e29f8d882f1d18cd5a81a666ea79e6c931824518b5c8a8835a17e0cd4682",
+      "medium_run_record_sha256": "9f80fb094185a5b242e9197733ebdd8f2295d7fd1633ec00f907a265fe04db69",
+      "fine_run_record_sha256": "bdffe7969b1578c0dfc4060f3163959e380f01fda87f27faf376594a4d508df5",
+      "physical_validation_passed": false,
+      "hotspot_convergence_passed": false
+    },
+    {
+      "sample_id": "LHS095",
+      "P_core_medium_W": 68.02142738889653,
+      "P_core_fine_W": 68.11603920418818,
+      "relative_difference_percent": 0.13889799876361505,
+      "integrated_loss_1percent_screen_passed": true,
+      "material_consistent": true,
+      "material_block_sha256": "28c3e29f8d882f1d18cd5a81a666ea79e6c931824518b5c8a8835a17e0cd4682",
+      "medium_run_record_sha256": "ec4afcadca7f5dea5d501a93fc8ff683efecd8195e49c3a9a73a2471ed46458e",
+      "fine_run_record_sha256": "4672d43437485dccf6de6af220017b40b7d026efd0d1724d5d6e4ae129a25019",
+      "physical_validation_passed": false,
+      "hotspot_convergence_passed": false
+    },
+    {
+      "sample_id": "LHS114",
+      "P_core_medium_W": 102.08937154808577,
+      "P_core_fine_W": 102.21027099247553,
+      "relative_difference_percent": 0.1182850247982065,
+      "integrated_loss_1percent_screen_passed": true,
+      "material_consistent": true,
+      "material_block_sha256": "28c3e29f8d882f1d18cd5a81a666ea79e6c931824518b5c8a8835a17e0cd4682",
+      "medium_run_record_sha256": "ca1c1cbd98a9bc970d4f304443efcf441aca4ad6db31fa290b8c9304cadb9387",
+      "fine_run_record_sha256": "fba1fa42f304bb1e6a97cede15c5563678234c3d9c2211e2b097bba5bef23abf",
+      "physical_validation_passed": false,
+      "hotspot_convergence_passed": false
+    },
+    {
+      "sample_id": "LHS083",
+      "P_core_medium_W": 79.90854063181696,
+      "P_core_fine_W": 80.04473457002163,
+      "relative_difference_percent": 0.17014727943851204,
+      "integrated_loss_1percent_screen_passed": true,
+      "material_consistent": true,
+      "material_block_sha256": "28c3e29f8d882f1d18cd5a81a666ea79e6c931824518b5c8a8835a17e0cd4682",
+      "medium_run_record_sha256": "4ea335a20a1c0fcb186cb86972a3c7b9c931730c550b50629ec296031330952f",
+      "fine_run_record_sha256": "d67fa013c2b316c1bf27c071d9b14d29d13ec1d293e483ab3a32fec8b3945ab2",
+      "physical_validation_passed": false,
+      "hotspot_convergence_passed": false
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,155 @@
+{
+  "status": "PASS_SIX_A_EM_PILOTS",
+  "review_date": "2026-12-08",
+  "archive_file": "20261207_192845_509498.zip",
+  "archive_sha256": "ddd5a10fa4282386e3d0adc334315f43abff6baa1512c3ed69106c4bf34ce46e",
+  "source_snapshot_commit": "92e84eb6e630b4c5102e226dc79ccd7dddfb5240",
+  "checked_mesh_cases": 12,
+  "accepted_EM_sources": 6,
+  "actual_source_and_input_hashes_match_reviewed_code": true,
+  "newline_representation_matched_to_recorded_byte_hash": {
+    "data/course_model_oneway_v1/contract.json": "CRLF",
+    "data/member_a_em_release_20261126/course_model_contract.json": "CRLF",
+    "data/winding_model_rect_v1.json": "CRLF",
+    "data/literature_candidates/zhang2011_m19g24_50hz/digitized_candidate.csv": "exact",
+    "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/metadata.json": "CRLF",
+    "code/run_member_a_course_batch.py": "CRLF",
+    "code/build_femm_model.py": "CRLF",
+    "code/em_model.py": "CRLF",
+    "code/complete_member_a_em.py": "CRLF",
+    "code/build_core_loss_extension_candidate.py": "CRLF",
+    "code/postprocess_copper_v2.py": "CRLF",
+    "code/run_member_a_designs.py": "CRLF",
+    "code/run_batch.py": "CRLF",
+    "code/analyze_designs_50.py": "CRLF"
+  },
+  "verified_recorded_output_hashes": 96,
+  "new_thermal_solves": 0,
+  "complete_training_labels": 0,
+  "physical_validation_passed": false,
+  "cases": [
+    {
+      "sample_id": "LHS082",
+      "P_core_fine_W": 85.45401166228115,
+      "medium_fine_delta_percent": 0.13293973785433746,
+      "P_total_model_W": 85.4914143524238,
+      "source_field_reconstruction_match": true,
+      "loss_and_endturn_balance_passed": true
+    },
+    {
+      "sample_id": "LHS009",
+      "P_core_fine_W": 112.21169041369204,
+      "medium_fine_delta_percent": 0.17736837895501772,
+      "P_total_model_W": 112.25302181146482,
+      "source_field_reconstruction_match": true,
+      "loss_and_endturn_balance_passed": true
+    },
+    {
+      "sample_id": "LHS086",
+      "P_core_fine_W": 94.87253988935832,
+      "medium_fine_delta_percent": 0.1733962397811022,
+      "P_total_model_W": 95.02067617086819,
+      "source_field_reconstruction_match": true,
+      "loss_and_endturn_balance_passed": true
+    },
+    {
+      "sample_id": "LHS095",
+      "P_core_fine_W": 68.11603920418818,
+      "medium_fine_delta_percent": 0.13889799876361505,
+      "P_total_model_W": 68.13736596951097,
+      "source_field_reconstruction_match": true,
+      "loss_and_endturn_balance_passed": true
+    },
+    {
+      "sample_id": "LHS114",
+      "P_core_fine_W": 102.21027099247553,
+      "medium_fine_delta_percent": 0.1182850247982065,
+      "P_total_model_W": 102.23941959300372,
+      "source_field_reconstruction_match": true,
+      "loss_and_endturn_balance_passed": true
+    },
+    {
+      "sample_id": "LHS083",
+      "P_core_fine_W": 80.04473457002163,
+      "medium_fine_delta_percent": 0.17014727943851204,
+      "P_total_model_W": 80.06419739983345,
+      "source_field_reconstruction_match": true,
+      "loss_and_endturn_balance_passed": true
+    }
+  ],
+  "mesh_case_checks": [
+    {
+      "sample_id": "LHS082",
+      "mesh": "medium",
+      "P_core_model_W": 85.3404093231913,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS082",
+      "mesh": "fine",
+      "P_core_model_W": 85.45401166228115,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS009",
+      "mesh": "medium",
+      "P_core_model_W": 112.01266235740725,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS009",
+      "mesh": "fine",
+      "P_core_model_W": 112.21169041369204,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS086",
+      "mesh": "medium",
+      "P_core_model_W": 94.70803447260535,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS086",
+      "mesh": "fine",
+      "P_core_model_W": 94.87253988935832,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS095",
+      "mesh": "medium",
+      "P_core_model_W": 68.02142738889653,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS095",
+      "mesh": "fine",
+      "P_core_model_W": 68.11603920418818,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS114",
+      "mesh": "medium",
+      "P_core_model_W": 102.08937154808577,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS114",
+      "mesh": "fine",
+      "P_core_model_W": 102.21027099247553,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS083",
+      "mesh": "medium",
+      "P_core_model_W": 79.90854063181696,
+      "runtime_and_field_checks_passed": true
+    },
+    {
+      "sample_id": "LHS083",
+      "mesh": "fine",
+      "P_core_model_W": 80.04473457002163,
+      "runtime_and_field_checks_passed": true
+    }
+  ],
+  "scope": "Rechecked supplied original FEMM fields and exported source arrays; no solver rerun; not experimental or whole-device thermal validation"
+}
