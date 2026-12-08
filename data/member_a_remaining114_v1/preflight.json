@@ -1,0 +1,27 @@
+{
+  "revision": "member-a-remaining-fine-resume-v1",
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "candidates": 120,
+  "accepted_pilot_designs": 6,
+  "remaining_designs": 114,
+  "excluded_ids": [
+    "LHS009",
+    "LHS082",
+    "LHS083",
+    "LHS086",
+    "LHS095",
+    "LHS114"
+  ],
+  "em_mesh": "fine",
+  "expected_new_solves": 114,
+  "preparation_only": true,
+  "new_EM_solves_performed": 0,
+  "new_thermal_solves_performed": 0,
+  "inputs_sha256": {
+    "data/design_samples_lhs.csv": "8754df934f25822a3560d7fdc67ec692dd17d31dd2377f662276306c7391f9c9",
+    "data/course_model_oneway_v1/pilot_designs.csv": "94594956d9938339af29c180fdb6642081967380e0ff42f44c87a35350cec43e",
+    "data/member_a_lhs_pilot_20261207/completed_run_review_20261208.json": "e00cd1623aa72f16bc803369bdaad0066c56fbfcc0b885b76f57731b4cb418a3"
+  },
+  "mesh_scope": "Fine-only expansion after six development medium/fine screens; not a per-design medium/fine convergence claim",
+  "formal_bulk_start_condition": "C confirms six paired-label interface before --run; --prepare-only may proceed first"
+}

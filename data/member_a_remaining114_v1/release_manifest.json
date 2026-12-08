@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-08",
+  "owner": "A / 江玉婷",
+  "revision": "member-a-remaining-fine-resume-v1",
+  "new_solves": 0,
+  "files": [
+    {
+      "path": "code/run_member_a_remaining.py",
+      "sha256": "e3d8e5367994cfc96a1031d0e471390ff4ca69a4c16f12706a4302f2d4c1b844"
+    },
+    {
+      "path": "code/test_member_a_remaining.py",
+      "sha256": "75a92a2c114a3a70279b90df96569267eb59296c4e403c2b7a8103afaaa3d089"
+    },
+    {
+      "path": "run_member_a_remaining114.bat",
+      "sha256": "40200168308e438dfa16e6851895bb0e22cab06d6766e38622955ac7735f3866"
+    },
+    {
+      "path": "docs/成员A_剩余114组电磁批量运行_20261208.md",
+      "sha256": "88f01d85ce6f4983d8e6fa2f823f9bfe685fef0ff8ea2363abd566e2f3c7828d"
+    },
+    {
+      "path": "data/member_a_remaining114_v1/README.md",
+      "sha256": "d6fdeb6e42f98821c1a7d53cc7c671c09797151def574f61451959a3953a2df3"
+    },
+    {
+      "path": "data/member_a_remaining114_v1/copper_analytic.csv",
+      "sha256": "f7ceb74f53ec8b877717de413d6510b60f9744ee36f5db4d12dbbaf02071732e"
+    },
+    {
+      "path": "data/member_a_remaining114_v1/preflight.json",
+      "sha256": "1926d731ad663fa588f956f41eb139c0d790330d4b941decb0c3372ed11efa05"
+    },
+    {
+      "path": "data/member_a_remaining114_v1/preparation_review.json",
+      "sha256": "74662757adf9b8c3a546c2e1602bdd62cfb3061fa2e0de140b01bab9a915239d"
+    },
+    {
+      "path": "data/member_a_remaining114_v1/prepared_jobs.csv",
+      "sha256": "1ff7184f96bb3225178119a3cec4788c0c1c0bfd29fb1281d5fd907a8fcb0a20"
+    },
+    {
+      "path": "data/member_a_remaining114_v1/remaining_designs.csv",
+      "sha256": "2500b53dc1ce8d3fb42674f1063c5ee43c048080f9515e9d5ecd25977ada4a17"
+    }
+  ]
+}
