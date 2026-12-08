@@ -1,3 +1,5 @@
+> **2026-12-08 A六组电磁已验收：** [独立核验记录](member_a_lhs_pilot_20261207/completed_run_review_20261208.json)及[损耗账本](member_a_lhs_pilot_20261207/completed_loss_accounting_20261208.csv)。12个场/6组源通过，热场尚未完成。完整原始ZIP尚未全量入库；下方12月7日准备状态供追溯。
+
 > **成员A六组试跑准备（2026-12-07）：** [输入、解析铜损、任务哈希与环境记录](member_a_lhs_pilot_20261207/README.md)。本目录的新6组铁损和温升仍为空，不是训练标签。
 
 # 数据目录
