@@ -1,0 +1,9 @@
+{
+  "expected": 114,
+  "verified": 114,
+  "failed": 0,
+  "pending": 0,
+  "new_solves_this_invocation": 76,
+  "thermal_solves": 0,
+  "complete_training_labels": 0
+}

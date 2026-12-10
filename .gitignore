@@ -182,7 +182,7 @@ cython_debug/
 
 # Project-specific: large FEM projects and temporary outputs
 data/raw/
-results/
+results/*
 outputs/
 tmp/
 *.mph
@@ -207,4 +207,38 @@ desktop.ini
 # Paper QA intermediates (final deliverable is Word only)
 paper/sections/*.pdf
 paper/sections/preview/
+
+# ============================================================
+# Member A remaining-114 handoff: protect large EM / thermal data
+# ============================================================
+# Per-sample EM fields and copper geometry (114 samples, ~10 MB each)
+results/**/em_sources/fields/*.npz
+results/**/em_sources/*_MODEL_ESTIMATE.json
+results/**/copper/*.json
+# Raw thermal batch outputs
+results/thermal_raw_output/**
+results/**/thermal_solved/**
+results/**/thermal_fields/*.npz
+results/**/thermal_fields/*.npy
+results/**/thermal_temps/**
+results/**/thermal_debug/**
+# Raw source archives
+*.zip
+*.7z
+*.rar
+# Protect wholesale if handoff data is copied under data/
+data/member_a_remaining114_v1/**
+
+# ---- Whitelist lightweight summary reports (must follow the ignores) ----
+!results/thermal_batch_summary.csv
+!results/member_a_remaining114_v1/
+results/member_a_remaining114_v1/*
+!results/member_a_remaining114_v1/*.csv
+!results/member_a_remaining114_v1/*.json
+!data/course_model_oneway_v1/contract.json
+# Canonical batch-114 thermal run: keep only the lightweight summary + checksums
+!results/thermal_member_a_batch114_v1/
+results/thermal_member_a_batch114_v1/*
+!results/thermal_member_a_batch114_v1/summary.csv
+!results/thermal_member_a_batch114_v1/output_checksums_sha256.txt
 

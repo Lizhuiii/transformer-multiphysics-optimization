@@ -68,7 +68,12 @@ def load_case_inputs(em_json_path, copper_dir, conditions_path):
         if "copper_original_sha256" in em_data and sha256_file(copper_path) != em_data["copper_original_sha256"]:
             raise ValueError(f"Copper JSON SHA-256 mismatch for {sid}")
         copper_data = json.loads(copper_path.read_text(encoding="utf-8"))
-        conditions["h_outer_W_m2K"] = copper_data["thermal_conditions"]["h_conv_scenario_W_m2K"]
+        if "thermal_conditions" in copper_data and "h_conv_scenario_W_m2K" in copper_data["thermal_conditions"]:
+            conditions["h_outer_W_m2K"] = copper_data["thermal_conditions"]["h_conv_scenario_W_m2K"]
+        elif "design" in copper_data and "h_conv" in copper_data["design"]:
+            conditions["h_outer_W_m2K"] = copper_data["design"]["h_conv"]
+        else:
+            raise FileNotFoundError(f"Missing convection coefficient h in copper JSON for {sid}")
         extra_hashes[f"copper/{copper_path.name}"] = sha256_file(copper_path)
     elif "thermal_conditions" in em_data and "h_conv_scenario_W_m2K" in em_data["thermal_conditions"]:
         conditions["h_outer_W_m2K"] = em_data["thermal_conditions"]["h_conv_scenario_W_m2K"]

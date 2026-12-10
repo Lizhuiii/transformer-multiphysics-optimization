@@ -1,0 +1,1196 @@
+{
+  "batch_revision": "member-a-lhs-em-batch-v1",
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "numerical_protocol": "EM_FINE_THERMAL2MM_CENTROID_CEIL_V1",
+  "source_snapshot_commit": "d534310010450ef03155dda109d57db7fc9d503e",
+  "source_sample_path": "C:/Users/Jyvting/Desktop/transformer-multiphysics-optimization/transformer-multiphysics-optimization/data/member_a_remaining114_v1/remaining_designs.csv",
+  "source_sample_sha256": "774abf6bcf4a31a983540952e6113f1f4d3a469b1aa259b1a6bba8000034fc24",
+  "selected_inputs_sha256": "2500b53dc1ce8d3fb42674f1063c5ee43c048080f9515e9d5ecd25977ada4a17",
+  "input_sha256": {
+    "data/course_model_oneway_v1/contract.json": "7ba247118040621667c369c36670260e31dec6afec15a29e86cec6d3e380387c",
+    "data/member_a_em_release_20261126/course_model_contract.json": "a7375a95811523a18de9f9f4cf05c1204caf8bff4f436f4548fb41409ec6155b",
+    "data/winding_model_rect_v1.json": "95c40d50088917cf134549fd6b2505c7ae7abcc1f3f04210c2d1fa80476c647e",
+    "data/literature_candidates/zhang2011_m19g24_50hz/digitized_candidate.csv": "71bc9c7276bae7dd25dcef1e03fa5618ad4d93eed287bdbdbc1ff5682d43cea4",
+    "data/literature_candidates/50hz_extension_MODEL_ESTIMATE/metadata.json": "058f15968baf6257a3b73fa983a2865fdb80b135ee3bde6a1fad264d954c0e0e"
+  },
+  "code_sha256": {
+    "code/run_member_a_course_batch.py": "642d54523076062fbf9702883f3216493a554fdbda1b987cf683a494c8a29b6b",
+    "code/build_femm_model.py": "558cf2b0c6d4bfcff855b8d685bde0e7a892e103a4a4d041baa7e764d405ed64",
+    "code/em_model.py": "db8f068fdb718d7e9beb62f0c0a7a0035beedb9ee3aceca5934b770108de1f20",
+    "code/complete_member_a_em.py": "e86ab72fa8f680c712762cec4630a0531d4bb5d56b57d2ec7a276ceb1ad31008",
+    "code/build_core_loss_extension_candidate.py": "3077f1df77ab59c597623421c9338620f2d1b438d1e525f5a2a5883619380aca",
+    "code/postprocess_copper_v2.py": "f512622cdf9b9dcfaeee0b8830e1c3d53dd83a0d6fd5bb71258cf970c8a326b8",
+    "code/run_member_a_designs.py": "7276e399dbe28f0fc0f67027d98df27bea34f2d9374142d456d3a45206321aaf",
+    "code/run_batch.py": "a06f7e7a3fc83eaf5b71e93d58e603f68c6eb30365eddbe1e269d860ec8b42be",
+    "code/analyze_designs_50.py": "0f25ac67763c1e35e1870992a319d7a8c30ac54ac406b71839811ec92f8e11d8",
+    "code/run_member_a_remaining.py": "2886b4ccf463998d65215934bd6cfe8159e1f798771f6afd27b48db4702b6080"
+  },
+  "prepared_artifact_sha256": {
+    "copper/LHS001.json": "3eeeedbb2383c099c0c3de0ec8bf4dd83f9d6f4de7facfa31aa55e90df68d4b9",
+    "fine/LHS001/model.lua": "826d2237516b4af4ab898aff5348e8f78c97c0745a777f4185d7d3e5ea26c8f6",
+    "fine/LHS001/design.json": "d2dfef987fbd06cc0925aa6c251060cb02a97c4af7e0579be91ba8716874a82a",
+    "copper/LHS002.json": "058a8d67fe4b3aa7fb30ba8b99b8a632c018bf328d43f388e6d7e742a26b0bea",
+    "fine/LHS002/model.lua": "d4cf16e9fe28dd16848ac07be2d74419318f35273e5f2238c3c1ec246de959b0",
+    "fine/LHS002/design.json": "2007e022b25c4ede4e92e124fcde9a32c9d7d49a9dd34c7013c48a8dbab95b90",
+    "copper/LHS003.json": "3336cf06f25c535636b98d3e7a2b953ad0dcc46cb7611e58dd074990ba922639",
+    "fine/LHS003/model.lua": "63715b84d25595a41d8c67ced1607c06629eed8354fa4e1c0ede5dcec77cacbc",
+    "fine/LHS003/design.json": "f28d520030ffe0d222f8efd9f14975f18defdbe4a863b2c223e7c964966df2d0",
+    "copper/LHS004.json": "a405cf1516610c02f386ff9ec31bc61b7fc4e1902b655903cc8d4541ecbec9c8",
+    "fine/LHS004/model.lua": "d29153620185f439ddbc15c280ae5aa7ff0272773d0f74e334c73f658c3dda9a",
+    "fine/LHS004/design.json": "c164831e24fb728a5ab7c42dcd17954d728b71b105e81fe4a5791bbdf07f6c54",
+    "copper/LHS005.json": "e177f19abde8e5cb363d94f521886c42d4b6af8eb68215dfc0682ca0209fb66a",
+    "fine/LHS005/model.lua": "64b68f4ef50b1edad88628a26089b1fb8e61158c41bb035095319883ccd29a54",
+    "fine/LHS005/design.json": "3ee7f4b7c24cbd01f04776cafc897c6e0cf4cbc5989451f94325d83c84390fe4",
+    "copper/LHS006.json": "8e7c3d37288f849a86e61ca4f35fba5b09065be5c3bece1995e3484a4927fa74",
+    "fine/LHS006/model.lua": "09ebc9688f3b0576b9001078a87468b4789ed8a05a3b479f16beed6427a071b5",
+    "fine/LHS006/design.json": "9ec4336dfed6f7ca0d0f2843adb16c2490ad802ab5de82c37bb14cf87a008ec5",
+    "copper/LHS007.json": "3c331e2dda919a1a7dad6c8c43ccbd4d4d2e4e5dcfce077faf1afc7c63404f0f",
+    "fine/LHS007/model.lua": "f68f0f3faf204b72bae48daa67b85a3135ce0ab18ef6e91c863063cecfee2fd4",
+    "fine/LHS007/design.json": "91fa0b71ef408feffc3cdd70dde04097c234faa162d688e982459bce8f05bc94",
+    "copper/LHS008.json": "e5230f0a6b090b0681937ea22e7c4f44fbe0faa05e6c8b70f0582facb336ee05",
+    "fine/LHS008/model.lua": "59de776ea3c6c073a8c77926dc7ce6a3bb0449fb6e780534771328de9f43e60e",
+    "fine/LHS008/design.json": "2673055febe1b4931e82a9b428429423b7b57243398486bd3da5687241d4063e",
+    "copper/LHS010.json": "5346e49b11a784588f67bb63f007c1843b5220bcf352c33f9f6e48aef4b81875",
+    "fine/LHS010/model.lua": "27125f5a63840e0f8c4fa1b2a2214d81e3e752f8e5ff2ce54cfad305c90ed898",
+    "fine/LHS010/design.json": "f652122437d53cd6456bbf384aaa4d04b8a7007f02b55a73a826876ea60cebd2",
+    "copper/LHS011.json": "0347c42aced59025b339ce37e8ea0c3e3e48692469646a11a39f23524a1a7514",
+    "fine/LHS011/model.lua": "da46503fe9829ff391fdbacca2bded3fddff6d1ef6b4046ecb82e783508eb173",
+    "fine/LHS011/design.json": "feace6f7b910f37085107519b01e83dec804ec76750586543af28c6a4b52e46e",
+    "copper/LHS012.json": "94a6b26db0ca3cdffeb5bd153468161bb84298b9efddc33f4f370e10e87c6fe2",
+    "fine/LHS012/model.lua": "ba6b668e9b51f5771cf83daf792fedea007abd2cfc077d8054eb594f2d07a4c3",
+    "fine/LHS012/design.json": "44e4dc83f37084e6ac9c620aaea207b8d8a316c078f7afe1ffacfb476e5f4506",
+    "copper/LHS013.json": "a8fd5e7b2dab3deb2cf52999ee5c7427e35dbfc8c3a4eb69b54d7a25c0c6b1a7",
+    "fine/LHS013/model.lua": "24eb9c17adc0eaa95ca7a4cf2bd35c6630019fce520c670c828c2b4259f44fd1",
+    "fine/LHS013/design.json": "f070f64c5a809c201e2f3d5cfcacdc90f61a6ebd63e5165d602f8b7b9a04a037",
+    "copper/LHS014.json": "bb9eab6e48cfbedf0f6bb6b61b1b53fef27d70e979be6464920f7fbccd5da971",
+    "fine/LHS014/model.lua": "2ec9ce64da8d5ef8ce307a177154ef30dd663eb276c73a5cb2087f6de8984cd8",
+    "fine/LHS014/design.json": "372db97fc99047dce476e4194f4a7e982ca83207e114e94a676e7126b048ce99",
+    "copper/LHS015.json": "d0582f10e42f221fcb205484b4dc496b4b86ace474bbca86c25dfeb04b4e10bb",
+    "fine/LHS015/model.lua": "4a5e5515e4c29d057f1b4343e2c3075e38a164343c586ec93f48dfea2593185c",
+    "fine/LHS015/design.json": "08309ba9666f916686b45287b8ff6bd433126c85855685a4c8a3729518c19fe1",
+    "copper/LHS016.json": "26646181a7873cc2045d793cbd455bb1e335eccb6692d1650bf89bf517b9c601",
+    "fine/LHS016/model.lua": "f4cb39cdf6fdfc76d9e115309df1bb8203790a4bf732574c07120c47e2e0ac18",
+    "fine/LHS016/design.json": "63ee3043e265a0c0b6d193f0d784b1eca0edd481edc465930731974c541b16ab",
+    "copper/LHS017.json": "b12916ae792c1de9ad7a563494553b2cbd396fd0980c3a5febd28a46b6461a6e",
+    "fine/LHS017/model.lua": "774e0bd0f9bd6e5ee40f83e3c23d1a92db8dd1040c04abfa37a140655540c481",
+    "fine/LHS017/design.json": "b71e7c88d4f042e2bb47249ebfae4efd04fa996cb5221df1b1ae4adcd48cc61c",
+    "copper/LHS018.json": "3b5615eab85886487003ea4703fa77b513d23c08ec5cb623d55bfdd3aaa9cb4d",
+    "fine/LHS018/model.lua": "fa37309f95f8fe82d2f81c09514792478f7a99db361ec5ee841fa15cb1bc716e",
+    "fine/LHS018/design.json": "878b8000867e3475676b7cd2fe28d08398b28c4d8f03b743016df44f9bcb1ae9",
+    "copper/LHS019.json": "8c710f390225e59aedd455aba21fa1a84f51d1878411da26e9f806c004cc285f",
+    "fine/LHS019/model.lua": "4b62032e335def47e654a0aa2796b00d422cefa73a435780a844ccfec906b47f",
+    "fine/LHS019/design.json": "1a8be9cbca27d5ef7556ef2add1a3bfd60917c8f30113743bb3b1566bf06bc59",
+    "copper/LHS020.json": "562830edfc01d9e1898878afd64087abd607162331e53b3477eb620e03a22b48",
+    "fine/LHS020/model.lua": "9529ff67fe06472c467ad7a32fd6aa68c12d37735877df2ec3907784d7e117ab",
+    "fine/LHS020/design.json": "c8f02e34b134db3e9514842dd7f855bbed5dfd8654bf7b963e03b5081d5b7590",
+    "copper/LHS021.json": "ee3bb197b1fc48e9abcc7bc7bbcb19d9ed971d2e5d3890e0fa6b23248b80506a",
+    "fine/LHS021/model.lua": "b8e482b9452f227aa45540833d850b6d3be104649305ffd0ea75c7d5dcb06eb6",
+    "fine/LHS021/design.json": "8bcf561d92e8af9f89a853a99ac13db1c77e0393b7cbe33131f640e2eee79c4b",
+    "copper/LHS022.json": "485cf9fb99fb5ce48804435f5cfa351ceabc23541a0000c0c95775647355a6ee",
+    "fine/LHS022/model.lua": "1a2b2b7f2bb476e029fc9599499011175aa9b3862f2d79070fd285a3cfe65914",
+    "fine/LHS022/design.json": "b3b4579faab392980567f942c973210e714cd9f25c830da0d191b8c73dc60ff9",
+    "copper/LHS023.json": "753b0bb9f9b306d8d4764a8b6f1bcb6d846de609301ba830de130713c95bab81",
+    "fine/LHS023/model.lua": "db47ad26fd695dcd350adaaf584fcf53fd6dbf295209cc391aaefd0ba63d37af",
+    "fine/LHS023/design.json": "4f6cd446a7c8622004de381c8ef34b5158567a6bb6fc3a14e6015999192c28b8",
+    "copper/LHS024.json": "ea8b613f2f2953f5421447273b8ec4c5b01d4bbf9e63af7c282b858efd8bc5ad",
+    "fine/LHS024/model.lua": "5fdfab3bb619257f79e77693b44a08a3426286eacec1210661ee47b1981df76f",
+    "fine/LHS024/design.json": "160eda593c3c1f3bcfb42ebc1f41a7775af6004ebafacdd31e63bc9e85f78612",
+    "copper/LHS025.json": "8ddf404d0176446b4617e7b3c21250b6f316c066e7096d42e8b3ae036ffa9c61",
+    "fine/LHS025/model.lua": "1e3f984319cbd67d2c5774770544d0035620cd43180dea07a05cd084b780121a",
+    "fine/LHS025/design.json": "c77b012943696c0eac7427ff4ead8ae49af859b6704567016b6086302a4b1dcf",
+    "copper/LHS026.json": "1ab3aa2c87ca794f11b096311f38d013d4ba810bd27b46cba26ea3c1036d05c6",
+    "fine/LHS026/model.lua": "7527ceaac3a7846d4e9b09dc9f4c42df5475433e9e381a400313fb84094a1546",
+    "fine/LHS026/design.json": "2e21e9b3c7f41ba50ef3ed28d3203bf2acf1edfff989cc32ced61db305d7f1cb",
+    "copper/LHS027.json": "d33e47a7a9ccb5be54eec57306bd31ddc0c672cbabab4cfbc79c16df001436bb",
+    "fine/LHS027/model.lua": "35fd85b03096f4bb954b404a14b5c4e7adb33091c9d13a81fbfaa9d17416194c",
+    "fine/LHS027/design.json": "653e505f4eca853a88541d50b578d571f332eec76c30a9627605f9cc05292d1c",
+    "copper/LHS028.json": "5834e9197942cfd5ee00ee31eb540098c48824ed2d1ba2476cb57c6c74940b1e",
+    "fine/LHS028/model.lua": "8fc6b1e524c77e3ecb2d4ab51fcfd801d949070555a95a366ea74f91882f52c0",
+    "fine/LHS028/design.json": "96abc451326bae569a0e033e9388a78486f55696d45c4e68a7df602eb4b1e6f1",
+    "copper/LHS029.json": "af1d5721abce2e8f41514139a0f4682d3033b2c9723e516e3457ca91d800c5dc",
+    "fine/LHS029/model.lua": "cb7fdaa7c2d348211730097b0137472017d63696de4c24d95ec8b24480d47ae8",
+    "fine/LHS029/design.json": "4a7e8b80d0abb8b367e584befc6f1ac781e287008be30b91e18c0164f01ca4b6",
+    "copper/LHS030.json": "312d607d8349a3164a7ae6a75eea1850fb380afe5ec8db68462ed0207a5cd666",
+    "fine/LHS030/model.lua": "63ee87dcff6cb8c9490e0e8b1c99b65be6addeef90177dca20a778c6627a05d1",
+    "fine/LHS030/design.json": "c8be418c7124d2aec1180158cbc3816b33f2e7395fab8e542163d1fef4368853",
+    "copper/LHS031.json": "a6a83633682230f2c3c84322b7503c159e846754cd6d803f50a3e7daa9c20b21",
+    "fine/LHS031/model.lua": "71c6feade41bb265fa0230f129fcfef857fec1d7d836b13ff5da2ffba0f8d6c3",
+    "fine/LHS031/design.json": "c7be80d1b86aa8e92cd987253f827160def4587eeb064a1216fa7950dbf87c9b",
+    "copper/LHS032.json": "65ddfd324027ad37a0943db67f00bd536bfb45d4f43d47490f519ad9ac4211aa",
+    "fine/LHS032/model.lua": "5be9c8154bad21b9ed08c16c90f39e866784a02a673929569919e72d0a6e67cb",
+    "fine/LHS032/design.json": "f9bf6ed034021c128c9d75136af9c754f87e6b1a3b1c954f7cb60fc313ec8ea3",
+    "copper/LHS033.json": "909ce4846952734fc6868b8777662ccddeef95057a4281c7f975ac575b70e760",
+    "fine/LHS033/model.lua": "ef3ceb0d5982bc29c6c8748faf7e372e97f4c40434d6c6882c5aa64aedaad74d",
+    "fine/LHS033/design.json": "5fec3246410f999ffb9fc6d4c042e709aa41d5f70fc5a382bc5e0d070c03de61",
+    "copper/LHS034.json": "1272a8b6e407c6f15ba34b5d8a8357afa383a2f0e965e658eb12fbc4cbec3553",
+    "fine/LHS034/model.lua": "1842158e7023abde0e12221e8114db49752b4e1cefcd45bd6808986689c3a022",
+    "fine/LHS034/design.json": "dbe06249a743847b8983fe7279b46bd5c6110e4f99ad2841a95ee5efc521adb6",
+    "copper/LHS035.json": "4ab78995503bb0769e845d4f15690c80b9e95e989d2c8364b61077820d056236",
+    "fine/LHS035/model.lua": "71f9f4c17c6e24d589473df11592b4ac6bc5bf1b0a12aed9afc7ba57636d1239",
+    "fine/LHS035/design.json": "8f00e5515ac339c472a5e8956092405dceff32fd5b6aeb50b580165da9882821",
+    "copper/LHS036.json": "5a3b138c9309f23414fb0040e88ca69a4c57c623ccd8af725bab2dbecee4a44f",
+    "fine/LHS036/model.lua": "23f217039184d72eae2de9e21089f06e06bf9005561e4987c756c22ddd903f78",
+    "fine/LHS036/design.json": "e4d057f2f7d0d594e3de354d5680205462ce707841ae7b7c84da83d646053028",
+    "copper/LHS037.json": "30b1e08f93bcb5f6303987fad67d4766127c0724eb74fdf8f511f4648378f7f3",
+    "fine/LHS037/model.lua": "1b5786ce0d81b754c8f9c4ca64a7f1c5d09ffa233a33f93830c3eae29870344c",
+    "fine/LHS037/design.json": "5d848527acd1a29ae736b3a503b85bca7d4d49b3ee1fa09981d60b30e6c96c10",
+    "copper/LHS038.json": "ee1f60b7b845a6a537618ab77bef2e22f4957fd085fdf3c0a1959add2e43c16a",
+    "fine/LHS038/model.lua": "c8c46090bd8e9d88dbddef4bfd48beb94a3549571e8171556b1533b913ad1963",
+    "fine/LHS038/design.json": "a9a59c925e0d7de8e3dcfcdde289340fe43d4644a457316bec20e48c2b6a7e61",
+    "copper/LHS039.json": "84833ab8cc9d93c2145c7676637e022e946cc1f4e7ad98f2f43eb995b608c462",
+    "fine/LHS039/model.lua": "13eb36f227be7ccec64734885c437faef791ce86fa8a1a9d1da08c67da5f448f",
+    "fine/LHS039/design.json": "6fae8f79128c559c0a8e605616abb35ae02219ad545d7b8e7e29f6b13f3ff078",
+    "copper/LHS040.json": "1d988f65b4d4d5146a1365328fc00c408a403c27ba7d9cbab549d8874ab34812",
+    "fine/LHS040/model.lua": "1ccac81e5d8ebe859c7b463335a26451e317d157b7accf6245ab4a151f09e2a3",
+    "fine/LHS040/design.json": "bd91b306075c79ded4cc2c489deca513da14b5a0953b444f39099cecae5fa84c",
+    "copper/LHS041.json": "5fcf3ec098a151cbc2cb326b3ebc7ca858df514cedef4fe1b40c5c4361b420ee",
+    "fine/LHS041/model.lua": "ea9bf6ad6d11e9e57fbb1116ea10443cac57d92e0a52b1f72d3dd9dc3d439f7d",
+    "fine/LHS041/design.json": "dd4c69bd7c2af28988c868be206c979e87836832d36ab1f374a4de9c65c11c36",
+    "copper/LHS042.json": "10ea7349242820bab46f1d5c3709bf3e749e9fba5ee15c25d6ffd8cb2c9c45d5",
+    "fine/LHS042/model.lua": "e6100331434f65e71b3d73b44ab0d7c86b624202a02e31e9eb1bc460d39235e2",
+    "fine/LHS042/design.json": "135c60105e9afe6df47984f4b6739b615f374748c35d7b62e72438e16c25423d",
+    "copper/LHS043.json": "311188429c3a4c79eccb084ea697f6ef9c5c95bbb4481119797b0ae0a6dfe38c",
+    "fine/LHS043/model.lua": "ea22d078d71378c497a3d27c5c99401776f53c9ce490e7a0629ad4724337d4a8",
+    "fine/LHS043/design.json": "cac24aac6713b6577146e55b85c630984fab6f714f2022f7c1fc260a4627cf66",
+    "copper/LHS044.json": "91f5271bf66a9029cc7f4d101062b680360cb3e8f04fe34b10b68e7f719dc055",
+    "fine/LHS044/model.lua": "39d98d4db786ed7fd954ea4eb9b90381b0dc9f7f8494bdcf75d509c24bf5f862",
+    "fine/LHS044/design.json": "2b905f989f99157aaf453310a5febfd80e9d3058bfdc59e3665c7cdceb6c6db0",
+    "copper/LHS045.json": "e431238ff211c5fd147cee42e5cdd66f5259e978969870d7934b0fa448f8431f",
+    "fine/LHS045/model.lua": "c3067fcbe90ab31331f6ea9a1c1cbcb629f7cc337e1a3636b6c60706b2a8ef58",
+    "fine/LHS045/design.json": "c4ddee5701b7376292fc187df6234738e2652fbf37d02218cfbe50d88d0d9b46",
+    "copper/LHS046.json": "90e3fe46c44be0ce19e44f64a5eac401aad315ddf3d25a8f86511e45f9ad01dc",
+    "fine/LHS046/model.lua": "e9ba20c4a73556bf24f7fe982087e705ff661b9ac2793a18e1c9f2057ecd674c",
+    "fine/LHS046/design.json": "ceb01c859e62b4287176dd9ea5202cba935890baecb5be0b4358e7f05e66282b",
+    "copper/LHS047.json": "a8ad57fad5d2a8298986fb9c5aa3f687f29f7814c49b0f32329f0079c552fe69",
+    "fine/LHS047/model.lua": "13dd3f41208dc83e1564a888b770dd20a5d0e87f5a8c9c02b6f16241ff4cda58",
+    "fine/LHS047/design.json": "18c4066b5ef54812e5e1d1e0e5811631d2444b84549a054f29de26f1ab5cea23",
+    "copper/LHS048.json": "cb43741b06ba8d3e692123cb0167d1edc01707794dc708c1c16298b6468fcc82",
+    "fine/LHS048/model.lua": "814a56d9edd87f10dca908168a539c719bbf43c11fa3a2f17544adbf62dd965d",
+    "fine/LHS048/design.json": "baffa261aabc84283bbfc1fa24f515906590c77f3892bfa5d6418942e5598be7",
+    "copper/LHS049.json": "af2353466e97e259827c747fec588a7ace1593c657cd89e5bf10d64e39e2df13",
+    "fine/LHS049/model.lua": "abaeb82706eb900f44b0ec554d8189b627b00d197a94d3b37abc87b6bcbde0ff",
+    "fine/LHS049/design.json": "3c0256f74de4b58fac9b949cf8bc6beaca535d695780944489598ddf27bc2489",
+    "copper/LHS050.json": "a0787b38f2a4f58340c49447cc24a35e256eafdae4c439d0282dc68c114b3c59",
+    "fine/LHS050/model.lua": "9bae3324ce547cd6f0be5830c1ed97de40d4450f5bfad17e10c50bdc7930b46e",
+    "fine/LHS050/design.json": "9923c45a90e09caf3bf40ea62aeecaf3a3309e8f7c3ab9c5d6809090d051a3f7",
+    "copper/LHS051.json": "b0676a68d0c7c03e9a0eacb22b66f2ffe95de746d2a51f414095bec6001a1e3c",
+    "fine/LHS051/model.lua": "6308ce5f94e3b1e99df7dc0dcb40ec073d946886759d1238b92f8647b0d3cdd7",
+    "fine/LHS051/design.json": "ca0cf941e67f2e8cd94039fc6bef256492beb1f038c85a3445d04557e59f08b9",
+    "copper/LHS052.json": "21dc8ed3eee1c6cc36f81c0c21441a58c3eff21d3a05389a027acff726f62f12",
+    "fine/LHS052/model.lua": "ad1aac3a0dad2c8809f20338fe38f15fbe78fdb3cc9d2237ed4912f18e37232f",
+    "fine/LHS052/design.json": "18f840cc87d498bcae971582c201d75ad5e9c152fea15491f670e30da7580947",
+    "copper/LHS053.json": "a5d111e80b13a9cf99fb86315f50a501683487f90e352a29226288737c945ecc",
+    "fine/LHS053/model.lua": "a3ad1e6f9f4f764f971dca97eb297c5ac2bdf92e491ba6448519066814e5de5d",
+    "fine/LHS053/design.json": "6e693f7c2574a9f488e527bcdca45df3a1be5876a0a22b344f8f01f2348aca69",
+    "copper/LHS054.json": "b558e87b7be71843c0b2c71d1ed9603a3657698e399b20b135e735bea2fa6e74",
+    "fine/LHS054/model.lua": "394b37c43c1873b8885aacfa3d92d5b731361e68cd39c34e3bf7c7ce97d96a6b",
+    "fine/LHS054/design.json": "036b16cc9ac853b86e90e7a05edbbeb05de1525adf27d6056e37abd7f4748c46",
+    "copper/LHS055.json": "d6af088f6bdf74f13df377a38860bca812a5ab9a6a0dddbec93180e71f4465d8",
+    "fine/LHS055/model.lua": "252076139e77894a4a4845c242346b053895bc7a712e524db00f79e69862fbed",
+    "fine/LHS055/design.json": "960ed947fba8f4581275cb9e30b46d86baa86c9e9e9c454a707e67a38650e210",
+    "copper/LHS056.json": "2f3b00b37f9184df2a70b066e209846403a7a9daf042850a45266d08dff723d8",
+    "fine/LHS056/model.lua": "2135cd8dff44068b705acfd58d4ab285be553af4305d531bce3b5cad90e96f05",
+    "fine/LHS056/design.json": "e62349e1fdce3732f40d22c17749a2f6bc29c7e8b17540ac221e947a6e6a2dac",
+    "copper/LHS057.json": "2100910d27eea03664eaf24776da83205f963a23029ec19e78ace28a328dac01",
+    "fine/LHS057/model.lua": "7762f428bbfbde724164bff15013c137a18fcd4567b070d702b264a3790e67e2",
+    "fine/LHS057/design.json": "c82887032376f97aaec73f579375804d4d935b3129c2e78577b96faf2bb34c37",
+    "copper/LHS058.json": "c62595d0e9a11dae87ab9ce06d41e9bd08b4e6c312b4d21cde47c913ae8e845f",
+    "fine/LHS058/model.lua": "419564b3d2a640d60d6bf58323dd21dd74f4160329b38ee3f3cdb3d82b397de1",
+    "fine/LHS058/design.json": "14d56df7f31718c6cf07064a971c9d9535620283e845cb939a029ed9a1478781",
+    "copper/LHS059.json": "79667b8ec0e4eb9e76f065d398a1e2982bc4eef6b7d5271c0a1a670e8dc48882",
+    "fine/LHS059/model.lua": "0c8a16126ae8315b51b258c0fec06db4d428a2ef4a910d9d9ba2c7e25eb4f543",
+    "fine/LHS059/design.json": "a63a644696d5c42bab7609e0f460d72d0a2e4d1c3eb810fb253d43f73e6e9e3c",
+    "copper/LHS060.json": "42c23812b277ba93fcc29debc8c43d23ebefc3426ac22d1ada086adc126e9e12",
+    "fine/LHS060/model.lua": "ac4262b253ddace1a48bd29a2257718a53703d048156cf7ba2e42796135dd692",
+    "fine/LHS060/design.json": "8d4b140e79239c03afb13f2f53eedb4ac7d14cc7e2616517fd6bb630d85176c6",
+    "copper/LHS061.json": "e03422b91b276b778c8ec92d7bcd27d15dbef344e0dac2961da0fa9b70b398c8",
+    "fine/LHS061/model.lua": "4649a89df72c5882f5553916e88bacc3c7d3d1df4cb3b4ba080638a52e0efd04",
+    "fine/LHS061/design.json": "b34aa28b764e99fb705ac5302ce2893b2ff8dffd277b1ce103449855aabaea7d",
+    "copper/LHS062.json": "1f70e20bbadae8c526dd42d082225b25956bd64db3fc60a1262b5f645f530c9a",
+    "fine/LHS062/model.lua": "4c67d08355d5ca90f6785829fa91db85dc702345f9e81dfa6af202c12f6c8918",
+    "fine/LHS062/design.json": "1ae87410354a73aeb8c164fda9ed5c2aaf450b7898644a21efe822f023a2808e",
+    "copper/LHS063.json": "c2fa4c56c1038d49ccd4dd34cdfc8242fc57c3c1138dfa98d7650c0620a59a67",
+    "fine/LHS063/model.lua": "466f25aa8c78784d9e9f302f5d1fa5cfb54dca6700fe9bed36acf76a55d9c3ee",
+    "fine/LHS063/design.json": "c10fc11e2792c90dafe750ceb8ef2e4937b55f484dc825f3994e27d8d680ae91",
+    "copper/LHS064.json": "37398858b97424fe8c68836d553a78b8b3708f6da6c5e2b3ac97aff2c5c19ba6",
+    "fine/LHS064/model.lua": "2f6b0b3add8e082d6c4a56cf29ae073789163765293722020ded3db429a940ce",
+    "fine/LHS064/design.json": "1a427ae9e54becbb28f2bd4e26a9b89492385db14a3d101f80399b24461ec8a4",
+    "copper/LHS065.json": "e19a69ffce1333121b329306da47d5ff3b3e10bac57947f8371c7c3507ec175a",
+    "fine/LHS065/model.lua": "a0e3a0486ed6d2eb7c4304e35c7d42278c50090799a462a68bee3e88133f6c65",
+    "fine/LHS065/design.json": "270757827c6b90cc8829363dde6b3ff2392d9ade52b360681d3614a2601e6d42",
+    "copper/LHS066.json": "de54f090d001cdf31123712c70a0702c343aa40417ff5bcd131899c8112e906d",
+    "fine/LHS066/model.lua": "79cefc39a3d64fe86d01b7f927ec38e8ed687ea599464af86183a2ed0bfb902a",
+    "fine/LHS066/design.json": "b24ab75118f98f0b79f8a325fe2e0acee50ddf2288a492c4de89f0066ddc5518",
+    "copper/LHS067.json": "77ac573783353bcb5610d1bce20ec795129bda07ab82fb877a4b0217b19ddf99",
+    "fine/LHS067/model.lua": "c352dd4f9f8bf76fb59234bfef8d970747e96f79441aaacef593ab30fd8c10c2",
+    "fine/LHS067/design.json": "2b863cbf2127a9d919c3e469c0789644cfb6972890a6d2f9bd9f6b6056fc4175",
+    "copper/LHS068.json": "4b5fb7c9470d69064dc363d7278667b890737bc42be824f3e87a11fc5fd93a17",
+    "fine/LHS068/model.lua": "4ef1f0f1a62097806cccd0d00ad2aaa7ebe0e9229162378b02bbf0c0d08b2bc7",
+    "fine/LHS068/design.json": "124cd397912f829bcd7ff9695ca9ebcea524e6a79b6b9dad809fcb25953c507a",
+    "copper/LHS069.json": "5c0c259c7c3371195706bb198082d5151b6e520ffcdad5628c4dfd5496f6b8ca",
+    "fine/LHS069/model.lua": "7eb98289620f9564767f46a9d5bf98d3e01299cb41acc1bdb6d535d45e9cc7c8",
+    "fine/LHS069/design.json": "e505156bcd39c2ba7c73ae6d44b89ad0d0d896a905f0f78f31afb3804a1fb559",
+    "copper/LHS070.json": "31c60f5f9de68388df21c20fb3dffa9e5f785b389402e6fb4f2d5abd11d45569",
+    "fine/LHS070/model.lua": "070272487ceb1d10082a549f84516e8d05689a5fb66d8e58272a644c7ac37ced",
+    "fine/LHS070/design.json": "6740fbfb1cef77bfa5e4ac2d598f630892e6c3e2de8fd6b95857f11606bd3a54",
+    "copper/LHS071.json": "a1710c2cd6729d9baafc4a873807f164576b8ec353c78c3cb69fb3e089add639",
+    "fine/LHS071/model.lua": "a79255df2fcdbe908e52c7f7cdadd22236414e69bb1c048fe2e65542a1a51c6f",
+    "fine/LHS071/design.json": "fe5ade93ea61a3cd6890b98b3708a8304b04f3544aa7c8bc4f49b885b0658a07",
+    "copper/LHS072.json": "aed8373d6544729fcf83f5f405eec9b6ca3125ac66d80ab40764376ec2537830",
+    "fine/LHS072/model.lua": "9979ebcfa929d080ec4ce5cd9adaa7b1d438f0c43940669840c211b65b69d318",
+    "fine/LHS072/design.json": "c495c34579945aff0d9f06d3739796ee474ce5c6fcb807b565384c2f37d6c3bf",
+    "copper/LHS073.json": "686a32089ceed949fa41c3263294f9d5613f6e7003d89019250cbc6977862761",
+    "fine/LHS073/model.lua": "f189077be12bf63aa3f7d2ea46b7eaaae3bf4aee065a730e42338f08816dedd7",
+    "fine/LHS073/design.json": "a48e5f4e44a755ae8131682bf33c60a742ee564a1bee1fa95c0bb8b5c7237c09",
+    "copper/LHS074.json": "fc9791ad737c02fe82a5c343a60832a0ca09f15fcc0f3ae3468a644cd6ce10af",
+    "fine/LHS074/model.lua": "1f4d7ebecac497fd74c53b08bd7b6bc7cc91a41a794559d511b5fc08d1b83996",
+    "fine/LHS074/design.json": "2de6aeaa674bc499fbea7a4ec00ba4f58391d03db2b7934d976157c9923cea28",
+    "copper/LHS075.json": "c671fe901f0fd35f0413b8fa396727f8a032cb22a51d7eec89b48ba865d1d011",
+    "fine/LHS075/model.lua": "9cf936a2605d04da30dfbb18e29e7d1d40294fff8b0437515cab8b1208fbac44",
+    "fine/LHS075/design.json": "1f69bccdf3a0ce69d4f4f7feb7329e11bb66b3bcd19d96ce4615527999be7c73",
+    "copper/LHS076.json": "6be0b5c2ca0c442daceec04c54391b1c690957d099a870b81b529c8954ea1cb9",
+    "fine/LHS076/model.lua": "54f284b3d36d0c0732d21d879bea9fdfc54a9186f8b31653d5b81036962b9951",
+    "fine/LHS076/design.json": "c22c2cc27b1ba23fe01057657deb6743ce7fdad60015652749b7e2d1f1d26556",
+    "copper/LHS077.json": "c8ac584563399f06c6b422228de2ce52542a655abf398d81e98add31799ecf8d",
+    "fine/LHS077/model.lua": "cad530769afa2ca92b80bd05c5cfc37a806d39dfaaa61d3cdd0196ec0b03f300",
+    "fine/LHS077/design.json": "c4dd3c67b898cbf031734cdd343939a12e5778879bd6479dfb8a3a5214e07b74",
+    "copper/LHS078.json": "f07a11ac8e3ec30f3717dd3ea9550bf224ca71b7cd48aaf6e52a8a1431e52291",
+    "fine/LHS078/model.lua": "06b41d73bb529744f6088962905766554e15aa01daf41a6da57d65a598ff546a",
+    "fine/LHS078/design.json": "e7e4e80c84956f0cb12235e6621daa4e0e5fd805c976487481709cf935d7a8d0",
+    "copper/LHS079.json": "d608418b975a3cb8f1765b5e3d08e5fc84d9366d9477dd68f5382778cdc2eb06",
+    "fine/LHS079/model.lua": "7de67406596dd52a093963fe0f628e03a7c084521ffba47a5cd34c8e22c66c87",
+    "fine/LHS079/design.json": "cfbaaaecf74288bc5ef73b0e1d8f34e761343b9ad1335fb5d344be8d0945d64b",
+    "copper/LHS080.json": "966721cda466f56c2e18eeaff336b46860142a16079629a3031448dbd79cce9c",
+    "fine/LHS080/model.lua": "7db77cbbc0cdfd1ca4fd737cbd520d1c192a18182c4a941901035bc59f181357",
+    "fine/LHS080/design.json": "4a323e3205491cc9ebfb9d216619db7f00fa7c1e4734af24a45b459f42804edc",
+    "copper/LHS081.json": "b5add371bb0618a816910452f1e8386a46a3c2a604c83ed11e7f2c4bb66b2550",
+    "fine/LHS081/model.lua": "c5acb5ade1afdfcd520eff9269b8c2b0da7c4c183985ed6f5cabf7a57bcec2a6",
+    "fine/LHS081/design.json": "3ed0b2b110b3d5f1eedf5e6ab72b3b449cd46a5506436792f5baa1eee6f2f03c",
+    "copper/LHS084.json": "a30a04f8e689bdd50b46e6bd6b9016b7239d89038d1494ded4dc4e9b14902932",
+    "fine/LHS084/model.lua": "9babd2f01c2986db43cf653d92cd14d21ed07c04382b21f82217b1921e1f9e84",
+    "fine/LHS084/design.json": "d70d39f2620e347a0fac53085edd044c16c8ca7bec76b7ce2ed28af28cacc16c",
+    "copper/LHS085.json": "9f4f6517a16717c508b1211b33c9fba2a9c5359b6086ef7d555f521d5ecde248",
+    "fine/LHS085/model.lua": "4aa55b0ba7c44a91231d95e3e5031f32b83b8b7e9f01ea9ffd82db411c7d9a2b",
+    "fine/LHS085/design.json": "8c2079ad48e5fc31978c99547acc8b934984aab8a767eb25d9e62dd54fb44c9d",
+    "copper/LHS087.json": "db70806445df09e2cc66270c5129aa7d215856e889fbcc82913d7e21b265cedd",
+    "fine/LHS087/model.lua": "97d6ca5eebba5f19b9f2f32b2aab5fb2ea3f4f465305137b4b1f30ea65d6e193",
+    "fine/LHS087/design.json": "03f90e566dd222cfd8e45ff6c1b0650a0ed40e9d36bb538095b3dd6aae85babc",
+    "copper/LHS088.json": "0b4e0df96a882e98c77a951033a34a45b1a55ad846a937eed0c120698a2b06d5",
+    "fine/LHS088/model.lua": "06cbd4d0f24a5d5a4c298b57489f05a38cde1982014fb4805cd711756ef808b2",
+    "fine/LHS088/design.json": "1fc14cadd508496dff84c490af5200eca26de05b373f59f57e6a0a6a2591d84b",
+    "copper/LHS089.json": "e9cd557e06391a9fb267793d4062d2970aa23831ac12e1e4312da0fc49919af0",
+    "fine/LHS089/model.lua": "12bbf4a239a2ab1b4cf95b511b262b9e4ab655408a17d89889f00caa3c6388ba",
+    "fine/LHS089/design.json": "8475a97a348e03ed6eafa0c77cedd2319c6a2aac0974a0c3dfae0f721f6f1750",
+    "copper/LHS090.json": "5aaaa1467043690b0a0142f6f32d5e0cee5281b69b8b0717a8b37983f8924712",
+    "fine/LHS090/model.lua": "3f09a954adc8a513bdcbc07f72f93193c8066cd2c7e91cef18a15f7f19d1d256",
+    "fine/LHS090/design.json": "9f59068f9443bc0471873545c780e375c5d49b5f9f82c4547310f1925e643272",
+    "copper/LHS091.json": "1747291bde96e33ba221776e59d1349d04ff98d233ff9164728fc25ba67fc20f",
+    "fine/LHS091/model.lua": "fc82d9b0eba9b194cafa1e5c4b83b4936fd978f6925e8e84c5effc69a81c0277",
+    "fine/LHS091/design.json": "97c7144d1d173740044e47f14b8740f3de2882caa4c5a81256c26ade4370c12c",
+    "copper/LHS092.json": "cffd8728f14be701a08b144dd3b8ed294aa388b16d8291fbb1e0227f6bdf1d63",
+    "fine/LHS092/model.lua": "e681707f4920b37142082d087987217dce1e1859c153bc19aaf01ab7678c52f8",
+    "fine/LHS092/design.json": "474b8405f2ce9275970e2ea15f86734272b80c973568d8c5c2d2e238a73fe36f",
+    "copper/LHS093.json": "53cb5c63463f9889ea9b3cb4ab71078f21d0286e9432df9910beef83a11897fc",
+    "fine/LHS093/model.lua": "e85bad65ff9bfd04c8643ade307db320f46954bcd07190a3c14843d077819fb4",
+    "fine/LHS093/design.json": "f85e077f412a00ddebe852f1498bfc482fd73900350e4fade6bbe784153ddae0",
+    "copper/LHS094.json": "9ada0241a623b5f399e1c87b71c4f9c759a6c73d250636442085278c908f117b",
+    "fine/LHS094/model.lua": "a66d8ab4f31c3cb08a8807edc0098cdec9075ada7ff421cc82cfc4ca10a17d1c",
+    "fine/LHS094/design.json": "7e44d4c68db75b1c7a192925157f66cde3a9601a434585b9c00eef176b455fc2",
+    "copper/LHS096.json": "c3ea711f8f9de75ae8d0948291fd9fdfd78b46888d44c23cfa4052d850f3ed53",
+    "fine/LHS096/model.lua": "4be3fea39ed251350a2bed5d80a0dce15784f6bdb3e1cc1da4631c88b82e660d",
+    "fine/LHS096/design.json": "97ada843ea6b4c66942509c1124fc7595c6bfc6040112b1136d81213dcb4f09c",
+    "copper/LHS097.json": "2c3c5aaae1c6b7a7bf4530ea6def625b2b3ce95cc45856c360f4bd72ba9967d2",
+    "fine/LHS097/model.lua": "dd885e2c8e019e430569169c19635228007ba2cad8afd5f3fbf1f582c964af22",
+    "fine/LHS097/design.json": "62a5b94a8afd2a60ca2e8831e523f8c872c9d27e21fa0191b7a132a7b421100f",
+    "copper/LHS098.json": "99dd86ead3b504aa8d9bad9a1f73501acb7e1ee3b72a818092cec0c73e784f5a",
+    "fine/LHS098/model.lua": "1b9c75d5f2c4152192e15f421980dd024ce5d47d1bba1411fea5b650ad415958",
+    "fine/LHS098/design.json": "6d7b9cbbe724d30839ab9a096151489222670d6abcb571e6ea7d944f97907198",
+    "copper/LHS099.json": "0fbfa98504264a611927a89e303ce5ba1106a405624ae8d6e86a106dae10c6ad",
+    "fine/LHS099/model.lua": "af6ba7260e2813bb33976f479a011e3aeeb881cef09b5075a0b6475019da0016",
+    "fine/LHS099/design.json": "7aeab5eb5ff9ffbb6a2ca40d509ec90343dbcf14ecd304e6e568cd694d5660dd",
+    "copper/LHS100.json": "e98cd2c99640e05528631e7b9b708b85af68f80796a64ae3796ff9aa2501f4fb",
+    "fine/LHS100/model.lua": "ebedcf30ac778354966b7a3f2bb5913c533bd7270ae6f4f4095954ee7d7efdd8",
+    "fine/LHS100/design.json": "5e1cc7e01fab20dd12d6acb0683e6e054fc39baa39b9f8961e82e402a122242a",
+    "copper/LHS101.json": "a0b85b3035bbde040d1eec53009eb5c0e85be2e71ecd2a5977ac730fd21e4679",
+    "fine/LHS101/model.lua": "341d03d6bca7dcd9ed2452d7be691727de9ef54f68467a026bdc56143b6bd09a",
+    "fine/LHS101/design.json": "51e824816cf165fd3fbd53253e3382dcb05059e649dfb52b930639e4e55aa0e6",
+    "copper/LHS102.json": "e457d713365c36dbf41d52602d34123373d2cdb83fdeb893cc961ae8bd5b9c74",
+    "fine/LHS102/model.lua": "18cdb7b39ca1b90f20dd68d94581b739e05c45f0d650c714d33a128c6ad09787",
+    "fine/LHS102/design.json": "f365828d6ae6674ad1d2e58eada5619e1096ff8334e85ff60f1689672adf587d",
+    "copper/LHS103.json": "0c0a523e7335164041f77d94427d9b375cddc5031e42ef1451eb8ab0d2c4434e",
+    "fine/LHS103/model.lua": "3e450505d3602fa8de209e4eee198ab221555bef7d1c4edf35d153d73700a3d4",
+    "fine/LHS103/design.json": "51f6282150f8fbc9223e6681d934403ab8ce2869945161ce7944c919568ed2ef",
+    "copper/LHS104.json": "927401db4f37107126cf6e5cf2010805b6f23c588fa52d1d66ab82e7cc4191f3",
+    "fine/LHS104/model.lua": "a45c8776d22f0817fcf1f93716a03adf83e40cbd0857aae932513810cdecc767",
+    "fine/LHS104/design.json": "3b33203a3432a91ce18ddea68eff0899c2187c3cec9a467aa16af9f046b789d5",
+    "copper/LHS105.json": "d13ca22b4958d0625bede09ff00f3ab356fc367728b7cebabc84fdd92bf7021c",
+    "fine/LHS105/model.lua": "71a1c852c7e28a572fe1e4709ce123f32307e111ef7496e32e173f82bf7a47bb",
+    "fine/LHS105/design.json": "3c2a507f9cf418d2099d719520879fce65019e9a74cefdd3298ecbd966ce1c20",
+    "copper/LHS106.json": "5a81610fdd7774afc4063f41f85721adcb8533b0044595667e30b14061d3d1d8",
+    "fine/LHS106/model.lua": "8db1e747d9c16277708df2c8def8f2d55f89ea88261ddaaae4fffcabc57c452f",
+    "fine/LHS106/design.json": "0add902cbe9c4f132a677f0119905866f684cd95a81b7fbbf481cf862230b57a",
+    "copper/LHS107.json": "2254b01c87b29f14d8b1cae1da398e24c38302fef1ac1caad2bf44a9565944b1",
+    "fine/LHS107/model.lua": "7a4919b80e0161be2048f559164bd2fc091baca43da42082a8734586feccaea1",
+    "fine/LHS107/design.json": "9ee8d6ca347411770bc8347f3fc35212c9b8832babf575112566dc8ca1e63643",
+    "copper/LHS108.json": "7b9ff188c7be3afcd3b95d548e6a68a9dbf0a858594293b1422e661cbad89ca8",
+    "fine/LHS108/model.lua": "8532ddecfc96cdb7a9a3b717026d11c5fd69b7f105c0c0c5b8c1c690572babf3",
+    "fine/LHS108/design.json": "d1723331b1ab9da4d8c1ddcc2572802ca6463008e52d3e47a7bef68ce6bca643",
+    "copper/LHS109.json": "9f236a5f6bd5e84b2428f45a7ca45fb49de127e9fad7b6e0c953b688b45ea75d",
+    "fine/LHS109/model.lua": "7ff1129a0951bbd8e32ad5a1b0274b7236d1b48bddedd15c1c22d5cc892409c1",
+    "fine/LHS109/design.json": "ade88fac41bf73658b3f40bb20f8ea8574352454b4699f428486153fc2d1a2b5",
+    "copper/LHS110.json": "9eb2bd95c1617b643178402226fe358f342388f07c86d29378620457f73fa53c",
+    "fine/LHS110/model.lua": "914533fcd10deae7482735a39ce1dbb0e8c015080e6f3627e77af1389b430860",
+    "fine/LHS110/design.json": "4cad42f0bbd8fb489d5125de6ab1847937f6b6d689dae21b4205bdc7cc26478b",
+    "copper/LHS111.json": "d916b601b03e8e3ca537ae3e4948a5b2c9a574fe5e3d98d4559889917121f327",
+    "fine/LHS111/model.lua": "66ed96d4aa8e05348ef477584fc78d65c1153ab8eeb93c5915701f87ea4f84f3",
+    "fine/LHS111/design.json": "47d620406f3ebabd9c120786b4193e86ec3acc6ba7bd0f62bade4ae7406c839b",
+    "copper/LHS112.json": "279c76eef67f1ef624f4262b7afac29bc04cea609b667c2ceea1c30e9f3b1f62",
+    "fine/LHS112/model.lua": "997e5014f4bc56054d5d75d0f16da6e4c9923cad664d403be92345ee126bd88e",
+    "fine/LHS112/design.json": "aff8559e17bf53126df3007407958099b538120da86c209602ec85eefea412ec",
+    "copper/LHS113.json": "a2f0aa2e0f302b9e79c582429a716c1a6b1924f82cad1c5382aaedabdb091856",
+    "fine/LHS113/model.lua": "beedfcc13b598acd118728aa7140463efa145fbdcdaf85a9282464e645a5edd6",
+    "fine/LHS113/design.json": "772c5b75027205b13f6449e5ab00df87dd42e8f5ddb9b30dfc53becaa6b8c895",
+    "copper/LHS115.json": "001e59dd010fb50d5af6994b58cde3a27f7b56ec4d94e56c43c73a6af9299c3e",
+    "fine/LHS115/model.lua": "92db9e64057546fbc434e5369f03419d1d9a9a556233bc8acabd59ec25c22c82",
+    "fine/LHS115/design.json": "e5c8dcb1cad8b7dc2980cd681680d5e163cec6273a92180e6ab8a869f5cbdd4d",
+    "copper/LHS116.json": "7714e81c9e4c0cc78f3186e2354a42a37a76dcdda1ddb9207eb47e3d8e5084a1",
+    "fine/LHS116/model.lua": "b510f375f5b2b3caf52275b10a16bcf27f343c65cad892a2b13ef79cf216b558",
+    "fine/LHS116/design.json": "922a49ac83038dc7fab2bc9d2cce5e976c4642bafde63daf04c78fc22ae48ed5",
+    "copper/LHS117.json": "333c61cc98e21be46ca27400087c462edd59bfe45a8cb3934e0d90f6e08c3d00",
+    "fine/LHS117/model.lua": "49178ccef3e182885221a0fe0f36dc49380966be3b201d0ed56d33a207f16764",
+    "fine/LHS117/design.json": "e02f17c3e9bb576fd66301360abe8a83d4df018e69a26898f5656d6db18583c4",
+    "copper/LHS118.json": "7d5f8cb27a5ad62abdf4c15a52018b4b6a2fb2672b8acb0e2554069bbb02687f",
+    "fine/LHS118/model.lua": "0bc7e7e7e38ca95abe77b1c1ea70b8d71efa0fbcbc8ddd30d12a4cadde55b65f",
+    "fine/LHS118/design.json": "53fe82afb8ff48109fa9515bae4a8612b19113c8e37a07e9ebc6a7ef43cdcbfa",
+    "copper/LHS119.json": "48777b8f790f84abbddba1c0cc56effe2d89e8db8dddf64027b8a2ecfcc20ed0",
+    "fine/LHS119/model.lua": "7ea0354f93fd33bd527e98fc046cab2bdacbe56a0fce64589f822c562d910a5b",
+    "fine/LHS119/design.json": "d9790d28ada1662b64c4ea9986773c6baa5ca4cb77642d3219a5af001269c68b",
+    "copper/LHS120.json": "0271afb22ce165d3ac5629ef883aee2a4a11a0dc2bc9d3d1cf00ca1e8deb2dbe",
+    "fine/LHS120/model.lua": "6cd53c104a8dbf2856e0173e553afb8eca5219f2bea208616613957790af6e5c",
+    "fine/LHS120/design.json": "cb08a0408068195c52070463c914702fddae0cff28c067cf7080dc1f99216bbe",
+    "copper_analytic.csv": "613a787f70713d0d6600e4bbfedb145b6310481ca7a7ffdf26a216f714e8ad7f",
+    "selected_inputs.csv": "2500b53dc1ce8d3fb42674f1063c5ee43c048080f9515e9d5ecd25977ada4a17"
+  },
+  "jobs": [
+    {
+      "sample_id": "LHS001",
+      "mesh": "fine",
+      "case": "fine/LHS001",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS002",
+      "mesh": "fine",
+      "case": "fine/LHS002",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS003",
+      "mesh": "fine",
+      "case": "fine/LHS003",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS004",
+      "mesh": "fine",
+      "case": "fine/LHS004",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS005",
+      "mesh": "fine",
+      "case": "fine/LHS005",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS006",
+      "mesh": "fine",
+      "case": "fine/LHS006",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS007",
+      "mesh": "fine",
+      "case": "fine/LHS007",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS008",
+      "mesh": "fine",
+      "case": "fine/LHS008",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS010",
+      "mesh": "fine",
+      "case": "fine/LHS010",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS011",
+      "mesh": "fine",
+      "case": "fine/LHS011",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS012",
+      "mesh": "fine",
+      "case": "fine/LHS012",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS013",
+      "mesh": "fine",
+      "case": "fine/LHS013",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS014",
+      "mesh": "fine",
+      "case": "fine/LHS014",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS015",
+      "mesh": "fine",
+      "case": "fine/LHS015",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS016",
+      "mesh": "fine",
+      "case": "fine/LHS016",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS017",
+      "mesh": "fine",
+      "case": "fine/LHS017",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS018",
+      "mesh": "fine",
+      "case": "fine/LHS018",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS019",
+      "mesh": "fine",
+      "case": "fine/LHS019",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS020",
+      "mesh": "fine",
+      "case": "fine/LHS020",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS021",
+      "mesh": "fine",
+      "case": "fine/LHS021",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS022",
+      "mesh": "fine",
+      "case": "fine/LHS022",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS023",
+      "mesh": "fine",
+      "case": "fine/LHS023",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS024",
+      "mesh": "fine",
+      "case": "fine/LHS024",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS025",
+      "mesh": "fine",
+      "case": "fine/LHS025",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS026",
+      "mesh": "fine",
+      "case": "fine/LHS026",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS027",
+      "mesh": "fine",
+      "case": "fine/LHS027",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS028",
+      "mesh": "fine",
+      "case": "fine/LHS028",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS029",
+      "mesh": "fine",
+      "case": "fine/LHS029",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS030",
+      "mesh": "fine",
+      "case": "fine/LHS030",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS031",
+      "mesh": "fine",
+      "case": "fine/LHS031",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS032",
+      "mesh": "fine",
+      "case": "fine/LHS032",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS033",
+      "mesh": "fine",
+      "case": "fine/LHS033",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS034",
+      "mesh": "fine",
+      "case": "fine/LHS034",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS035",
+      "mesh": "fine",
+      "case": "fine/LHS035",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS036",
+      "mesh": "fine",
+      "case": "fine/LHS036",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS037",
+      "mesh": "fine",
+      "case": "fine/LHS037",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS038",
+      "mesh": "fine",
+      "case": "fine/LHS038",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS039",
+      "mesh": "fine",
+      "case": "fine/LHS039",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS040",
+      "mesh": "fine",
+      "case": "fine/LHS040",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS041",
+      "mesh": "fine",
+      "case": "fine/LHS041",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS042",
+      "mesh": "fine",
+      "case": "fine/LHS042",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS043",
+      "mesh": "fine",
+      "case": "fine/LHS043",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS044",
+      "mesh": "fine",
+      "case": "fine/LHS044",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS045",
+      "mesh": "fine",
+      "case": "fine/LHS045",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS046",
+      "mesh": "fine",
+      "case": "fine/LHS046",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS047",
+      "mesh": "fine",
+      "case": "fine/LHS047",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS048",
+      "mesh": "fine",
+      "case": "fine/LHS048",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS049",
+      "mesh": "fine",
+      "case": "fine/LHS049",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS050",
+      "mesh": "fine",
+      "case": "fine/LHS050",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS051",
+      "mesh": "fine",
+      "case": "fine/LHS051",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS052",
+      "mesh": "fine",
+      "case": "fine/LHS052",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS053",
+      "mesh": "fine",
+      "case": "fine/LHS053",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS054",
+      "mesh": "fine",
+      "case": "fine/LHS054",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS055",
+      "mesh": "fine",
+      "case": "fine/LHS055",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS056",
+      "mesh": "fine",
+      "case": "fine/LHS056",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS057",
+      "mesh": "fine",
+      "case": "fine/LHS057",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS058",
+      "mesh": "fine",
+      "case": "fine/LHS058",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS059",
+      "mesh": "fine",
+      "case": "fine/LHS059",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS060",
+      "mesh": "fine",
+      "case": "fine/LHS060",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS061",
+      "mesh": "fine",
+      "case": "fine/LHS061",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS062",
+      "mesh": "fine",
+      "case": "fine/LHS062",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS063",
+      "mesh": "fine",
+      "case": "fine/LHS063",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS064",
+      "mesh": "fine",
+      "case": "fine/LHS064",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS065",
+      "mesh": "fine",
+      "case": "fine/LHS065",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS066",
+      "mesh": "fine",
+      "case": "fine/LHS066",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS067",
+      "mesh": "fine",
+      "case": "fine/LHS067",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS068",
+      "mesh": "fine",
+      "case": "fine/LHS068",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS069",
+      "mesh": "fine",
+      "case": "fine/LHS069",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS070",
+      "mesh": "fine",
+      "case": "fine/LHS070",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS071",
+      "mesh": "fine",
+      "case": "fine/LHS071",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS072",
+      "mesh": "fine",
+      "case": "fine/LHS072",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS073",
+      "mesh": "fine",
+      "case": "fine/LHS073",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS074",
+      "mesh": "fine",
+      "case": "fine/LHS074",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS075",
+      "mesh": "fine",
+      "case": "fine/LHS075",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS076",
+      "mesh": "fine",
+      "case": "fine/LHS076",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS077",
+      "mesh": "fine",
+      "case": "fine/LHS077",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS078",
+      "mesh": "fine",
+      "case": "fine/LHS078",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS079",
+      "mesh": "fine",
+      "case": "fine/LHS079",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS080",
+      "mesh": "fine",
+      "case": "fine/LHS080",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS081",
+      "mesh": "fine",
+      "case": "fine/LHS081",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS084",
+      "mesh": "fine",
+      "case": "fine/LHS084",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS085",
+      "mesh": "fine",
+      "case": "fine/LHS085",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS087",
+      "mesh": "fine",
+      "case": "fine/LHS087",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS088",
+      "mesh": "fine",
+      "case": "fine/LHS088",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS089",
+      "mesh": "fine",
+      "case": "fine/LHS089",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS090",
+      "mesh": "fine",
+      "case": "fine/LHS090",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS091",
+      "mesh": "fine",
+      "case": "fine/LHS091",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS092",
+      "mesh": "fine",
+      "case": "fine/LHS092",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS093",
+      "mesh": "fine",
+      "case": "fine/LHS093",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS094",
+      "mesh": "fine",
+      "case": "fine/LHS094",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS096",
+      "mesh": "fine",
+      "case": "fine/LHS096",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS097",
+      "mesh": "fine",
+      "case": "fine/LHS097",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS098",
+      "mesh": "fine",
+      "case": "fine/LHS098",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS099",
+      "mesh": "fine",
+      "case": "fine/LHS099",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS100",
+      "mesh": "fine",
+      "case": "fine/LHS100",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS101",
+      "mesh": "fine",
+      "case": "fine/LHS101",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS102",
+      "mesh": "fine",
+      "case": "fine/LHS102",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS103",
+      "mesh": "fine",
+      "case": "fine/LHS103",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS104",
+      "mesh": "fine",
+      "case": "fine/LHS104",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS105",
+      "mesh": "fine",
+      "case": "fine/LHS105",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS106",
+      "mesh": "fine",
+      "case": "fine/LHS106",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS107",
+      "mesh": "fine",
+      "case": "fine/LHS107",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS108",
+      "mesh": "fine",
+      "case": "fine/LHS108",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS109",
+      "mesh": "fine",
+      "case": "fine/LHS109",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS110",
+      "mesh": "fine",
+      "case": "fine/LHS110",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS111",
+      "mesh": "fine",
+      "case": "fine/LHS111",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS112",
+      "mesh": "fine",
+      "case": "fine/LHS112",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS113",
+      "mesh": "fine",
+      "case": "fine/LHS113",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS115",
+      "mesh": "fine",
+      "case": "fine/LHS115",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS116",
+      "mesh": "fine",
+      "case": "fine/LHS116",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS117",
+      "mesh": "fine",
+      "case": "fine/LHS117",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS118",
+      "mesh": "fine",
+      "case": "fine/LHS118",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS119",
+      "mesh": "fine",
+      "case": "fine/LHS119",
+      "status": "VERIFIED",
+      "reason": ""
+    },
+    {
+      "sample_id": "LHS120",
+      "mesh": "fine",
+      "case": "fine/LHS120",
+      "status": "VERIFIED",
+      "reason": ""
+    }
+  ],
+  "status": "EM_SOURCE_EXPORT_COMPLETE",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.14.7",
+    "windows_com_module_available": true,
+    "solver_connection_tested": false,
+    "run_prerequisites_available": true,
+    "limitation": "A successful COM dispatch and fresh output checks are still required; dependency detection is not a solved case"
+  },
+  "preparation_command": [
+    "C:\\Users\\Jyvting\\miniconda3\\python.exe",
+    "code\\run_member_a_remaining.py",
+    "--prepare-only"
+  ],
+  "new_EM_solves_performed": 114,
+  "new_thermal_solves_performed": 0,
+  "EM_sources_exported": 114,
+  "course_training_labels_generated": 0,
+  "note": "No new medium/fine comparison is claimed for bulk designs; A-only fixed-loss electromagnetic expansion",
+  "bulk_revision": "member-a-remaining-fine-resume-v1",
+  "mesh_policy": "fine_only_after_development_pilot",
+  "solver_attempt_count": 115
+}
