@@ -242,3 +242,12 @@ results/thermal_member_a_batch114_v1/*
 !results/thermal_member_a_batch114_v1/summary.csv
 !results/thermal_member_a_batch114_v1/output_checksums_sha256.txt
 
+# Member B deliveries: track only lightweight CSV/Markdown tables and notes.
+# Raw NPZ/PNG outputs remain under the ignored results/ tree.
+data/member_b_v1_delivery_20261210/*
+!data/member_b_v1_delivery_20261210/*.csv
+!data/member_b_v1_delivery_20261210/*.md
+data/member_b_feedback_sensitivity_20261210/*
+!data/member_b_feedback_sensitivity_20261210/*.csv
+!data/member_b_feedback_sensitivity_20261210/*.md
+

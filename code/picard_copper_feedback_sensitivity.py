@@ -7,7 +7,7 @@ alpha = 3.93e-3 1/K 为铜的常用温度系数，本轮仅为交接估算的**�
 
 取 3 个代表样本（最热、中位、最冷），复用 code/run_pilot6_thermal.py 的单向求解器。
 
-输出：data/member_b_thermal_feedback_20261210/picard_copper_only_sensitivity.csv
+输出：data/member_b_feedback_sensitivity_20261210/picard_copper_only_sensitivity.csv
 """
 from pathlib import Path
 import csv
@@ -21,7 +21,7 @@ from run_pilot6_thermal import load_case_inputs, solve_coupled  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 BATCH = ROOT / "results/thermal_member_a_batch114_v1"
 INPUTS = ROOT / "results/member_a_remaining114_v1"
-OUT = ROOT / "data/member_b_thermal_feedback_20261210/picard_copper_only_sensitivity.csv"
+OUT = ROOT / "data/member_b_feedback_sensitivity_20261210/picard_copper_only_sensitivity.csv"
 CONDITIONS = ROOT / "data/thermal_test_conditions.json"
 
 ALPHA_CU_ASSUMED = 3.93e-3
