@@ -14,11 +14,14 @@
   figures/fig_04_04_loss_vs_rise_114.png
   figures/fig_05_02_LHS006_temperature_field.png
   figures/fig_05_03_batch_sensitivity_114.png
-  data/member_b_thermal_feedback_20261210/temperature_loss_feedback.csv
-  data/member_b_thermal_feedback_20261210/analysis_summary.csv
+  data/member_b_v1_delivery_20261210/v1_max_temperature_labels_114.csv
+  data/member_b_v1_delivery_20261210/v1_mean_temperatures_oneway_fixed_loss_114.csv
+  data/member_b_v1_delivery_20261210/v1_energy_mesh_verification_114.csv
+  data/member_b_v1_delivery_20261210/v1_run_manifest_114.csv
+  data/member_b_feedback_sensitivity_20261210/temperature_loss_feedback.csv
   docs/成员B_114组热场结果摘要_20261210.md
 
-口径：COURSE_EM_LOSS50_ASSUMED_V1 单向稳态；所有未标定标记保持 false。
+V1 主线表只使用单向固定损耗原算结果；带 ASSUMED 的反馈估算单独写入补充分析目录。
 alpha_Cu 仅作为交接估算的假定值写入，不代表已确认参数。
 """
 from pathlib import Path
@@ -36,7 +39,8 @@ BATCH = ROOT / "results/thermal_member_a_batch114_v1"
 INPUTS = ROOT / "results/member_a_remaining114_v1"
 BASELINE = ROOT / "results/thermal_core_copper_model_estimate_v1/summary.csv"
 FIG = ROOT / "figures"
-OUT = ROOT / "data/member_b_thermal_feedback_20261210"
+V1_OUT = ROOT / "data/member_b_v1_delivery_20261210"
+FEEDBACK_OUT = ROOT / "data/member_b_feedback_sensitivity_20261210"
 DOC = ROOT / "docs/成员B_114组热场结果摘要_20261210.md"
 
 AMBIENT_C = 20.0
@@ -266,7 +270,81 @@ def main():
             "Q_mean_W": float(np.mean(q[mask])),
         })
 
-    # ---------- 交接 A 的反馈表 ----------
+    # ---------- 纯 V1 主线交付表（单向固定损耗原算结果，不含反馈预估） ----------
+    summary_by_id = {r["sample_id"]: r for r in summary}
+    batch_relative = BATCH.relative_to(ROOT)
+    input_relative = INPUTS.relative_to(ROOT)
+    checksums_file = (batch_relative / "output_checksums_sha256.txt").as_posix()
+    label_rows, mean_rows, verification_rows, manifest_rows = [], [], [], []
+    for r, w_mean in zip(rows, winding):
+        sid = r["sample_id"]
+        source = summary_by_id[sid]
+        sample_relative = batch_relative / sid
+        manifest_path = sample_relative / "run_manifest.json"
+        manifest = json.loads((ROOT / manifest_path).read_text(encoding="utf-8"))
+        common_flags = {
+            "course_model_version": source["course_model_version"],
+            "data_origin": source["data_origin"],
+            "temperature_feedback_enabled": False,
+            "usable_for_physical_temperature_prediction": False,
+            "physical_validation_passed": False,
+            "complete_training_label_available": False,
+        }
+        label_rows.append({
+            "sample_id": sid,
+            "valid": 1,
+            "P_total": r["Q_loaded_W"],
+            "T_max": r["T_max_C"],
+            "delta_T_max": r["rise_K"],
+            "max_rise_K": r["rise_K"],
+            "conditional_T_max_C": r["T_max_C"],
+            "Q_loaded_W": r["Q_loaded_W"],
+            "P_core_loaded_W": fnum(source["P_core_loaded_W"]),
+            "P_cu_loaded_W": fnum(source["P_cu_loaded_W"]),
+            "h_conv_W_m2K": r["h_conv_W_m2K"],
+            "acceptance_status": r["acceptance_status"],
+            **common_flags,
+        })
+        mean_rows.append({
+            "sample_id": sid,
+            "ambient_C": AMBIENT_C,
+            "winding_mean_rise_K": w_mean,
+            "T_winding_mean_C": AMBIENT_C + w_mean,
+            "core_mean_rise_K": r["core_mean_rise_K"],
+            "T_core_mean_C": AMBIENT_C + r["core_mean_rise_K"],
+            "solid_mean_rise_K": r["solid_mean_rise_K"],
+            "result_kind": "ONEWAY_FIXED_LOSS_V1_ORIGINAL",
+            **common_flags,
+        })
+        verification_rows.append({
+            "sample_id": sid,
+            "max_step_mm": fnum(source["max_step_mm"]),
+            "cells": r["cells"],
+            "medium_fine_max_rise_delta_pct": r["mesh_delta_pct"],
+            "mesh_1pct_criterion_passed": source["mesh_1pct_criterion_passed"],
+            "Q_loaded_W": r["Q_loaded_W"],
+            "Q_out_W": fnum(source["Q_out_W"]),
+            "energy_relative_error": r["energy_err"],
+            "linear_relative_residual": fnum(source["linear_relative_residual"]),
+            "acceptance_status": r["acceptance_status"],
+        })
+        manifest_rows.append({
+            "sample_id": sid,
+            "acceptance_status": r["acceptance_status"],
+            "model_revision": manifest["model_revision"],
+            "solver_sha256": manifest["solver_sha256"],
+            "source_em_json": (input_relative / "em_sources" / f"{sid}_MODEL_ESTIMATE.json").as_posix(),
+            "source_copper_json": (input_relative / "copper" / f"{sid}.json").as_posix(),
+            "run_manifest_json": manifest_path.as_posix(),
+            "summary_csv": (batch_relative / "summary.csv").as_posix(),
+            "output_checksums_sha256_file": checksums_file,
+        })
+    write_csv(V1_OUT / "v1_max_temperature_labels_114.csv", label_rows)
+    write_csv(V1_OUT / "v1_mean_temperatures_oneway_fixed_loss_114.csv", mean_rows)
+    write_csv(V1_OUT / "v1_energy_mesh_verification_114.csv", verification_rows)
+    write_csv(V1_OUT / "v1_run_manifest_114.csv", manifest_rows)
+
+    # ---------- 温度反馈补充分析（含假定参数，非 V1 主线交付） ----------
     feedback_rows = []
     for r, w_mean, c_mean in zip(rows, winding, core_mean):
         scale = 1.0 + ALPHA_CU_ASSUMED * w_mean
@@ -295,29 +373,7 @@ def main():
             "delta_T_estimate_ASSUMED_K": delta_t,
             "status": "ASSUMED_PENDING_MEMBER_A_CONFIRMATION",
         })
-    write_csv(OUT / "temperature_loss_feedback.csv", feedback_rows)
-
-    analysis_rows = []
-    for r, w_mean in zip(rows, winding):
-        analysis_rows.append({
-            "sample_id": r["sample_id"],
-            "turns": r["turns"],
-            "wire_r_m": r["wire_r_m"],
-            "h_conv_W_m2K": r["h_conv_W_m2K"],
-            "P_core_W": r["P_core_W"],
-            "P_cu_active_W": r["P_cu_active_W"],
-            "Q_loaded_W": r["Q_loaded_W"],
-            "max_rise_K": r["rise_K"],
-            "conditional_T_max_C": r["T_max_C"],
-            "winding_mean_rise_K": w_mean,
-            "solid_mean_rise_K": r["solid_mean_rise_K"],
-            "core_mean_rise_K": r["core_mean_rise_K"],
-            "cells": r["cells"],
-            "mesh_delta_pct": r["mesh_delta_pct"],
-            "energy_relative_error": r["energy_err"],
-            "acceptance_status": r["acceptance_status"],
-        })
-    write_csv(OUT / "analysis_summary.csv", analysis_rows)
+    write_csv(FEEDBACK_OUT / "temperature_loss_feedback.csv", feedback_rows)
 
     # ---------- 论文结果摘要 ----------
     lines = []
@@ -385,17 +441,19 @@ def main():
                  f"均匀铁损假设会使峰值温升平均低估 {np.mean(uniform_delta):.2f} K，端部铜损并入二维域的影响不超过 "
                  f"{endturn_delta.max():.3f} K。上述结果均为课程模型假设下的数值估计，未经过物理实验标定。\n")
     lines.append("## 7. 双向耦合（Picard）推进结论\n")
-    lines.append("- 仓库中没有可用的 Picard 迭代脚本；按 `docs/course_em_loss50_assumed_v1.md`，开启双向耦合需要 A 提供"
+    lines.append("- 仓库中没有完整的双向温度耦合 Picard 脚本；现有脚本仅覆盖下述铜电阻反馈敏感性。"
+                 "按 `docs/course_em_loss50_assumed_v1.md`，开启双向耦合需要 A 提供"
                  "温度相关电磁回算接口（铜电阻温度系数、铁损温度修正）与热物性温度关系。")
     lines.append(f"- 已用假定的铜电阻温度系数 alpha = {ALPHA_CU_ASSUMED} 1/K 做本地“电阻温度反馈”敏感性试算"
                  "（`code/picard_copper_feedback_sensitivity.py`，无需重跑 FEMM）：代表样本 LHS006/LHS019/LHS016 "
                  "均在 1–2 次迭代内收敛，LHS006 绕组平均温升 +0.027 K、最高温升仅 +0.006 K；按 114 组逐样本估算，"
                  "铜损增量最大 0.0122 W，对应温升变化最大 0.011 K。")
     lines.append("- 真正的卡点是**铁损温度修正**与 A 的温度回算接口，而不是铜电阻反馈；在此之前论文统一按单向稳态表述。\n")
-    lines.append("## 8. 交接文件\n")
-    lines.append("- `data/member_b_thermal_feedback_20261210/temperature_loss_feedback.csv`：114 行，"
-                 "含每个样本的 `T_winding_mean_C`、`T_core_mean_C` 与损耗，供 A 做温度相关回算。")
-    lines.append("- `data/member_b_thermal_feedback_20261210/analysis_summary.csv`：合并设计变量与温升指标的轻量分析表。")
+    lines.append("## 8. 交付文件（主线与补充分析分开保存）\n")
+    lines.append("- `data/member_b_v1_delivery_20261210/`：纯单向固定损耗 V1 主线交付，含最高温升标签、"
+                 "V1 原算均温、能量与网格核验、运行清单；不含任何 ASSUMED 反馈预估列。")
+    lines.append("- `data/member_b_feedback_sensitivity_20261210/`：温度反馈补充分析，含假定 alpha 的逐样本估算和"
+                 "3 个代表样本的 Picard 敏感性试算；不作为 V1 主线交付条件。")
     DOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"samples={len(rows)} rise={stats['min']:.2f}..{stats['max']:.2f} median={stats['median']:.2f}")
@@ -403,7 +461,8 @@ def main():
     print(f"hottest={hottest['sample_id']} {hottest['rise_K']:.2f} K")
     print(f"copper share max={copper_share_pct.max():.5f}%")
     print(f"figures -> {FIG}")
-    print(f"tables  -> {OUT}")
+    print(f"V1 tables -> {V1_OUT}")
+    print(f"feedback  -> {FEEDBACK_OUT}")
     print(f"summary -> {DOC}")
 
 
