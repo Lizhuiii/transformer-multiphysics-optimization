@@ -1,0 +1,239 @@
+{
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "numerical_protocol": "EM_FINE_THERMAL2MM_CENTROID_CEIL_V1",
+  "status": "ADOPTED_FOR_COURSE_MODEL_USE",
+  "frozen_on": "2026-12-07",
+  "decision_owner": "江玉婷 / 成员A",
+  "decision_basis": "User explicitly selected the one-way 2D course model; A defines and maintains this contract. This records the user decision, not evidence of B/C acknowledgement.",
+  "scope": {
+    "em_to_thermal": "one_way_fixed_loss",
+    "temperature_feedback_enabled": false,
+    "Picard_iteration_required": false,
+    "experimental_validation_required_for_course_labels": false,
+    "physical_validation_passed": false,
+    "whole_device_temperature_available": false
+  },
+  "upstream": {
+    "em_revision": "COURSE_EM_LOSS50_ASSUMED_V1",
+    "em_directory": "data/member_a_em_release_20261126",
+    "thermal_directory": "results/thermal_core_copper_model_estimate_v1",
+    "reviewed_main_head": "326bc5f7bb4bcc22008b30e86387ad96f51e0e15",
+    "thermal_solver_snapshot_commit": "273be7735f9595b6eeadae1c865c66a1656f6c4b",
+    "thermal_solver_snapshot_sha256": "73a7929bfffdfb9c90f8f2b23ee0c659a1bf0f6930758621d9430cbced376d1d"
+  },
+  "inputs": {
+    "features": [
+      "core_w",
+      "window_h",
+      "turns",
+      "wire_r",
+      "h_conv"
+    ],
+    "derived_core_h": "window_h + 1.2*core_w",
+    "design_space": {
+      "core_w": {
+        "lower": 0.1,
+        "upper": 0.16,
+        "unit": "m"
+      },
+      "window_h": {
+        "lower": 0.18,
+        "upper": 0.35,
+        "unit": "m"
+      },
+      "turns": {
+        "lower": 200.0,
+        "upper": 500.0,
+        "unit": "1"
+      },
+      "wire_r": {
+        "lower": 0.0005,
+        "upper": 0.0012,
+        "unit": "m"
+      },
+      "h_conv": {
+        "lower": 5.0,
+        "upper": 25.0,
+        "unit": "W/(m^2*K)"
+      }
+    },
+    "frequency_Hz": 50,
+    "mmf_rms_Aturn": 50,
+    "primary_current_rms_A": "50/turns",
+    "secondary_current_rms_A": 0,
+    "depth_m": 0.12,
+    "excitation_convention": "FEMM peak phasor current sqrt(2)*50/N; full N turns per outgoing/return section",
+    "em_default_1500_Aturn_forbidden": true
+  },
+  "electromagnetic_loss": {
+    "em_mesh": "fine_original_air_domain",
+    "loss_curve_and_material": "Reuse frozen upstream course_model_contract.json; no new material calibration",
+    "B_steel_proxy_admissible_T": [
+      0,
+      2.1
+    ],
+    "out_of_range_action": "reject_and_record_failure_no_clamping",
+    "copper_resistivity_ohm_m": 1.72e-08,
+    "copper_reference_temperature_assumed_C": 20,
+    "temperature_feedback": false,
+    "total_core_curve_do_not_add_femm_eddy_again": true
+  },
+  "thermal": {
+    "ambient_C": 20,
+    "k_core_W_mK": 20,
+    "k_winding_W_mK": 2,
+    "k_window_W_mK": 0.026,
+    "h_outer": "read sample h_conv, applied to four outer sides of geometry.core",
+    "thermal_domain": "geometry.core rectangle, including windows and allocated winding blocks; electromagnetic outer air is not the thermal domain",
+    "front_back": "adiabatic",
+    "interface": "perfect_temperature_and_flux_continuity",
+    "window_model": "stationary_conduction",
+    "radiation_enabled": false,
+    "temperature_feedback_enabled": false,
+    "max_cell_mm": 2,
+    "mesh_screen_mm": [
+      8,
+      4,
+      2
+    ],
+    "grid_builder": "aligned_axis with ceil((b-a)/max_step), no epsilon; retained to match existing fields",
+    "core_source_mapping": "centroid_power_binning_v1; preserves total power, not triangle-cell overlap integration",
+    "unreported_coordinate_clipping_or_window_snapping_allowed_for_new_runs": false
+  },
+  "targets": {
+    "P_total_model_W": {
+      "formula": "P_core_model_W + P_cu_full_W",
+      "unit": "W",
+      "domain": "modeled core plus full winding, including end-turn copper",
+      "primary_optimization_objective": true
+    },
+    "delta_T_cross_section_K": {
+      "formula": "max(T on modeled 2D cross-section) - ambient_C",
+      "unit": "K",
+      "domain": "2D effective cross-section only; end-turn heat excluded",
+      "primary_optimization_objective": true
+    },
+    "T_max_cross_section_C": {
+      "formula": "ambient_C + delta_T_cross_section_K",
+      "unit": "degC",
+      "optimization_use": "derived display only"
+    },
+    "P_loaded_2d_W": {
+      "formula": "P_core_model_W + P_cu_active_W",
+      "unit": "W",
+      "use": "thermal power balance, not a replacement for total-loss objective"
+    },
+    "power_identity": "P_total_model_W = P_loaded_2d_W + P_cu_end_W",
+    "different_target_domains_are_intentional": true
+  },
+  "end_turns": {
+    "nominal_thermal_scheme": "excluded_from_2d_cross_section_tracked_separately",
+    "include_in_total_loss_objective": true,
+    "include_in_nominal_2d_thermal_load": false,
+    "lumped_sensitivity_role": "diagnostic alternative only; exclude from nominal label and training pool",
+    "real_3d_temperature_upper_bound_claim_allowed": false
+  },
+  "admission": {
+    "model_and_numerical_protocol_must_match": true,
+    "geometry_and_feature_units_must_match": true,
+    "all_targets_and_powers_finite": true,
+    "nonnegative_power_and_rise_required": true,
+    "power_balance_rtol": 1e-08,
+    "power_balance_atol_W": 1e-10,
+    "max_energy_relative_error": 1e-08,
+    "max_linear_relative_residual": 1e-07,
+    "max_medium_fine_temperature_difference_percent": 1.0,
+    "threshold_scope": "New course-data admission policy, not experimental validation or replacement of old EM peak/RMS criteria",
+    "fine_field_table_agreement_atol_K": 1e-08,
+    "new_run_provenance": [
+      "input file SHA-256",
+      "effective conditions after sample h override",
+      "EM and thermal solver source SHA-256",
+      "source snapshot commit when available",
+      "exact run command",
+      "mesh and mapping versions",
+      "clipped/snapped/outside centroid counts, all zero for ordinary admission",
+      "output file SHA-256 and failure log"
+    ],
+    "legacy_five_baseline_exception": "Published fields audited independently; run-time solver hash/command absent, so retain as engineering baselines only. A post-hoc source snapshot is not a recorded run-time commit.",
+    "course_label_eligible_is_not_physical_validation": true,
+    "complete_training_label_available_in_old_source_remains_false": true
+  },
+  "dataset_policy": {
+    "baseline_S001_S005_role": "engineering_baseline_only",
+    "baseline_training_pool_eligible": false,
+    "baseline_formal_holdout_eligible": false,
+    "lhs120_role": "candidate_designs_not_labels",
+    "split_owner": "C",
+    "proposed_seed": 42,
+    "proposed_train_validation_test": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "group_split_key": "same structural inputs core_w, window_h, turns, wire_r; h_conv variants and repeated meshes/sensitivities stay in one group",
+    "pilot_samples_role": "development_only; never final validation or test",
+    "normalization": "fit training partition only",
+    "invalid_rows": "retain IDs and reasons; exclude from training, no fabricated labels",
+    "forbidden_mixing": [
+      "old copper-only temperatures",
+      "uniform-core diagnostic",
+      "end-turn-lumped diagnostic",
+      "DC16 or other reference geometry",
+      "different MMF/frequency",
+      "different source model or numerical protocol without documented equivalence review"
+    ],
+    "formal_training_requires": "C releases a screened, versioned labeled dataset and fixed split; five baselines alone are not sufficient evidence"
+  },
+  "optimization": {
+    "objectives": [
+      "P_total_model_W",
+      "delta_T_cross_section_K"
+    ],
+    "vary": [
+      "core_w",
+      "window_h",
+      "turns",
+      "wire_r"
+    ],
+    "fixed_h_conv_W_m2K": 10,
+    "h_conv_is_training_scenario_feature": true,
+    "h_sensitivity_scenarios_W_m2K": [
+      5,
+      25
+    ],
+    "reason": "Do not obtain structural optimization gains by increasing an unpriced cooling coefficient; analyze alternative cooling scenarios separately.",
+    "turns_integer": true,
+    "constraints_active": [
+      "input bounds",
+      "existing winding-fit geometry checks"
+    ],
+    "temperature_limit_C": null,
+    "current_density_limit_A_m2": null,
+    "safety_thresholds_must_not_be_invented": true,
+    "rated_output_equivalence_claim_allowed": false,
+    "surrogate_optima_require_A_B_numerical_recheck": true
+  },
+  "physics_informed_model_rules": {
+    "P_total_pred_lower_bound": "P_cu_full computed using the approved rectangular winding model",
+    "nonnegative_core_loss_and_rise": true,
+    "thermal_balance_uses": "P_loaded_2d_W, never P_total_model_W",
+    "Q_equals_hA_times_max_rise_claim_allowed": false,
+    "scalar_output_model_can_claim_spatial_PDE_residual": false,
+    "implementation_owner": "C; choose and document physics constraints consistent with available outputs"
+  },
+  "responsibilities": {
+    "A": "Maintain model/label contract; EM geometry, batch fields and loss export; verify EM inputs/results; own chapters 2/3 scope alignment",
+    "B": "Thermal batch support, nominal mapping/power checks, provenance; revise chapters 4/5 for the approved one-way scope; no Picard obligation in V1",
+    "C": "Sampling/splits, schema adapter for new course labels, MLP and physics-constrained comparison, optimization and code integration",
+    "all": "Follow shared version; jointly review manuscript and numerical rechecks; no claims of unobserved member acknowledgement"
+  },
+  "version_changes_requiring_new_contract_or_numerical_protocol": [
+    "feedback/Picard",
+    "different nominal end-turn heat inclusion",
+    "material or excitation changes",
+    "loss-curve or stacking conversion changes",
+    "boundary/conductivity changes",
+    "different main EM/thermal mesh or source remapping algorithm"
+  ]
+}
