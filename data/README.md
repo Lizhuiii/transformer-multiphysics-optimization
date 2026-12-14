@@ -1,3 +1,5 @@
+> **2026-12-14 成员A字段核对与当前入口：** B的114组单向固定损耗V1热场已交付，最高温升与验收表见[member_b_v1_delivery_20261210](member_b_v1_delivery_20261210/README.md)。A按同ID账本逐组核对后，新增[power_mapping_114.csv及核验说明](member_a_power_mapping_20261214/README.md)。优化损耗使用含端部的`P_total_model_W`，热平衡使用`P_loaded_2d_W`，温升使用`delta_T_cross_section_K`。B原表`P_total`只是二维加载功率别名。114组映射通过不等于正式训练准入；C仍需核对版本和追溯、发布课程数据集及固定划分。开发6组不得进入最终验证或测试。下方旧状态供历史追溯。
+
 > **2026-12-08 A六组电磁已验收：** [独立核验记录](member_a_lhs_pilot_20261207/completed_run_review_20261208.json)及[损耗账本](member_a_lhs_pilot_20261207/completed_loss_accounting_20261208.csv)。12个场/6组源通过，热场尚未完成。完整原始ZIP尚未全量入库；下方12月7日准备状态供追溯。
 
 > **成员A六组试跑准备（2026-12-07）：** [输入、解析铜损、任务哈希与环境记录](member_a_lhs_pilot_20261207/README.md)。本目录的新6组铁损和温升仍为空，不是训练标签。
