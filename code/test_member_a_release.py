@@ -28,4 +28,24 @@ class ReleaseReadinessTests(unittest.TestCase):
             p=root/'data/thermal_active_copper_v2_50/S001.json';x=json.loads(p.read_text());x['source']['regions'][0]['allocated_power_W']=999;p.write_text(json.dumps(x))
             with self.assertRaisesRegex(ValueError,'hash'):check(root)
 
+    def test_import_refactor_is_reproduced_with_zero_power_difference(self):
+        result=check()
+        self.assertEqual(result['copper_reproduction']['reproduced_designs'],5)
+        self.assertEqual(result['copper_reproduction']['max_copper_power_difference_W'],0)
+        self.assertEqual(result['copper_provenance']['status'],'historical_source_and_reviewed_import_refactor_verified')
+    def test_tampered_current_script_is_not_allowed_by_bridge(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);shutil.copytree(ROOT/'data',root/'data');(root/'code').mkdir()
+            for n in ('em_model.py','build_femm_model.py','postprocess_copper_v2.py'):
+                shutil.copyfile(ROOT/'code'/n,root/'code'/n)
+            p=root/'code/postprocess_copper_v2.py';p.write_bytes(p.read_bytes()+b'\n# unreviewed change\n')
+            with self.assertRaisesRegex(ValueError,'hash'):check(root)
+    def test_tampered_historical_script_is_not_allowed_by_bridge(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);shutil.copytree(ROOT/'data',root/'data');(root/'code').mkdir()
+            for n in ('em_model.py','build_femm_model.py','postprocess_copper_v2.py'):
+                shutil.copyfile(ROOT/'code'/n,root/'code'/n)
+            p=root/'data/copper_v2_source_20261118.py';p.write_bytes(p.read_bytes()+b'\n# changed\n')
+            with self.assertRaisesRegex(ValueError,'hash'):check(root)
+
 if __name__=='__main__':unittest.main()
