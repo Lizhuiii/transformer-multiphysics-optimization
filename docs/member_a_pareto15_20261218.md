@@ -66,3 +66,12 @@ python code/run_member_a_pareto15.py --package
 已对全部15个正式参数完成离线输入准备；生成15份细网格任务，实算次数为0。新增测试使用人工构造磁场，仅检查断点续算、输入变更阻断、损坏结果撤销、显式重试归档、功率闭合与打包；不代表真实FEMM结果。
 
 新旧批处理相关回归测试共30项全部通过（`PYTHONPATH=code python -m unittest test_member_a_course_batch test_member_a_remaining test_member_a_pareto15`）。后续已查清并修复历史铜损追溯检查：差异仅为导入重构，五组CSV及源JSON独立重现一致，最大铜损差0 W；保留旧清单与结果，补入精确历史脚本和版本对照。成员A相关63项测试全部通过，见[核查与修复说明](member_a_copper_provenance_fix_20261218.md)。实际15组FEMM回代仍待Windows运行。
+
+
+## Windows换行兼容修复（2026-12-18）
+
+旧入口把C交付文件的字节哈希直接与Git版本比较。仓库`* text=auto`允许Windows检出为CRLF，因此参数内容不变时也可能报`C delivery changed`。新版只在确认C交付时将CRLF规范化为LF后比对；不忽略空格、BOM、数值、列名、编号或版本变化。运行记录仍保存并严格校验本机文件的原始字节哈希，避免准备后文件变动。
+
+GitHub Desktop拉取最新main后，双击`run_member_a_pareto15.bat`选2即可重试。这个报错发生在准备/计算之前，不代表已经完成或算坏了某一组。无需删除结果目录；若后续提示准备后的代码或输入变化，应保留记录再核查。
+
+新增3项换行与真实参数变更测试；成员A相关测试现为66项全部通过。另将全部三份C交付文件转换为Windows CRLF，实测完成15份输入准备及原始哈希复核，新FEMM求解仍为0。
