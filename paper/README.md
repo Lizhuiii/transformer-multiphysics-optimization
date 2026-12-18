@@ -1,5 +1,9 @@
 # 论文目录
 
+> **2026-12-18 A后续交接：** 据A提供的本机打包回执，15组Pareto代表方案电磁回算热源包已生成，A已确认发给B。见[交付回执](../data/member_a_pareto15_delivery_receipt_20261218.json)。当前尚未收到这批5份轻量功率/核验文件，未独立复核包内逐组数值；本轮只更新交接状态，第三章Word和Markdown仍保留12月16日已核对版本，收到汇总后同步补入本批电磁结果。B的15组热场及C的最终预测误差不在此次确认范围。
+
+待补：`em_loss_accounting.csv`、`power_handoff.csv`、`collection_report.json`、`handoff_status.json`、`package_record.json`。
+
 成员A（江玉婷）于2026-12-16更新第3章Word与Markdown。保留`COURSE_EM_LOSS50_ASSUMED_V1`五组基准的方程、损耗、空间源、数值筛查及敏感性，补入120组LHS电磁计算与热源导出、114组A/B功率映射核对及单向二维V1交接约定。实验材料标定和热点收敛未通过；本章不包含代理训练、优化或回算结果。
 
 | 文件 | 内容 | 状态 |
