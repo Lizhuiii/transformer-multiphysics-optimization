@@ -1,0 +1,11 @@
+{
+  "status": "EM_SOURCE_EXPORT_COMPLETE",
+  "em_verified": 15,
+  "expected": 15,
+  "next_owner": "B: frozen_no_epsilon 2 mm thermal solve, then C: prediction comparison",
+  "thermal_solves": 0,
+  "training_labels_generated": 0,
+  "physical_validation_passed": false,
+  "c_delivery_commit": "52ee0e764dca78579903120da8aeeb2eb3f9f04d",
+  "summary_sha256": "1d1803d92474ae2c92f538c20978686955044361f69cc2aa49b06b160cc18cf5"
+}

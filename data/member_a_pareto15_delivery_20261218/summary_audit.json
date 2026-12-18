@@ -1,0 +1,44 @@
+{
+  "status": "PASS_LIGHTWEIGHT_TABLES_AND_RECORDED_HASH_CROSSCHECK",
+  "checked_designs": 15,
+  "contract_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "canonical_alias_max_abs_difference_W": 0.0,
+  "power_identity_max_abs_residual_W": 1.4210854715202004e-14,
+  "handoff_table_byte_hash_matches": true,
+  "recorded_interface_hash_pairs_matched": 15,
+  "recorded_npz_hash_pairs_matched": 15,
+  "total_loss_range_W": [
+    63.181987210561,
+    76.85268025405958
+  ],
+  "end_copper_range_W": [
+    0.009900644914888351,
+    0.030939197144752933
+  ],
+  "total_loss_prediction_MAPE_percent": 0.8774860311495457,
+  "total_loss_prediction_max_RE_percent": 2.047910689460227,
+  "total_loss_prediction_max_abs_error_W": 1.5738742540595752,
+  "total_successful_solver_runs_recorded": 15,
+  "new_solves_in_final_collection_invocation": 0,
+  "thermal_results_reviewed": false,
+  "raw_FEMM_fields_independently_reviewed": false,
+  "source_JSON_NPZ_bytes_independently_rehashed": false,
+  "package_bytes_independently_rehashed": false,
+  "physical_validation_passed": false,
+  "package_record": {
+    "file": "pareto15_EM_handoff.zip",
+    "sha256": "2e7a0e2c9b5cea117267309e317a5c11ee05d73f1bcf510883d0193921918e74",
+    "bytes": 167038142,
+    "contents": "B handoff sources and run records; raw FEM files remain in original local result directory"
+  },
+  "evidence_sha256": {
+    "collection_report.json": "87514d2cf23436b0a44b7c8c0946cad6f434115c902c84328a06cab6e53e142d",
+    "handoff_status.json": "c5a4ce205fdc1aba749fb479be2ad77a68bd05cfd2b63d0c9e2872320c9cd864",
+    "package_record.json": "91532c78c842f1c70a53f5d27e4f1a2d9a1d491770e8343c6404d29d69afc5bd",
+    "em_prediction_comparison.csv": "a0709a5b07cacace67c48a2e16109c41aea229df6dcbede2d8a8cff7e30bd582",
+    "power_handoff.csv": "1d1803d92474ae2c92f538c20978686955044361f69cc2aa49b06b160cc18cf5",
+    "em_loss_accounting.csv": "dc51156d37f84ff5062be5866e7f666bf1f928105e146d0260aaa2549b31cabf"
+  },
+  "prediction_source": "data/member_c_v1_delivery_20261218/pareto_representative_predictions.csv",
+  "prediction_source_sha256": "10b153db91ef0e8e9057049971de073389eba052e8cfa6fbd2c2dcae1470a85e"
+}

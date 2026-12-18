@@ -1,0 +1,6 @@
+{
+  "file": "pareto15_EM_handoff.zip",
+  "sha256": "2e7a0e2c9b5cea117267309e317a5c11ee05d73f1bcf510883d0193921918e74",
+  "bytes": 167038142,
+  "contents": "B handoff sources and run records; raw FEM files remain in original local result directory"
+}
