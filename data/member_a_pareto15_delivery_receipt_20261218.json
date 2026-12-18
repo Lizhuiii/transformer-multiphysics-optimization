@@ -1,0 +1,52 @@
+{
+  "record_date": "2026-12-18",
+  "owner": "江玉婷 / 成员A",
+  "course_model_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "record_status": "USER_REPORTED_PACKAGE_CREATED_AND_SENT_TO_B",
+  "sample_ids": [
+    "P_REP01",
+    "P_REP02",
+    "P_REP03",
+    "P_REP04",
+    "P_REP05",
+    "P_REP06",
+    "P_REP07",
+    "P_REP08",
+    "P_REP09",
+    "P_REP10",
+    "P_REP11",
+    "P_REP12",
+    "P_REP13",
+    "P_REP14",
+    "P_REP15"
+  ],
+  "package": {
+    "file": "pareto15_EM_handoff.zip",
+    "relative_local_path": "results/member_a_pareto15_v1/pareto15_EM_handoff.zip",
+    "reported_sha256": "2e7a0e2c9b5cea117267309e317a5c11ee05d73f1bcf510883d0193921918e74",
+    "reported_bytes": 167038142,
+    "independently_rehashed": false
+  },
+  "evidence": {
+    "package_command_output_provided_by_A": true,
+    "A_confirmed_sent_to_B": true,
+    "B_receipt_confirmed": null,
+    "package_contents_independently_reviewed": false,
+    "per_sample_power_tables_reviewed": false
+  },
+  "missing_for_repository_audit": [
+    "em_loss_accounting.csv",
+    "power_handoff.csv",
+    "collection_report.json",
+    "handoff_status.json",
+    "package_record.json"
+  ],
+  "next_steps": {
+    "A": "Provide lightweight summaries for repository audit and chapter 3 numerical update; retain raw local fields",
+    "B": "Receive and verify source package, execute frozen V1 thermal back-substitution",
+    "C": "Compare predictions with A/B back-substitution after results arrive"
+  },
+  "thermal_backsub_verified": false,
+  "prediction_error_evaluation_completed": false,
+  "physical_validation_passed": false
+}
