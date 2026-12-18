@@ -1,0 +1,53 @@
+{
+  "data_origin": "DECLARED_COURSE_MODEL_ESTIMATE",
+  "dataset_role": "official_training_pool",
+  "course_model_version": "COURSE_EMTHERMAL_2D_ONEWAY_V1",
+  "numerical_protocol": "EM_FINE_THERMAL2MM_CENTROID_CEIL_V1",
+  "grid_rounding_mode": "frozen_no_epsilon",
+  "em_revision": "COURSE_EM_LOSS50_ASSUMED_V1",
+  "expected_working_condition": {
+    "frequency_hz": 50,
+    "mmf_rms_aturn": 50,
+    "secondary_current_rms_A": 0,
+    "mesh": "fine 2 mm thermal, frozen_no_epsilon"
+  },
+  "ambient_c": 20,
+  "seed": 42,
+  "eligible": 114,
+  "excluded": {
+    "development_pilots": [
+      "LHS082",
+      "LHS009",
+      "LHS086",
+      "LHS095",
+      "LHS114",
+      "LHS083"
+    ],
+    "engineering_baselines": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005"
+    ]
+  },
+  "split_counts": {
+    "train": 80,
+    "validation": 17,
+    "test": 17
+  },
+  "group_split_key": "same structural inputs core_w, window_h, turns, wire_r; h_conv variants and repeated meshes/sensitivities stay in one group",
+  "physical_validation_passed": false,
+  "complete_training_label_available": false,
+  "usable_for_physical_claims": false,
+  "P_total_definition": "P_total_model_W = P_core_model_W + P_cu_full_W (includes end-turn copper)",
+  "thermal_balance_definition": "P_loaded_2d_W = P_core_model_W + P_cu_active_W (excludes end-turn copper)",
+  "sources": {
+    "designs": "data/member_a_remaining114_v1/remaining_designs.csv",
+    "em_loss_accounting": "results/member_a_remaining114_v1/em_loss_accounting.csv",
+    "thermal_labels": "data/member_b_v1_delivery_20261210/v1_max_temperature_labels_114.csv",
+    "thermal_summary": "results/thermal_member_a_batch114_v1/summary.csv",
+    "power_mapping": "data/member_a_power_mapping_20261214/power_mapping_114.csv",
+    "contract": "data/course_model_oneway_v1/contract.json"
+  }
+}

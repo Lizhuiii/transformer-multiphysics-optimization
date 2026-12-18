@@ -28,6 +28,7 @@ from member_c_physics import (
     PHYSICS_FEATURE_NAMES,
     SYNTHETIC_DATA_ORIGIN,
     compute_physics_features,
+    compute_rect_copper_parts,
     generate_synthetic_dataset,
     load_prepared_dataset,
 )
@@ -267,10 +268,11 @@ class SurrogateMLP:
 
         # Precompute physics vectors for training samples when physics_constrained
         if self.mode == "physics_constrained":
-            # Feature 4 = h_conv, Feature 7 = inv_h_A = 1/(h_conv*A_conv), Feature 8 = p_cu
+            # Feature 4 = h_conv, Feature 7 = inv_h_A = 1/(h_conv*A_conv), Feature 8 = p_cu_full
             h_conv = x_train_feat[:, 4]
             inv_h_a = x_train_feat[:, 7]
             p_cu = x_train_feat[:, 8]
+            _, _, p_cu_end = compute_rect_copper_parts(x_train_raw)
             # Exact partial derivative of standardized features w.r.t. h_conv:
             # feat[4] = h_conv -> d/dh = 1; feat[7] = 1/(h_conv*A) -> d/dh = -inv_h_a / h_conv
             dh_raw = np.zeros_like(x_train_feat)
@@ -278,7 +280,7 @@ class SurrogateMLP:
             dh_raw[:, 7] = -inv_h_a / np.maximum(h_conv, 1e-6)
             dh_norm_feat = dh_raw / self.x_scaler.scale[None, :]
         else:
-            inv_h_a = p_cu = dh_norm_feat = None
+            inv_h_a = p_cu = p_cu_end = dh_norm_feat = None
 
         # Adam state
         m_w = [np.zeros_like(w) for w in self.weights]
@@ -312,11 +314,13 @@ class SurrogateMLP:
                 cu_loss = float(np.mean(cu_viol ** 2))
                 d_out[:, 0] += self.lambda_copper * (2.0 / n_samples) * (-cu_viol)
 
-                # 2. PDE convective lower bound: delta_T_max >= P_total / (h_conv * A_conv)
-                dt_surf_min = np.maximum(0.0, p_pred) * inv_h_a
+                # 2. 2D convective energy lower bound: delta_T >= P_loaded_2d / (h_conv * A_conv)
+                # where P_loaded_2d = P_total_model - P_cu_end (end turns excluded from 2D thermal domain).
+                p_loaded_2d_pred = np.maximum(0.0, p_pred - p_cu_end)
+                dt_surf_min = p_loaded_2d_pred * inv_h_a
                 conv_viol = np.maximum(0.0, dt_surf_min - dt_pred) / self.y_scaler.scale[1]
                 conv_loss = float(np.mean(conv_viol ** 2))
-                active_conv = (dt_surf_min > dt_pred) & (p_pred > 0.0)
+                active_conv = (dt_surf_min > dt_pred) & (p_pred > p_cu_end)
                 d_conv_dt = np.where(active_conv, -conv_viol, 0.0)
                 d_conv_p = np.where(
                     active_conv,
@@ -398,6 +402,7 @@ class SurrogateMLP:
         preds = self.predict(arr)
         p_pred, dt_pred = preds[:, 0], preds[:, 1]
         p_cu = feats[:, 8]
+        _, _, p_cu_end = compute_rect_copper_parts(arr)
         inv_h_a = feats[:, 7]
 
         # Finite-difference monotonicity check d(delta_T_max)/d(h_conv) <= 0
@@ -407,7 +412,7 @@ class SurrogateMLP:
         dt_plus = self.predict(arr_plus)[:, 1]
         mono_ok = (dt_plus - dt_pred) <= 1e-9
 
-        energy_lb_ok = dt_pred >= (p_pred * inv_h_a - 1e-6)
+        energy_lb_ok = dt_pred >= (np.maximum(0.0, p_pred - p_cu_end) * inv_h_a - 1e-6)
         copper_lb_ok = p_pred >= (p_cu - 1e-6)
         pos_ok = (p_pred > 0.0) & (dt_pred > 0.0)
         return {
@@ -469,8 +474,14 @@ def train_and_compare(
     outdir.mkdir(parents=True, exist_ok=True)
     comparison: dict[str, Any] = {
         "data_origin": metadata.get("data_origin", "REAL_PREPARE_SAMPLES"),
+        "course_model_version": metadata.get("course_model_version"),
+        "numerical_protocol": metadata.get("numerical_protocol"),
+        "dataset_role": metadata.get("dataset_role"),
+        "physical_validation_passed": bool(metadata.get("physical_validation_passed", False)),
+        "complete_training_label_available": bool(metadata.get("complete_training_label_available", False)),
         "usable_for_physical_claims": bool(metadata.get("usable_for_physical_claims", True))
         and metadata.get("data_origin") != SYNTHETIC_DATA_ORIGIN,
+        "P_total_definition": metadata.get("P_total_definition"),
         "seed": seed,
         "epochs": epochs,
         "split_counts": {

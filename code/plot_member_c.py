@@ -56,7 +56,7 @@ def plot_lhs_distribution(lhs_csv: Path, out_path: Path, banner: str = "") -> No
     axes[2].hist(h_conv, bins=12, color="#3b6e8c", edgecolor="white")
     axes[2].set(xlabel="h_conv (W/(m^2*K))", ylabel="Sample count", title="Convection Coefficient Strata")
 
-    title = f"120 LHS Candidate Designs (seed=42, 100% feasible){banner}"
+    title = f"LHS Candidate Designs ({len(rows)} samples, seed=42, 100% feasible){banner}"
     fig.suptitle(title, fontsize=11.5)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=180)
@@ -108,38 +108,71 @@ def plot_surrogate_comparison(surrogate_dir: Path, out_path: Path, banner: str =
     axes[2].set(ylabel="Relative Error (%)", title="Test Error Comparison")
     axes[2].legend(frameon=False, fontsize=8.5)
 
-    fig.suptitle(f"Pure-Data MLP vs Physics-Constrained MLP (18 Test Samples){banner}", fontsize=11.5)
+    fig.suptitle(f"Pure-Data MLP vs Physics-Constrained MLP ({len(preds)} Test Samples){banner}", fontsize=11.5)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=180)
     plt.close(fig)
 
 
-def plot_pareto_and_backsub(opt_dir: Path, out_pareto: Path, out_err: Path, banner: str = "") -> None:
+def plot_pareto_and_backsub(
+    opt_dir: Path,
+    out_pareto: Path,
+    out_err: Path | None,
+    banner: str = "",
+    h5_dir: Path | None = None,
+    h25_dir: Path | None = None,
+) -> None:
     pareto_rows = _read_csv(opt_dir / "pareto_points.csv")
     rep_rows = _read_csv(opt_dir / "pareto_representative_predictions.csv")
-    back_rows = _read_csv(opt_dir / "backsub_comparison.csv")
-    back_rep = json.loads((opt_dir / "backsub_report.json").read_text(encoding="utf-8"))
+    backsub_csv = opt_dir / "backsub_comparison.csv"
+    has_backsub = backsub_csv.exists()
 
     p_all = np.array([float(r["P_total"]) for r in pareto_rows])
     dt_all = np.array([float(r["delta_T_max"]) for r in pareto_rows])
     p_rep = np.array([float(r["P_total_pred"]) for r in rep_rows])
     dt_rep = np.array([float(r["delta_T_max_pred"]) for r in rep_rows])
-    p_true = np.array([float(r["P_total_true"]) for r in back_rows])
-    dt_true = np.array([float(r["delta_T_max_true"]) for r in back_rows])
 
-    fig, ax = plt.subplots(figsize=(7.2, 4.8), layout="constrained")
-    ax.plot(p_all, dt_all, "-", color="#2c5f8a", linewidth=1.6, label="NSGA-II Pareto Front (80 pts)")
-    ax.scatter(p_rep, dt_rep, color="#d95f02", s=42, zorder=4, label="15 Representative (Surrogate)")
-    ax.scatter(p_true, dt_true, color="#1b9e77", marker="x", s=50, zorder=5, label="15 Verification Truth")
-    ax.set(xlabel="Total Loss P_total (W)", ylabel="Max Temperature Rise delta_T_max (K)")
-    ax.set_title(f"NSGA-II Pareto Front & Back-Substitution Points{banner}")
+    fig, ax = plt.subplots(figsize=(7.6, 5.0), layout="constrained")
+    if h5_dir is not None and (h5_dir / "pareto_points.csv").exists():
+        h5_rows = _read_csv(h5_dir / "pareto_points.csv")
+        ax.plot(
+            [float(r["P_total"]) for r in h5_rows],
+            [float(r["delta_T_max"]) for r in h5_rows],
+            "--",
+            color="#e7298a",
+            linewidth=1.3,
+            label=f"Sensitivity h=5 ({len(h5_rows)} pts)",
+        )
+    ax.plot(p_all, dt_all, "-", color="#2c5f8a", linewidth=1.8, label=f"Nominal Pareto Front ({len(pareto_rows)} pts)")
+    if h25_dir is not None and (h25_dir / "pareto_points.csv").exists():
+        h25_rows = _read_csv(h25_dir / "pareto_points.csv")
+        ax.plot(
+            [float(r["P_total"]) for r in h25_rows],
+            [float(r["delta_T_max"]) for r in h25_rows],
+            ":",
+            color="#66a61e",
+            linewidth=1.5,
+            label=f"Sensitivity h=25 ({len(h25_rows)} pts)",
+        )
+    ax.scatter(p_rep, dt_rep, color="#d95f02", s=44, zorder=4, label=f"{len(rep_rows)} Representative (Surrogate)")
+    if has_backsub:
+        back_rows = _read_csv(backsub_csv)
+        p_true = np.array([float(r["P_total_true"]) for r in back_rows])
+        dt_true = np.array([float(r["delta_T_max_true"]) for r in back_rows])
+        ax.scatter(p_true, dt_true, color="#1b9e77", marker="x", s=50, zorder=5, label=f"{len(back_rows)} Verification Truth")
+
+    ax.set(xlabel="Total Loss P_total_model (W)", ylabel="Max Cross-Section Rise delta_T (K)")
+    ax.set_title(f"NSGA-II Pareto Front & Representative Points{banner}")
     ax.grid(alpha=0.25)
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, fontsize=8.5)
     out_pareto.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_pareto, dpi=180)
     plt.close(fig)
 
-    # Error & speedup figure
+    if not has_backsub or out_err is None:
+        return
+
+    back_rep = json.loads((opt_dir / "backsub_report.json").read_text(encoding="utf-8"))
     sids = [r["sample_id"] for r in back_rows]
     e_p = [float(r["P_total_rel_err_pct"]) for r in back_rows]
     e_dt = [float(r["delta_T_max_rel_err_pct"]) for r in back_rows]
@@ -151,10 +184,10 @@ def plot_pareto_and_backsub(opt_dir: Path, out_pareto: Path, out_err: Path, bann
     axes[0].bar(x - w / 2, e_p, width=w, label="P_total Rel Err (%)")
     axes[0].bar(x + w / 2, e_dt, width=w, label="delta_T_max Rel Err (%)")
     axes[0].set_xticks(x, sids, rotation=35, ha="right", fontsize=8)
-    axes[0].set(ylabel="Relative Error (%)", title="Back-Substitution Relative Error (15 Points)")
+    axes[0].set(ylabel="Relative Error (%)", title="Back-Substitution Relative Error")
     axes[0].legend(frameon=False)
 
-    names = ["Surrogate NSGA-II\n(6480 evals)", "Est. Direct FEM+FVM\n(6480 evals)"]
+    names = [f"Surrogate NSGA-II\n({eff['nsga2_evaluations']} evals)", f"Est. Direct FEM+FVM\n({eff['nsga2_evaluations']} evals)"]
     times_s = [eff["surrogate_nsga2_wall_s"], eff["estimated_direct_fem_nsga2_s"]]
     axes[1].bar(names, times_s, color=["#1b9e77", "#7570b3"])
     axes[1].set_yscale("log")
@@ -173,6 +206,8 @@ def main() -> None:
     parser.add_argument("--lhs-csv", type=Path, default=repo / "data/design_samples_lhs.csv")
     parser.add_argument("--surrogate-dir", type=Path, required=True)
     parser.add_argument("--opt-dir", type=Path, required=True)
+    parser.add_argument("--h5-dir", type=Path, default=None)
+    parser.add_argument("--h25-dir", type=Path, default=None)
     parser.add_argument("--fig-dir", type=Path, required=True)
     parser.add_argument("--synthetic-banner", action="store_true")
     args = parser.parse_args()
@@ -181,13 +216,17 @@ def main() -> None:
     suffix = "_SYNTHETIC" if args.synthetic_banner else ""
     plot_lhs_distribution(args.lhs_csv, args.fig_dir / f"fig_06_01_lhs_distribution{suffix}.png", banner)
     plot_surrogate_comparison(args.surrogate_dir, args.fig_dir / f"fig_06_02_surrogate_comparison{suffix}.png", banner)
+    has_backsub = (args.opt_dir / "backsub_comparison.csv").exists()
     plot_pareto_and_backsub(
         args.opt_dir,
         args.fig_dir / f"fig_07_01_pareto_front{suffix}.png",
-        args.fig_dir / f"fig_07_02_backsub_errors{suffix}.png",
+        (args.fig_dir / f"fig_07_02_backsub_errors{suffix}.png") if has_backsub else None,
         banner,
+        h5_dir=args.h5_dir,
+        h25_dir=args.h25_dir,
     )
-    print(f"Generated 4 Member C figures in {args.fig_dir}")
+    count = 4 if has_backsub else 3
+    print(f"Generated {count} Member C figures in {args.fig_dir}")
 
 
 if __name__ == "__main__":

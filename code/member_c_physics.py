@@ -81,10 +81,41 @@ def mean_flux_path_length(design: TransformerDesign) -> float:
 
 
 def active_copper_loss_rect_open(design: TransformerDesign) -> float:
-    """Full-winding DC copper loss at 50 RMS A-turn with open secondary (rectangular model)."""
-    # Primary only (secondary open-circuit); uses full mean turn length matching em_model.
-    r_turn = design.rho_cu * design.mean_turn_length / design.wire_area
+    """Full-winding DC copper loss at 50 RMS A-turn with open secondary (cu-rect-v1)."""
+    delta = design.clearance + design.side_radial_build / 2.0
+    mtl = 2.0 * ((design.core_w + 2.0 * delta) + (design.stack_depth + 2.0 * delta))
+    r_turn = design.rho_cu * mtl / design.wire_area
     return (design.current_rms ** 2) * design.turns * r_turn
+
+
+def compute_rect_copper_parts(x_raw: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return (P_cu_full_W, P_cu_active_W, P_cu_end_W) matching cu-rect-v1-constant-rho."""
+    arr = np.asarray(x_raw, dtype=float)
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    core_w = arr[:, 0]
+    turns = arr[:, 2]
+    wire_r = arr[:, 3]
+
+    window_w = 1.00 * core_w
+    stack_depth = 0.12
+    clearance = 0.010
+    winding_gap = 0.004
+    winding_width_fraction = 0.72
+    mmf_rms = 50.0
+    rho_cu = 1.72e-8
+
+    side_radial_build = (winding_width_fraction * window_w - winding_gap) / 2.0
+    delta = clearance + side_radial_build / 2.0
+    mtl = 2.0 * ((core_w + 2.0 * delta) + (stack_depth + 2.0 * delta))
+
+    wire_area = math.pi * (wire_r ** 2)
+    i_rms = mmf_rms / np.maximum(turns, 1.0)
+    coeff = (i_rms ** 2) * rho_cu * turns / np.maximum(wire_area, 1e-15)
+    p_cu_full = coeff * mtl
+    p_cu_active = coeff * (2.0 * stack_depth)
+    p_cu_end = p_cu_full - p_cu_active
+    return p_cu_full, p_cu_active, p_cu_end
 
 
 def compute_physics_features(x_raw: np.ndarray) -> np.ndarray:
@@ -108,27 +139,15 @@ def compute_physics_features(x_raw: np.ndarray) -> np.ndarray:
     core_h = window_h + 2.0 * yoke_h
     core_outer_w = core_w + 2.0 * (window_w + outer_limb_w)
     stack_depth = 0.12
-    clearance = 0.010
-    winding_gap = 0.004
-    winding_width_fraction = 0.72
     mmf_rms = 50.0
-    rho_cu = 1.72e-8
 
     core_vol = (core_outer_w * core_h - 2.0 * window_w * window_h) * stack_depth
     conv_area = 2.0 * (core_outer_w + core_h) * stack_depth
     inv_h_a = 1.0 / np.maximum(h_conv * conv_area, 1e-12)
 
-    radial_build = winding_width_fraction * window_w
-    winding_h = window_h - 2.0 * clearance
-    # Mean turn length per winding (shell core, stack_depth + 2*clearance + radial_build)
-    # Kept consistent with em_model.TransformerDesign.mean_turn_length for feature scaling.
-    width = core_w + 2.0 * clearance + radial_build
-    height_proxy = winding_h + 2.0 * clearance + radial_build
-    mtl = 2.0 * (width + height_proxy)
-
+    p_cu_full, _, _ = compute_rect_copper_parts(arr)
     wire_area = math.pi * (wire_r ** 2)
     i_rms = mmf_rms / np.maximum(turns, 1.0)
-    p_cu = (i_rms ** 2) * turns * (rho_cu * mtl / np.maximum(wire_area, 1e-15))
     j_est = i_rms / np.maximum(wire_area, 1e-15)
     flux_path = 2.0 * (window_h + window_w + 0.8 * core_w)
     core_cs = core_w * stack_depth
@@ -143,7 +162,7 @@ def compute_physics_features(x_raw: np.ndarray) -> np.ndarray:
             core_vol,
             conv_area,
             inv_h_a,
-            p_cu,
+            p_cu_full,
             j_est,
             flux_path,
             core_cs,

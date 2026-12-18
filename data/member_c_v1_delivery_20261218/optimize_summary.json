@@ -1,0 +1,15 @@
+{
+  "pareto_count": 80,
+  "representative_count": 15,
+  "elapsed_s": 6.7248913000003085,
+  "evaluations": 6480,
+  "source_tag": "COURSE_V1_PHYSICS_MLP_NSGA2_H10",
+  "P_total_range_W": [
+    63.20760107163824,
+    75.27880565670256
+  ],
+  "delta_T_max_range_K": [
+    32.96625579614654,
+    37.152094233645805
+  ]
+}
