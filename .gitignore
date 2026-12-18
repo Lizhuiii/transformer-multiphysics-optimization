@@ -250,4 +250,8 @@ data/member_b_v1_delivery_20261210/*
 data/member_b_feedback_sensitivity_20261210/*
 !data/member_b_feedback_sensitivity_20261210/*.csv
 !data/member_b_feedback_sensitivity_20261210/*.md
+data/member_b_pareto15_v1_delivery/*
+!data/member_b_pareto15_v1_delivery/*.csv
+!data/member_b_pareto15_v1_delivery/*.md
+!data/member_b_pareto15_v1_delivery/*.txt
 
