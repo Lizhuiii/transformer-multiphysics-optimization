@@ -65,4 +65,4 @@ python code/run_member_a_pareto15.py --package
 
 已对全部15个正式参数完成离线输入准备；生成15份细网格任务，实算次数为0。新增测试使用人工构造磁场，仅检查断点续算、输入变更阻断、损坏结果撤销、显式重试归档、功率闭合与打包；不代表真实FEMM结果。
 
-新旧批处理相关回归测试共30项全部通过（`PYTHONPATH=code python -m unittest test_member_a_course_batch test_member_a_remaining test_member_a_pareto15`）。扩大检查时，既有`test_member_a_release`的3项测试在历史铜损追溯哈希处失败（`code/postprocess_copper_v2.py`与旧清单不一致）；本轮未改动该文件或历史清单，未将此历史检查改为通过，也不借此覆盖新回代的运行记录。
+新旧批处理相关回归测试共30项全部通过（`PYTHONPATH=code python -m unittest test_member_a_course_batch test_member_a_remaining test_member_a_pareto15`）。后续已查清并修复历史铜损追溯检查：差异仅为导入重构，五组CSV及源JSON独立重现一致，最大铜损差0 W；保留旧清单与结果，补入精确历史脚本和版本对照。成员A相关63项测试全部通过，见[核查与修复说明](member_a_copper_provenance_fix_20261218.md)。实际15组FEMM回代仍待Windows运行。
