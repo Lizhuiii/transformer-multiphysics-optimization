@@ -1,0 +1,37 @@
+{
+  "benchmark_id": "COURSE-MMF50-50HZ-v1",
+  "integrity_check": "passed",
+  "report_scope": "historical_five_baseline_copper_and_air_integrity_not_current_V1_project_status",
+  "copper_provenance": {
+    "status": "historical_source_and_reviewed_import_refactor_verified",
+    "historical_manifest_unchanged": true,
+    "historical_source_sha256": "af68ae2fd54682cd63c2ac09b04685512b87ad13b9fd09a5b285c3d3a402f66f",
+    "current_source_sha256": "172d08054fd6b75cb67479d1778ede8d6a4a922660cccbbd493472b5d75dcc49",
+    "review": "data/copper_v2_import_refactor_review_20261218.json"
+  },
+  "copper_reproduction": {
+    "reproduced_designs": 5,
+    "max_copper_power_difference_W": 0.0,
+    "csv_values_exact": true,
+    "interface_json_values_exact": true,
+    "new_FEMM_solves": 0
+  },
+  "verified_baseline_designs": 5,
+  "baseline_mesh_comparisons_within_3pct": 5,
+  "declared_copper_model_designs": 5,
+  "active_copper_interfaces": 5,
+  "ready_for_member_b_active_source_software_test": true,
+  "ready_for_complete_temperature_prediction": false,
+  "ready_for_total_loss_temperature_surrogate_training": false,
+  "air_boundary_actual_results_available": true,
+  "air_boundary_verified_cases": 15,
+  "air_boundary_joint_criterion_satisfied": false,
+  "new_air_cases_prepared": 15,
+  "core_loss_table_review": "blocked_no_reviewed_numeric_table",
+  "blockers": [
+    "Resolve maximum-field air-domain sensitivity; completed 15-case study failed joint 1% criterion.",
+    "Review 50 Hz 0.635 mm M19 loss data and element trajectories.",
+    "Define end-region thermal treatment, material properties, ambient and boundary conditions."
+  ],
+  "experimental_validation": false
+}

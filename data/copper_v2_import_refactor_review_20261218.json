@@ -1,0 +1,23 @@
+{
+  "review_date": "2026-12-18",
+  "status": "VERIFIED_IMPORT_REFACTOR_ONLY",
+  "legacy_commit": "5cf35f08c705b40bce2f460e92902b41b42ddf9e",
+  "refactor_commit": "0e089c6787825fb1ea9a583eddce5c69a5d17231",
+  "legacy_manifest": "data/copper_v2_sources.json",
+  "legacy_source_path": "data/copper_v2_source_20261118.py",
+  "legacy_source_sha256": "af68ae2fd54682cd63c2ac09b04685512b87ad13b9fd09a5b285c3d3a402f66f",
+  "current_source_path": "code/postprocess_copper_v2.py",
+  "current_source_sha256": "172d08054fd6b75cb67479d1778ede8d6a4a922660cccbbd493472b5d75dcc49",
+  "allowed_changes": [
+    "Move load_baseline import from module scope to main()",
+    "Define identical repository ROOT locally with Path(__file__).resolve().parents[1]"
+  ],
+  "normalized_ast_equal": true,
+  "reproduced_baseline_designs": 5,
+  "max_copper_power_difference_W": 0,
+  "interface_json_semantically_identical": true,
+  "historical_manifest_and_outputs_modified": false,
+  "new_FEMM_solves": 0,
+  "new_thermal_solves": 0,
+  "physical_validation_passed": false
+}
