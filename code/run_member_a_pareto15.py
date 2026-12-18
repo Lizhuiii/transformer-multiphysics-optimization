@@ -5,6 +5,7 @@ Uses the existing verified-resume solver/export path. No thermal solve or traini
 from __future__ import annotations
 import argparse
 import csv
+import hashlib
 from dataclasses import asdict
 import re
 import json
@@ -33,10 +34,21 @@ def validated_design(row, contract):
     return b.design_from_row(dict(row, sample_id='LHS001'), contract)
 
 
+def verify_delivery_text(path, expected):
+    """Allow Git's LF/CRLF checkout conversion only; retain raw runtime hashes."""
+    raw = Path(path).read_bytes()
+    normalized = raw.replace(b'\r\n', b'\n')
+    actual = hashlib.sha256(normalized).hexdigest()
+    if actual != expected:
+        raise ValueError('C delivery content changed (LF/CRLF already ignored); review before starting/resuming: '
+            +str(path)+'; normalized_sha256='+actual)
+    return dict(raw_sha256=hashlib.sha256(raw).hexdigest(), lf_sha256=actual,
+        crlf_normalization_applied=raw != normalized)
+
+
 def check_source():
     for name, expected in SOURCE_SHA256.items():
-        if b.sha(ROOT/name) != expected:
-            raise ValueError('C delivery changed; review before starting/resuming: '+name)
+        verify_delivery_text(ROOT/name, expected)
     samples = b.rows(SOURCE)
     if len(samples) != 15 or {r['sample_id'] for r in samples} != set(IDS):
         raise ValueError('Expected exactly P_REP01 through P_REP15')
@@ -94,7 +106,10 @@ def prepare(run_dir):
         jobs=jobs,status='PREPARED_NOT_SOLVED',environment=b.environment(),
         preparation_command=[sys.executable,*sys.argv],new_EM_solves_performed=0,
         new_thermal_solves_performed=0,EM_sources_exported=0,course_training_labels_generated=0)
-    plan['input_sha256'].update(SOURCE_SHA256)
+    # Provenance locks actual local bytes after the canonical delivery check.
+    plan['input_sha256'].update({name:b.sha(ROOT/name) for name in SOURCE_SHA256})
+    plan['c_delivery_text_checks'] = {name:verify_delivery_text(ROOT/name, expected)
+        for name,expected in SOURCE_SHA256.items()}
     for name in ('code/run_member_a_remaining.py','code/run_member_a_pareto15.py'):
         plan['code_sha256'][name] = b.sha(ROOT/name)
     plan.update(bulk_revision=bulk.REVISION, pareto_revision=REVISION,

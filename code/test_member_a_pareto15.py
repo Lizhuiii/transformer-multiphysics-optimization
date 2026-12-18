@@ -32,7 +32,7 @@ class ParetoTests(unittest.TestCase):
         self.assertEqual(p.validated_design(row,b.model_context()[0]).mmf_rms,50)
     def test_changed_c_delivery_is_blocked(self):
         with patch.object(p,'SOURCE_SHA256',{'data/member_c_v1_delivery_20261218/metadata.json':'invalid'}):
-            with self.assertRaisesRegex(ValueError,'delivery changed'):p.prepare(self.run)
+            with self.assertRaisesRegex(ValueError,'delivery content changed'):p.prepare(self.run)
         self.assertFalse(self.run.exists())
     def test_partial_resume_then_package_exports_only_verified_sources(self):
         p.prepare(self.run)
@@ -66,6 +66,26 @@ class ParetoTests(unittest.TestCase):
         plan=p.prepare(self.run);case=self.run/plan['jobs'][0]['case']
         (case/'model.lua').write_text('changed')
         with self.assertRaisesRegex(ValueError,'artefact changed'):p.execute(self.run)
+    def test_git_crlf_conversion_is_accepted_but_raw_hash_is_retained(self):
+        name = 'data/member_c_v1_delivery_20261218/pareto_backsub_designs.csv'
+        target = Path(self.temp.name)/'windows.csv'
+        original = (p.ROOT/name).read_bytes()
+        target.write_bytes(original.replace(b'\n', b'\r\n'))
+        result = p.verify_delivery_text(target,p.SOURCE_SHA256[name])
+        self.assertTrue(result['crlf_normalization_applied'])
+        self.assertEqual(result['raw_sha256'],b.sha(target))
+        self.assertNotEqual(result['raw_sha256'],result['lf_sha256'])
+    def test_real_parameter_change_is_rejected_even_with_crlf(self):
+        name = 'data/member_c_v1_delivery_20261218/pareto_backsub_designs.csv'
+        target = Path(self.temp.name)/'changed.csv'
+        target.write_bytes((p.ROOT/name).read_bytes().replace(b',230,',b',231,').replace(b'\n',b'\r\n'))
+        with self.assertRaisesRegex(ValueError,'content changed'):p.verify_delivery_text(target,p.SOURCE_SHA256[name])
+    def test_all_three_delivery_files_allow_windows_line_endings(self):
+        for name,expected in p.SOURCE_SHA256.items():
+            target = Path(self.temp.name)/Path(name).name
+            target.write_bytes((p.ROOT/name).read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))
+            p.verify_delivery_text(target,expected)
+
     def test_linux_solver_environment_does_not_claim_a_solve(self):
         p.prepare(self.run)
         with patch.object(b,'environment',return_value={'run_prerequisites_available':False}):
