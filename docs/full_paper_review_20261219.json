@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-19",
+  "source_snapshot": "main snapshot after 92e794b; repository download includes B v4",
+  "no_femm_or_thermal_resolve": true,
+  "surrogate_reproduction": {
+    "epochs": 1500,
+    "seed": 42,
+    "split_counts": {
+      "train": 80,
+      "validation": 17,
+      "test": 17
+    },
+    "maximum_metric_differences": {
+      "R2": 2.220446049250313e-16,
+      "RMSE": 2.1094237467877974e-15,
+      "MAPE_pct": 3.219646771412954e-15,
+      "MaxRE_pct": 1.8790524691780774e-14
+    },
+    "test_physics_consistency": {
+      "pure_data": {
+        "positivity_rate_pct": 100.0,
+        "copper_bound_rate_pct": 100.0,
+        "convective_energy_lb_rate_pct": 100.0,
+        "h_monotonicity_rate_pct": 100.0
+      },
+      "physics_constrained": {
+        "positivity_rate_pct": 100.0,
+        "copper_bound_rate_pct": 100.0,
+        "convective_energy_lb_rate_pct": 100.0,
+        "h_monotonicity_rate_pct": 100.0
+      }
+    }
+  },
+  "integration_corrections": [
+    "Finite-volume thermal solver terminology",
+    "Adam + L2, validation best-checkpoint rather than AdamW/early stopping",
+    "Separate course numerical training eligibility from physical validation flags",
+    "FEMM execution is distinct from independent raw-field reconstruction audit",
+    "Physical features + penalties evaluated jointly, no separate ablation",
+    "h affects thermal boundary, not fixed-source EM loss",
+    "Copper heat share uses active copper, not full copper",
+    "Global reference numbering; final Pareto temperatures and MAPE"
+  ],
+  "figure_5_1_correction": {
+    "reason": "B v4 embedded pure-copper historical curve mislabeled as core+active-copper; regenerated from archived core+active-copper CSV without solving",
+    "source": "results/thermal_core_copper_model_estimate_v1/S001/mesh_and_energy.csv",
+    "sha256": "6f60b1e76024ee01250cca0ac2699bb3f10b118f2fcbc48164c871086c4dd269",
+    "values": [
+      {
+        "mesh_mm": 8.0,
+        "rise_K": 51.74455101569714
+      },
+      {
+        "mesh_mm": 4.0,
+        "rise_K": 51.713413537820976
+      },
+      {
+        "mesh_mm": 2.0,
+        "rise_K": 51.69976256855506
+      }
+    ]
+  },
+  "document_checks": {
+    "pages": 42,
+    "tables": 18,
+    "native_math_objects": 182,
+    "images": 15,
+    "toc_bookmark_links": 11,
+    "all_links_resolve": true,
+    "all_42_pages_visually_reviewed": true,
+    "pdf_text_outside_page": [],
+    "chapter_page_map": {
+      "摘要": 2,
+      "Abstract": 3,
+      "第1章 绪论": 5,
+      "第2章 问题描述与总体方案": 7,
+      "第3章 电磁场有限元模型与损耗计算": 12,
+      "第4章 二维稳态热传导模型": 22,
+      "第5章 热源映射与数值核验": 27,
+      "第6章 数据样本与物理约束代理模型": 32,
+      "第7章 多目标优化与代表方案数值回代": 36,
+      "第8章 结论与展望": 41,
+      "参考文献": 42
+    }
+  },
+  "artifacts": {
+    "paper/变压器电磁热建模与多目标优化_完整统稿_20261219.md": {
+      "sha256": "96ddc5379084c2659948bd812aa5380ae0d01f740c4712bf7332f2cb9c0356fb",
+      "bytes": 80440
+    },
+    "paper/变压器电磁热建模与多目标优化_完整统稿_20261219.docx": {
+      "sha256": "d3c986da6c9ee7ee7beadbfe4e9665d317f0957b8bebcb4b3394ffb53d3dda9b",
+      "bytes": 2023916
+    },
+    "paper/变压器电磁热建模与多目标优化_完整统稿_20261219.pdf": {
+      "sha256": "a56d2ba39c4ea7e063deaff9d7b2a2bd80af906d445761747d6dac9b9a3691dd",
+      "bytes": 3151968
+    },
+    "paper/build_full_paper_20261219.py": {
+      "sha256": "e621fcaa5b529e9c8d1d20b838a231d0faf5ed4836a118536a65c28c9c85133a",
+      "bytes": 11012
+    },
+    "paper/full_paper_page_map_20261219.json": {
+      "sha256": "97eb63c299b8e54fc60c95a7cd7655fea5c37f7f4705c1477d54799e19fa8e43",
+      "bytes": 420
+    },
+    "figures/fig_01_01_full_pipeline_20261219.png": {
+      "sha256": "f3e1d0119b6b1e38415a64551a70e9b251a8db0da721b08961f9c0d2476f3a19",
+      "bytes": 139123
+    },
+    "figures/fig_05_01_s001_core_copper_mesh_20261219.png": {
+      "sha256": "888c94e220032d20926956583e0d774ec245b3e673ddb5dd7f7cfd30ad9a8007",
+      "bytes": 92288
+    }
+  }
+}
