@@ -1,0 +1,26 @@
+{
+  "verified_count": 15,
+  "source": "COURSE_V1_PHYSICS_MLP_NSGA2_H10",
+  "metrics": {
+    "P_total": {
+      "R2": 0.9637202996522438,
+      "RMSE": 0.8600410856088662,
+      "MAPE_pct": 0.877486031149733,
+      "MaxRE_pct": 2.04791068946077
+    },
+    "delta_T_max": {
+      "R2": 0.5224485040487958,
+      "RMSE": 1.069066372645742,
+      "MAPE_pct": 2.773778287088755,
+      "MaxRE_pct": 3.90704760549975
+    }
+  },
+  "efficiency_comparison": {
+    "nsga2_evaluations": 6480,
+    "surrogate_nsga2_wall_s": 6.7248913000003085,
+    "assumed_single_fem_thermal_coupled_s": 120.0,
+    "estimated_direct_fem_nsga2_s": 777600.0,
+    "search_phase_speedup": 115630.12178352449,
+    "note": "Search-phase speedup excludes initial offline sample-library generation (120 FEM+thermal evaluations); full-budget comparison must count offline samples."
+  }
+}

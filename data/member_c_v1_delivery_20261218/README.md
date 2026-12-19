@@ -7,3 +7,5 @@
 - `pareto_backsub_designs.csv` / `pareto_representative_predictions.csv` / `optimize_summary.json`：固定 `h_conv = 10 W/(m^2*K)` 下 NSGA-II 抽取的 15 个代表优化解（`P_REP01`–`P_REP15`），供成员 A（FEMM 电磁与损耗）与成员 B（2 mm 热场）执行有限元—热场回代验证。
 
 回代结果完成后，运行 `python code/optimize.py verify` 与 `code/plot_member_c.py` 即可生成最终回代误差表与图 7-2。
+
+**2026-12-19 更新：** 15 组代表解的完整回代误差表、支配关系核对、图 7-2 与复现脚本已生成，见 [member_c_pareto15_backsub_20261219](../member_c_pareto15_backsub_20261219/README.md)。

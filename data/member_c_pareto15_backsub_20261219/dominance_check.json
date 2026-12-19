@@ -1,0 +1,15 @@
+{
+  "checked_points": 15,
+  "objective_definition": "minimize (P_total_true [W], delta_T_max_true [K])",
+  "non_dominated_after_backsub": 15,
+  "dominated_points": [],
+  "ordering_preserved": {
+    "P_total_true_strictly_increasing_by_sample_id": true,
+    "delta_T_max_true_strictly_decreasing_by_sample_id": true
+  },
+  "spearman_rank_prediction_vs_actual": {
+    "P_total": 1.0,
+    "delta_T_max": 1.0
+  },
+  "note": "Dominance is checked only among the 15 representative points on their actual back-substitution objectives. Comparisons across different h_conv scenarios are not valid dominance tests (the 114-sample training pool varies h_conv)."
+}

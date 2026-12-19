@@ -1,0 +1,20 @@
+{
+  "sample_count": 15,
+  "ids_match_across_A_B_C": true,
+  "P_total_max_abs_diff_A_vs_B_W": 0.0,
+  "P_loaded_2d_max_abs_diff_A_vs_B_W": 0.0,
+  "P_total_identity_max_abs_residual_W": 0.0,
+  "P_loaded_2d_identity_max_abs_residual_W": 0.0,
+  "P_total_equals_loaded_plus_end_max_abs_residual_W": 1.4210854715202004e-14,
+  "T_max_equals_20_plus_rise_max_abs_residual_K": 0.0,
+  "thermal_energy_relative_error_max": 4.744163825120216e-12,
+  "thermal_linear_relative_residual_max": 2.976102916476015e-11,
+  "thermal_acceptance_all_pass": true,
+  "thermal_mesh_criterion_all_pass": true,
+  "inputs_sha256": {
+    "predictions": "d2b4e89ff1e1c6b83b0e28b23cd96a471a9e41854d49026e8b3bb00410c27853",
+    "a_power_handoff": "1d1803d92474ae2c92f538c20978686955044361f69cc2aa49b06b160cc18cf5",
+    "b_v1_pareto15_summary": "97c2b41dd2ca9a3c66c479ce3673f2241d8a99159c0e3b8d668bf5477935200d",
+    "optimize_summary": "44c193a7c91e2b3070831ca6596cf3bdd5a8cc4e5c6130549b925962390d2317"
+  }
+}
