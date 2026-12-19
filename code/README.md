@@ -55,6 +55,7 @@ app.mlab2femm("dofile('绝对路径/model.lua')")
 | `check_design_space.py` | 检查设计空间四个角的可行性 | A（江玉婷） |
 | `thermal_demo.py` | 热场边界条件演示，供 B 扩展 | B |
 | `prepare_samples.py` | 拉丁超立方采样、标签核查与固定数据集划分 | C |
+| `audit_member_c_handoff.py` | 核查归档的 S001～S005 电磁结果、有效段铜损热源和条件温升 | C |
 | `member_c_physics.py` | 12 维几何/电磁/对流物理特征、数据来源门控与明确标记的合成管线测试器 | C |
 | `surrogate.py` | 纯数据 MLP 与物理约束 MLP（铜损/对流下界 + 解析单调性正则）训练与评估 | C |
 | `optimize.py` | 约束 NSGA-II 多目标优化、10–20 个代表 Pareto 点抽取及回代误差/效率核验 | C |
@@ -97,6 +98,14 @@ python code/prepare_samples.py prepare --samples data/design_samples_lhs.csv --r
 - `sample_quality.csv` 为每个设计记录可用状态及排除原因，原始 CSV 保留。
 - `split_indices.csv` 按 `sample_id` 固定训练、验证、测试归属，比例约 70/15/15。120 组全部有效时为 84/18/18。少于 3 组时只输出核查结果和数据表。正式训练和模型对比使用同一份索引。
 - `metadata.json` 记录目标工况、环境温度、随机种子及各组样本数。命令要求使用新输出目录，以保留已生成的数据和划分。
+
+### S001～S005 交接检查
+
+```bash
+python code/audit_member_c_handoff.py --output results/member_c_handoff_audit.csv
+```
+
+脚本读取 A 的基准结果表和热源 JSON，以及 B 归档 ZIP 内的汇总表和运行清单。报告按样本编号列出有效段铜损功率、B 的加载功率、条件温升、源文件哈希匹配状态和正式标签缺失原因。`source_hash_mismatch` 表示归档清单记录的哈希与当前仓库源文件不一致，即使加载功率一致也应保留这项差异。条件温升仅用于交接核查，正式标签资格仍由 FEM 结果表按原有规则判断。
 
 ## 单工况电磁计算
 
