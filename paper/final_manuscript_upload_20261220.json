@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-20",
+  "repository": "Lizhuiii/transformer-multiphysics-optimization",
+  "branch": "main",
+  "parent_commit": "ad5f8bbddf6241bb6c7af68b5c61d8b5cea82c0c",
+  "operation": "Upload user-supplied revised DOCX and PDF without changing bytes; canonical names carry archival date.",
+  "pdf_pages": 38,
+  "previous_version": "paper/变压器电磁热建模与多目标优化_完整统稿_20261219.docx",
+  "source_markdown_status": "2026-12-19 Markdown/build script remains historical and is not synchronized to this revision.",
+  "validation_scope": "File opens, cover/chapter/appendix and key-result consistency check; no independent full content or layout re-acceptance; no simulation rerun.",
+  "files": [
+    {
+      "source_attachment": "变压器电磁热建模与多目标优化_最终定稿(2).docx",
+      "repository_path": "paper/变压器电磁热建模与多目标优化_最终定稿_20261220.docx",
+      "bytes": 2053071,
+      "sha256": "3c2361cea15d3191ed3dce7ef3c74ba0f5aeb7942e785b8b2ad604c9991858d8",
+      "git_blob_sha": "28859f88e4e18f17d632d2843eff03c0776be63a"
+    },
+    {
+      "source_attachment": "变压器电磁热建模与多目标优化_最终定稿.pdf",
+      "repository_path": "paper/变压器电磁热建模与多目标优化_最终定稿_20261220.pdf",
+      "bytes": 2105750,
+      "sha256": "8966ed6cf6e563a688b1e92d10f2e3a9bda6ba6b51d8ffa90d8e92227b871ca6",
+      "git_blob_sha": "d5c348b6af6bed6cd52a4952f3a11c685fa336b9"
+    }
+  ]
+}
